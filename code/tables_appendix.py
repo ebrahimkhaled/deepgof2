@@ -82,7 +82,7 @@ def confirm(a, d, M):
                 for s in subs:
                     if s in q.index:
                         r = q.loc[s]; rows.append(["\\quad " + KIND[s], num(r.sets), f3(r.adj_a), NAME[r.b], f3(r.adj_b), f"{sgn(r.lead)} ({f3(r.se)})"])
-        table(a.tex + f"/tables/bf_kinds_{nm}.tex", ["Kind", "Sets", "Pretrained", "Best published test", "Power", "Lead (SE)"], rows, "lrclcc")
+        table(a.tex + f"/tables/bf_kinds_{nm}.tex", ["Kind", "Sets", "DeepGOF-2", "Best published test", "Power", "Lead (SE)"], rows, "lrclcc")
         if len(k):
             q = k.sort_values("lead"); M["Kinds" + nm.capitalize()] = str(len(k)); M["KindsAhead" + nm.capitalize()] = str(int((k.lead > 2 * k.se).sum())); M["KindsBehind" + nm.capitalize()] = str(int((k.lead < -2 * k.se).sum()))
             print(nm, "lowest leads:", [(r.fam, r.group, r.b, round(r.lead, 3), round(r.se, 3)) for r in q.head(5).itertuples()])
@@ -144,7 +144,7 @@ def bydata(a, spec, M):
         if f[0] == "bin" and "p_L" in g:
             M["BreastN"], M["BreastLev"] = f3(lev["BreastCancer"]), f3((g[(g.label == 0) & (g.set == "BreastCancer")].p_L <= .05).mean())
         print(f[1], "ahead by 2 SE on", M["DataAhead" + f[2]], "of", len(d), "behind on", M["DataBehind" + f[2]], list(d[d < -2 * se[d.index]].index))
-    table(a.tex + "/tables/bf_bydata.tex", ["Data set", "Sets", "Error", "Pretrained", "Best published", "Lead (SE)"], rows, "lrcccc")
+    table(a.tex + "/tables/bf_bydata.tex", ["Data set", "Sets", "Error", "DeepGOF-2", "Best published", "Lead (SE)"], rows, "lrcccc")
 
 
 def check(a, d, M):
@@ -185,7 +185,7 @@ def local(a, f, M):
             g = q[(q.K == K) & (q.kind == k)].set_index("n")
             if len(g):
                 rows.append([f"{NM[k]}, $K = {K}$"] + [f3(g[a.main][n]) if n in g.index else "" for n in ns] + [f3(g.term[n]) if n in g.index else "" for n in ns])
-    c = len(ns); g = f"& \\multicolumn{{{c}}}{{c}}{{Pretrained test, $n$}} & \\multicolumn{{{c}}}{{c}}{{Score test of the true term, $n$}} \\\\ \\cmidrule(lr){{2-{c + 1}}} \\cmidrule(lr){{{c + 2}-{2 * c + 1}}}"
+    c = len(ns); g = f"& \\multicolumn{{{c}}}{{c}}{{DeepGOF-2, $n$}} & \\multicolumn{{{c}}}{{c}}{{Score test of the true term, $n$}} \\\\ \\cmidrule(lr){{2-{c + 1}}} \\cmidrule(lr){{{c + 2}-{2 * c + 1}}}"
     table(a.tex + "/tables/bf_local.tex", ["Misfit"] + [num(n) for n in ns] * 2, rows, "l" + "c" * (2 * c), g)
     w = q[(q.n >= 400) & (q.kind != "scale")].groupby(["K", "kind"])[a.main].agg(lambda v: v.max() - v.min()); M["LocalSets"] = num(int(round(q.sets.max(), -2))); M["LocalSE"] = f3(.5 / np.sqrt(q.sets.min())); M["LocalRange"] = f3(w.max())
     print(q.round(3).to_string()); print("largest less smallest power for n of 200 or more:\n", w.round(3).to_string())

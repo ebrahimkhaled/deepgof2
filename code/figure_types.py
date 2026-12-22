@@ -72,7 +72,7 @@ def main():
     for yy, title in heads:
         ax[0].text(-.04, yy, title, transform=tr, ha="right", va="center", fontsize=8.5, style="italic", color=INK)
     h = [plt.Line2D([], [], marker="D", ls="", ms=5.5, color=BLUE, mec="white"), plt.Line2D([], [], marker="o", ls="", ms=5, color=DARK, mec="white")]
-    fig.legend(h, ["pretrained test", "published test with the highest power for the type, pool and model"], loc="lower center", ncol=2, frameon=False, fontsize=8.5,
+    fig.legend(h, ["DeepGOF-2", "published test with the highest power for the type, pool and model"], loc="lower center", ncol=2, frameon=False, fontsize=8.5,
                handletextpad=.3, columnspacing=1.6, bbox_to_anchor=(.5, -.01))
     fig.tight_layout(rect=(0, .125, 1, 1), w_pad=.8); l, r = ax[0].get_position(), ax[-1].get_position()
     fig.text((l.x0 + r.x1) / 2, l.y0 - .095, "Size-adjusted power", ha="center", va="top", fontsize=9)

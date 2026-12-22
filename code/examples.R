@@ -35,7 +35,7 @@ pdf(file.path(tex, "figures", "burn.pdf"), width = 6.1, height = 2.5, pointsize 
 for (nm in names(P)) { q <- P[[nm]]; e <- loess.smooth(q$x, q$est, span = .35, evaluation = 200)
   plot(q$x, q$est, type = "n", xlab = c(tbsa = "Burn area (% of body surface)", age = "Age (years)")[[nm]], ylab = "Missing part (log odds)", ylim = range(q$est, q$pub), bty = "l")
   abline(h = 0, col = "grey75", lwd = .8); points(q$x, q$est, pch = 16, cex = .35, col = adjustcolor(blue, .25)); lines(e, col = blue, lwd = 1.8); lines(q$x, q$pub, col = orange, lwd = 1.8, lty = 2)
-  if (nm == "age") legend("top", c("Pretrained test", "Published correction"), col = c(blue, orange), lty = 1:2, lwd = 1.8, bty = "n", cex = .9) }
+  if (nm == "age") legend("top", c("DeepGOF\u00ad2", "Published correction"), col = c(blue, orange), lty = 1:2, lwd = 1.8, bty = "n", cex = .9) }
 invisible(dev.off())
 writeLines(c("% written by code/examples.R", sprintf("\\newcommand{\\bf%s}{%s}", names(M), vapply(M, function(v) as.character(unname(v)), ""))), file.path(tex, "tables", "numbers_bf_example.tex"))
 print(head(top[, c("place", "log_bf", "p.value", "p.adjusted", "share")], 6)); print(top[top$place %in% c("age", "tbsa"), c("place", "log_bf", "p.value", "p.adjusted", "share")])

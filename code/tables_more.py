@@ -207,7 +207,7 @@ def known(a, f):
     """Real data sets with a missing term that a published analysis names: detection and false alarms."""
     D = pd.read_csv(f); D = D[D.n.astype(str) == "all"]; blocks = ("detection, simple model", "false alarms, adequate model"); M = {}
     g = lambda b, gr, m: D[(D.block == b) & (D.group == gr) & (D.method == m)]
-    order = [("N", "Pretrained test"), ("R", "Direct network"), *((t, NAME[t]) for t in BIN), ("po", NAME["po"]), ("brant", NAME["brant"]), ("lipsitz", NAME["lipsitz"]), ("hlord", NAME["hlord"]), ("term", "Told the term")]
+    order = [("N", "DeepGOF-2"), ("R", "Direct network"), *((t, NAME[t]) for t in BIN), ("po", NAME["po"]), ("brant", NAME["brant"]), ("lipsitz", NAME["lipsitz"]), ("hlord", NAME["hlord"]), ("term", "Told the term")]
     rows = []
     for m, nm in order:
         r = [nm]
@@ -251,7 +251,7 @@ def bysets(a, A, S):
         rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{10}}{{l}}{{\\emph{{{title}}}}} \\\\"]
         for s in [s for s in S.set if S.set_index("set").fam[s] == fam]:
             first = NM[s]
-            for m, nm in ((a.main, "Pretrained"), (riv, rn), ("term", "Told the term")):
+            for m, nm in ((a.main, "DeepGOF-2"), (riv, rn), ("term", "Told the term")):
                 det = [val("L1", s, m, n) if s != "mental" else "" for n in ns]
                 al = [val("L1" if s == "mental" else "L2", s, m, n) if (s in good or s == "mental") and m != "term" else "" for n in ns]
                 if any(det + al):

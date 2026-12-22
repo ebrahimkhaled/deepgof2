@@ -12,7 +12,7 @@ import pandas as pd
 from tables_more import macros
 from tables_main import BASE, f3, table
 
-OURS = [("net", "Pretr."), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "SZ raw"), ("bagoft", "BAGofT"), ("spark", "SPARK")]; PRINTED = ["SPARK", "BAGofT", "GRASP"]
+OURS = [("net", "DeepGOF-2"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "SZ raw"), ("bagoft", "BAGofT"), ("spark", "SPARK")]; PRINTED = ["SPARK", "BAGofT", "GRASP"]
 
 
 def main():

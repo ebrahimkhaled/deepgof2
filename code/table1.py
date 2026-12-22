@@ -4,8 +4,8 @@ Usage: python table1.py [--reps 400] [--folder ../results/evaluation]
 
 For every pool and model: the size-adjusted power of each test at the 5% level and its type I error rate. The critical value of a
 test is the one at which it rejects exactly 5% of the data sets without misfit of the same pool, model and sample size, with ties broken
-by chance. Power is averaged with equal weight over the combinations of misfit type and sample size. The last lines give the lead of the
-pretrained test over the best published test; --reps adds its standard error from bootstrap samples of the data sets.
+by chance. Power is averaged with equal weight over the combinations of misfit type and sample size. The last lines give the lead of
+DeepGOF-2 over the best published test; --reps adds its standard error from bootstrap samples of the data sets.
 """
 import argparse, os
 import numpy as np
@@ -14,7 +14,7 @@ import pandas as pd
 POOLS = ["basic", "broad", "held_out", "textbook"]
 PUBLISHED = {"binary": ["projp", "proj", "grp", "gtps", "stukel", "bagoft", "gtks", "giviti", "sz", "szp", "gtli", "mccg", "hl", "lecessie", "spark"], "ordinal": ["po", "hlord", "brant", "lipsitz"]}
 OTHERS = ["mmd", "skce", "c2st", "c2stl", "direct"]
-NAMES = dict(pretrained="Pretrained test", projp="Projection", proj="Projection, raw", grp="GRP", gtps="Global, P-splines", stukel="Stukel", bagoft="BAGofT", gtks="Global, smoothing", giviti="GiViTI", sz="Stute-Zhu, raw",
+NAMES = dict(pretrained="DeepGOF-2", projp="Projection", proj="Projection, raw", grp="GRP", gtps="Global, P-splines", stukel="Stukel", bagoft="BAGofT", gtks="Global, smoothing", giviti="GiViTI", sz="Stute-Zhu, raw",
              szp="Stute-Zhu", gtli="Global, interactions", mccg="McCullagh", hl="Hosmer-Lemeshow", lecessie="Sum of squares", spark="SPARK", po="PO score", hlord="Ordinal HL", brant="Brant", lipsitz="Lipsitz",
              mmd="MMD", skce="SKCE", c2st="C2ST", c2stl="C2ST, mean", direct="Direct network")
 

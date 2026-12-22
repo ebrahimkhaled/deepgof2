@@ -63,7 +63,7 @@ def main():
         return out
     best = {(p[0], f[0]): max((t for t in (BIN if f[0] == "bin" else ORD) if np.isfinite(get(pw, (p[0], f[0], t), "adj"))), key=lambda t: get(pw, (p[0], f[0], t), "adj"), default=None) for p, f in cells}
     def block(tab, col, star=None):
-        rows = [line("Pretrained test", m0, tab, col)] + [line(f"\\quad {VERSION[v]}", v, tab, col) for v in others] + [line("\\quad one network", m0 + "1", tab, col), line("Direct network", "R", tab, col), "\\midrule"]
+        rows = [line("DeepGOF-2", m0, tab, col)] + [line(f"\\quad {VERSION[v]}", v, tab, col) for v in others] + [line("\\quad one network", m0 + "1", tab, col), line("Direct network", "R", tab, col), "\\midrule"]
         rows += [line(NAME[t], t, tab, col, star) for t in BIN] + ["\\midrule"] + [line(NAME[t], t, tab, col, star) for t in ORD]
         ml = [line(NAME[t], t, tab, col) for t in ML]; rows += ["\\midrule"] + ml if any(c != "--" for r in ml for c in r[1:]) else []
         return [r for r in rows if isinstance(r, str) or any(c != "--" for c in r[1:])]

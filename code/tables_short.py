@@ -31,7 +31,7 @@ def main():
         def row(name, t, bold=False):
             v = [get(lev, p, f, t) for p in pools]; v = [x for x in v if np.isfinite(x)]
             return [name] + [f"\\textbf{{{f3(get(pw, p, f, t))}}}" if bold and best[p, f] == t else f3(get(pw, p, f, t)) for p in pools] + [f"{f3(min(v))} to {f3(max(v))}" if v else "--"]
-        rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{6}}{{l}}{{\\emph{{{title} models}}}} \\\\", row("Pretrained test", m0)]
+        rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{6}}{{l}}{{\\emph{{{title} models}}}} \\\\", row("DeepGOF-2", m0)]
         rows += [["\\quad lead (standard error)"] + [f"{f3(ld.loc[(p, f, best[p, f]), 'lead'])} ({f3(ld.loc[(p, f, best[p, f]), 'se'])})" for p in pools] + [""], "\\addlinespace"]
         rows += [row(NAME[t], t, True) for t in tests] + ["\\addlinespace"] + [row(NAME[t], t) for t in ML] + [row("Direct network", "R")]
     table(a.tex + "/tables/bf_main.tex", ["Test"] + [p[1] for p in POOLS] + ["Type I error rate"], rows, "lccccc", "& \\multicolumn{4}{c}{Size-adjusted power} & \\\\ \\cmidrule(lr){2-5}")
@@ -52,7 +52,7 @@ def main():
         for s in ("top", "right", "left"): x.spines[s].set_visible(False)
         x.tick_params(axis="y", length=0); x.tick_params(axis="x", length=2.5, width=.5, labelsize=8)
     h = [plt.Line2D([], [], marker="D", ls="", ms=6, color=BLUE, mec="white"), plt.Line2D([], [], marker="o", ls="", ms=5.2, color=DARK, mec="white"), plt.Line2D([], [], marker="o", ls="", ms=4, color=GRAY, mec="white")]
-    fig.legend(h, ["pretrained test", "best published test (named)", "other published tests"], loc="lower center", ncol=3, frameon=False, fontsize=8.5, handletextpad=.3, columnspacing=1.6, bbox_to_anchor=(.5, -.015))
+    fig.legend(h, ["DeepGOF-2", "best published test (named)", "other published tests"], loc="lower center", ncol=3, frameon=False, fontsize=8.5, handletextpad=.3, columnspacing=1.6, bbox_to_anchor=(.5, -.015))
     fig.tight_layout(rect=(0, .075, 1, 1), w_pad=1.2); fig.savefig(a.tex + "/figures/main_result.pdf"); fig.savefig(a.tex + "/figures/main_result.png", dpi=200); print(best)
 
 

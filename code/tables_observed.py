@@ -20,6 +20,9 @@ BIN = [("hl", "HL"), ("lecessie", "Sum sq."), ("mccg", "McCull."), ("stukel", "S
 ORD = [("po", "PO score"), ("brant", "Brant"), ("lipsitz", "Lipsitz"), ("hlord", "Ord. HL")]
 
 
+HEAD2 = "\\shortstack{Deep\\\\GOF-2}"                                  # the name of the test in two lines, because the table is wide
+
+
 def p3(x):
     """Three decimals; an even number of repeats can give a median that ends in 5, which is rounded up."""
     if x is None or not np.isfinite(x):
@@ -56,10 +59,10 @@ def main():
     body = []
     for fam, tt in (("bin", BIN), ("ord", ORD)):
         if fam == "ord":
-            body += ["\\midrule", ["", "", "", "Pretr."] + [h for _, h in ORD] + [""] * (len(BIN) - len(ORD)), "\\midrule"]
+            body += ["\\midrule", ["", "", "", HEAD2] + [h for _, h in ORD] + [""] * (len(BIN) - len(ORD)), "\\midrule"]
         for r in m[m.fam == fam].sort_values("set", key=lambda s: s.str.lower()).itertuples():
             body.append([name(r.set), str(r.n), str(r.p), p3(getattr(r, main))] + [p3(getattr(r, c)) for c, _ in tt] + [""] * (len(BIN) - len(tt)))
-    table(a.tex + "/tables/bf_observed.tex", ["Data set", "$n$", "$p$", "Pretr."] + [h for _, h in BIN], body, "lrrc" + "c" * len(BIN),
+    table(a.tex + "/tables/bf_observed.tex", ["Data set", "$n$", "$p$", HEAD2] + [h for _, h in BIN], body, "lrrc" + "c" * len(BIN),
           "& " * (len(BIN) + 1) + "\\multicolumn{3}{c}{Global test} \\\\ \\cmidrule(lr){%d-%d}" % (len(BIN) + 2, len(BIN) + 4))                # the last three columns are the global test
     M, word = {}, ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] + [str(k) for k in range(11, 21)]
     for fam, mac, tt in (("bin", "Bin", BIN), ("ord", "Ord", ORD)):

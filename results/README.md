@@ -24,7 +24,7 @@
 | `further/spark.csv` | p-values of every data set in the simulation of the SPARK paper (Table S4); `xi` is the coefficient of the missing product |
 | `further/spark_printed.csv` | rates read from the figure of the SPARK paper |
 | `further/penalized_fit.csv` | p-values of the penalized fit of the R package on data sets without misfit and without a maximum likelihood fit (`penalized_fit.R`) |
-| `further/further_numbers.csv` | all published tests together, leads by number of columns at equal strengths, other levels and more (`further_numbers.py`; `ours` is the pretrained test, `other` the test it is compared with) |
+| `further/further_numbers.csv` | all published tests together, leads by number of columns at equal strengths, other levels and more (`further_numbers.py`; `ours` is DeepGOF-2, `other` the test it is compared with) |
 | `known_misfit/means.csv` | detection and false alarm, means |
 | `known_misfit/rates.csv` | the same for every data set and sample size |
 | `known_misfit/sets.csv` | the data sets |
@@ -44,7 +44,7 @@ In the files of p-values, `set` is the number of the data set in its pool, from 
 `type` is the type of misfit: 0 none, 1 smooth, 2 interaction, 3 link, 4 non-proportional odds, 5 scale, 6 mixture; `kind` is the position, counted from zero, in the list `SUBS` of
 `code/names.py`; `strength` is the number tau of Table S1.
 
-Names of the tests: `pretrained` (draws at the fit, the main version), `leverage` and `refits` (the two other versions of its p-value), `network1` to `network5` (single networks);
+Names of the tests: `pretrained` (DeepGOF-2: draws at the fit, the main version), `leverage` and `refits` (the two other versions of its p-value), `network1` to `network5` (single networks);
 `direct` (the network that reads the responses, five networks) and `direct1` (one of them); `hl` Hosmer-Lemeshow, `lecessie` unweighted sum of squares (package rms), `stukel` score test of Stukel,
 `projp` projection test, `proj` the same with raw residuals, `grp` generalized residual prediction, `gtps`, `gtks`, `gtli` global test with P-splines, smoothing and interactions,
 `po` score test for proportional odds, `brant`, `lipsitz`, `hlord` ordinal Hosmer-Lemeshow; `mmd` and `skce` kernel tests, `c2st` and `c2stl` classifier two-sample test with accuracy and

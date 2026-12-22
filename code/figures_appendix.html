@@ -119,7 +119,7 @@ function panels(id, D, x, tick, log) {
 }
 function draw(model) {
   const a = J[model], n = J.n, m = a.tests.length, L = a.level, key = (e, q, sq) => $(`#${e} .key`).replaceChildren(...q.map(([c, t]) => el('span', {}, el('i', {class: sq ? 'sq' : '', style: `--c:var(--${c})`}), t)));
-  const three = [['us', 'Pretrained test'], ['them', 'Best published test in each cell'], ['oth', 'Other published tests']]; for (const e of ['size', 'strength', 'columns', 'cutoff']) key(e, three); key('alarm', [three[0], ['oth', 'Published tests']]);
+  const three = [['us', 'DeepGOF-2'], ['them', 'Best published test in each cell'], ['oth', 'Other published tests']]; for (const e of ['size', 'strength', 'columns', 'cutoff']) key(e, three); key('alarm', [three[0], ['oth', 'Published tests']]);
   panels('size', a.kind_n, n, n.map(v => [v, v]), true); panels('strength', a.kind_strength, [1, 2, 3], [[1, 'Weak'], [2, 'Medium'], [3, 'Strong']]);
 
   const own = (V, se) => [...others(V, m), {k: 'us', v: V.map(v => v[0]), se}];
@@ -131,11 +131,11 @@ function draw(model) {
   $('#columns-m').replaceChildren(el('table', {}, el('tr', {}, el('th'), ...n.map(v => el('th', {text: 'n = ' + v}))), ...['1', '2–3', '4–7', '8–15'].map((name, i) => el('tr', {}, el('th', {scope: 'row', text: name}), ...n.map((_, j) => {
     const q = a.columns_n[i * 4 + j]; if (!q) return el('td', {text: '–'}); const r = best(q[2]), d = q[2][0] - q[2][r]; return el('td', {text: sign(d), class: Math.abs(d) > 2 * q[3][r] ? 'y' : '', style: `--c:var(--${d > 0 ? 'us' : 'them'});--m:${Math.min(82, Math.abs(d) / 5.2).toFixed(0)}%`}); })))));
 
-  const H = a.who, all = H[0], z = m - 1, bi = all.both.slice(0, z).map((v, i) => v + all.pub[i]).reduce((k, v, i, w) => v > w[k] ? i : k, 0), SG = [['us', 'Pretrained test only'], ['both', 'Both'], ['them', `${NAME[a.tests[bi + 1]]} only`], ['none', 'Neither']]; key('who', SG, true);
+  const H = a.who, all = H[0], z = m - 1, bi = all.both.slice(0, z).map((v, i) => v + all.pub[i]).reduce((k, v, i, w) => v > w[k] ? i : k, 0), SG = [['us', 'DeepGOF-2 only'], ['both', 'Both'], ['them', `${NAME[a.tests[bi + 1]]} only`], ['none', 'Neither']]; key('who', SG, true);
   const wide = $('#who-g').clientWidth - 140; $('#who-g').replaceChildren(...H.map((r, i) => r && [r, i]).filter(Boolean).map(([r, i]) => { const v = [r.own[bi], r.both[bi], r.pub[bi]]; v.push(1000 - v[0] - v[1] - v[2]);
     return row(i ? Object.values(TYPE)[i - 1] : 'All types', el('div', {class: 'st'}, ...v.map((x, j) => x > 0 ? el('i', {style: `flex:${x} 1 0;--c:var(--${SG[j][0]});--t:${j === 3 ? 'var(--ink)' : '#fff'}`, text: x * wide > 36000 ? pc(x) : ''}) : '')), '', i ? '' : 'hi'); }));
   const bar = (v, c) => el('div', {class: 'tr'}, el('u', {style: `width:${v / 7}%;--c:var(--${c})`}));
-  $('#who-a').replaceChildren(...[['Data sets with a misfit, rejected', all.both[z] + all.own[z], all.both[z] + all.pub[z]], ['Data sets without misfit, rejected', L.all.v[0], L.any]].map(([t, x, y]) => el('div', {}, el('h3', {text: t}), el('div', {class: 'rows', style: '--lab:10em'}, row('Pretrained test', bar(x, 'us'), pc(x), 'hi'), row('Any published test', bar(y, 'them'), pc(y))))));
+  $('#who-a').replaceChildren(...[['Data sets with a misfit, rejected', all.both[z] + all.own[z], all.both[z] + all.pub[z]], ['Data sets without misfit, rejected', L.all.v[0], L.any]].map(([t, x, y]) => el('div', {}, el('h3', {text: t}), el('div', {class: 'rows', style: '--lab:10em'}, row('DeepGOF-2', bar(x, 'us'), pc(x), 'hi'), row('Any published test', bar(y, 'them'), pc(y))))));
 
   const R = a.rates; chart($('#cutoff-g'), {x: R.map(v => 1000 * v.a), x0: 0, tick: [0, 50, 100, 200, 300, 400, 500].map(v => [v, pc(v)]), ser: series(R.map(v => v.v), m), y: [0, 1000], yt: [0, 250, 500, 750, 1000], diag: [0, 500], h: 340});
 }

@@ -162,7 +162,7 @@ def main():
     ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400)
     a = ap.parse_args()
     pd.set_option("display.width", 220); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
-    C, D = read(a.data, "rows", "cells"); M, keep, rows, both = {}, [], [], []; D = with_pearson(a.data, D); head = lambda tests: ["Misfit", "$n$", "Pretr."] + [HEAD[t] for t in tests] + ["Lead (SE)"]; R2 = []
+    C, D = read(a.data, "rows", "cells"); M, keep, rows, both = {}, [], [], []; D = with_pearson(a.data, D); head = lambda tests: ["Misfit", "$n$", "DeepGOF-2"] + [HEAD[t] for t in tests] + ["Lead (SE)"]; R2 = []
     mis = C[C.misfit == 1]; M["Sets"], M["Lost"], M["CellsBin"], M["CellsOrd"] = num(C.made.sum()), num((C.made - C.fitted).sum()), word(int((mis.K == 2).sum())), word(int((mis.K > 2).sum()))
     for p in PAPERS:
         m, est, bs, lines = report(*p, C, D, a.reps, M, keep)

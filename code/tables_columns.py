@@ -62,7 +62,7 @@ def main():
             keep += [dict(fam=fam.lower(), columns=band, test=t, sets=m, power=v[j], lead=v[0] - v[j] if j else np.nan, lead_se=se[j] if j else np.nan, best=int(j == k)) for j, t in enumerate(tests)]
             print(fam, f"{band:8s}{m:7d} sets: " + ", ".join(f"{t} {u:.3f}" for t, u in zip(tests, v)) + f"; lead over {tests[k]} {v[0] - v[k]:+.3f} ({se[k]:.3f})")
     os.makedirs(a.out, exist_ok=True); pd.DataFrame(keep).round(5).to_csv(a.out + "/columns.csv", index=False)
-    table(f"{a.tex}/tables/bf_columns.tex", ["Columns", "Data sets", "Pretrained", "Published", "Published test", "Lead (SE)"], rows, "lrcclc"); macros(a, "columns", M)
+    table(f"{a.tex}/tables/bf_columns.tex", ["Columns", "Data sets", "DeepGOF-2", "Published", "Published test", "Lead (SE)"], rows, "lrcclc"); macros(a, "columns", M)
 
 
 if __name__ == "__main__":

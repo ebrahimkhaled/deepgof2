@@ -26,7 +26,7 @@ def main():
             rows.append([str(r.n), str(r.p)] + ["" if K > 2 and i > 2 else sec(getattr(r, c)) for i, (c, _) in enumerate(cols)])                # the published tests are those of binary models
     pub = len(cols) - 3
     table(a.tex + "/tables/bf_time.tex", ["$n$", "$p$"] + [h for _, h in cols], rows, "rr" + "r" * len(cols),
-          f"& & \\multicolumn{{3}}{{c}}{{Pretrained test}} & \\multicolumn{{{pub}}}{{c}}{{Published}} \\\\ \\cmidrule(lr){{3-5}} \\cmidrule(lr){{6-{5 + pub}}}")
+          f"& & \\multicolumn{{3}}{{c}}{{DeepGOF-2}} & \\multicolumn{{{pub}}}{{c}}{{Published}} \\\\ \\cmidrule(lr){{3-5}} \\cmidrule(lr){{6-{5 + pub}}}")
     q = m.refit / m.draws; b = m[m.K == 2]
     M = dict(TimeRefitMin=f"{q.min():.0f}", TimeRefitMax=f"{q.max():.0f}", TimeReps=str(int(d.groupby(["K", "n", "p"]).size().min())), TimeMax=sec(m.draws.max()), TimeSmall=sec(m.draws.min()))
     if a.more:
