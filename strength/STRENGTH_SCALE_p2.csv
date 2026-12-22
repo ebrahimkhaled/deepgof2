@@ -1,0 +1,9 @@
+kgroup,type,pband,mult
+bin,smooth,4-7,2
+bin,smooth,8-15,2
+bin,interaction,4-7,2
+bin,interaction,8-15,2
+bin,mixture,4-7,2
+bin,mixture,8-15,2
+bin,scale,4-7,2
+bin,scale,8-15,2

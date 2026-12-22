@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figures S1 to S8</title>
+<!-- Drawings of figures_appendix.py. The program puts the numbers into the script element "numbers", calls draw(model) and
+     prints one section at a time. The page is 980 px wide and is reduced to the text width of 6 inches. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--mut:#5f5f5f;--grid:#e7e7e7;--axis:#c2c2c2;--us:#257de0;--them:#f47230;--both:#00b894;--oth:#bdbdbb;--none:#e4e4e1;--zero:#f1f1ef}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Alexandria,"Segoe UI",Tahoma,sans-serif}
+section{display:none}
+section.on{display:block;padding:2px 18px 0 20px}
+h3{font-size:18px;font-weight:500;margin:0 0 10px;line-height:1.5}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 16px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:4px;border-radius:2px;background:var(--c)}
+.key i.sq{width:14px;height:14px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.pn header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:50px}
+.pn b{display:block;font-weight:500;font-size:17.5px;line-height:1.4}
+.pn small{display:block;color:var(--mut);font-size:15px;line-height:1.5}
+.pn header svg{flex:none;width:60px;height:38px}
+svg{display:block;overflow:visible}
+svg text{font:16px Alexandria,"Segoe UI",Tahoma,sans-serif;fill:var(--mut)}
+.g{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--axis);stroke-width:1}
+.ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+.l{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.l.oth{stroke:var(--oth);stroke-width:1.2}.l.them{stroke:var(--them);stroke-width:2}.l.us{stroke:var(--us);stroke-width:2.6}
+.d{stroke:var(--bg);stroke-width:1.5}.d.them{fill:var(--them)}.d.us{fill:var(--us)}
+.band{fill:var(--us);opacity:.14}
+.rows{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:minmax(0,var(--lab,12em)) minmax(0,1fr) var(--num,3.2em);gap:12px;align-items:center;font-size:16.5px;line-height:1.35}
+.row>:first-child{text-align:right}
+.row .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.hi{font-weight:700}
+.tr{position:relative;height:20px;border-left:1px solid var(--axis)}
+.tr u{position:absolute;inset-block:1px;left:0;border-radius:0 4px 4px 0;background:var(--c)}
+.st{display:flex;gap:2px;height:26px}
+.st i{font-style:normal;border-radius:4px;background:var(--c);color:var(--t,#fff);font-size:15.5px;line-height:26px;text-align:center;overflow:hidden;white-space:nowrap}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mut);padding:4px 8px;text-align:center;white-space:nowrap}
+th[scope=row]{text-align:right;color:var(--ink);font-weight:400}
+td{text-align:center;padding:6px 4px;border-radius:4px;min-width:58px;background:color-mix(in oklab,var(--c,var(--zero)) var(--m,0%),var(--zero))}
+td.y{font-weight:700}
+</style>
+</head>
+<body>
+<section id="size"><div class="key"></div><div class="grid"></div></section>
+<section id="strength"><div class="key"></div><div class="grid"></div></section>
+<section id="alarm"><div class="key"></div><div class="two"><div><h3>Level 5%, by sample size</h3><div id="alarm-n"></div></div><div><h3>Every level, all sample sizes</h3><div id="alarm-a"></div></div></div></section>
+<section id="columns"><div class="key"></div><div class="two"><div><h3>Power by number of covariate columns</h3><div id="columns-p"></div></div><div><h3>Lead in percentage points</h3><div id="columns-m"></div></div></div></section>
+<section id="who"><div class="key"></div><div class="rows" id="who-g" style="--lab:12em;--num:0px"></div>
+<h3 style="margin-top:24px">All published tests together</h3><div class="two" id="who-a" style="gap:20px 48px;margin-top:12px"></div></section>
+<section id="cutoff"><div class="key"></div><div id="cutoff-g"></div></section>
+<script id="numbers" type="application/json">/*NUMBERS*/</script>
+<script>
+const J = JSON.parse(document.querySelector('#numbers').textContent), $ = s => document.querySelector(s);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const n in a) n === 'text' ? e.textContent = a[n] : e.setAttribute(n, a[n]); e.append(...k); return e; };
+const sv = (t, a = {}, x) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const n in a) e.setAttribute(n, a[n]); if (x != null) e.textContent = x; return e; };
+const pc = v => v == null ? '–' : (v / 10).toFixed(0) + '%', sign = v => { const r = Math.round(v / 10); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r); };      // all shares are in thousandths
+const TYPE = {smooth: 'Smooth', interaction: 'Interaction', link: 'Link', npo: 'Non-proportional', scale: 'Scale', mixture: 'Mixture'};
+const KIND = {quad: ['Quadratic', 'z²', 'smooth'], log: ['Logarithm', 'log x', 'smooth'], sqrt: ['Square root', '√x', 'smooth'], step: ['Step', '', 'smooth'], hinge: ['Hinge', '', 'smooth'], sine: ['Sine', '', 'smooth'],
+  int: ['Product', 'z₁z₂', 'interaction'], catint: ['Binary product', '', 'interaction'], int3: ['Three-way', 'z₁z₂z₃', 'interaction'], probit: ['Probit', '', 'link'], cloglog: ['Cloglog', '', 'link'], loglog: ['Log-log', '', 'link'],
+  cauchit: ['Cauchit', '', 'link'], aranda: ['Aranda-Ordaz', '', 'link'], flip: ['Label flips', '', 'link'], npo: ['One slope', '', 'npo'], npom: ['Mixed slopes', '', 'npo'], scale: ['Scale', '', 'scale'], mixture: ['Mixture', '', 'mixture']};
+const NAME = {proj: 'Projection test (raw residuals)', projp: 'Projection test (Pearson residuals)', po: 'PO score test'};                                      // the names that can appear in Figure S7
+const best = v => v.slice(1).reduce((a, x, i) => x != null && x > a[1] ? [i + 1, x] : a, [-1, -1])[0];                                                         // v: the pretrained test, then the published ones
+
+// line chart: o.x numbers, o.tick [[value, text]], o.ser [{k, v, se}], o.y [low, high], o.yt ticks
+function chart(box, o) {
+  const w = box.clientWidth, h = o.h || 148, l = 45, r = 12, t = 10, b = 24, f = o.log ? Math.log : v => v, x0 = f(o.x0 ?? o.x[0]), x1 = f(o.x[o.x.length - 1]), [lo, hi] = o.y;
+  const px = v => l + (f(v) - x0) / (x1 - x0) * (w - l - r), py = v => h - b - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (h - t - b), s = sv('svg', {width: w, height: h});
+  for (const g of o.yt) s.append(sv('line', {x1: l, x2: w - r, y1: py(g), y2: py(g), class: g === o.yt[0] ? 'ax' : 'g'}), sv('text', {x: l - 7, y: py(g) + 4.5, 'text-anchor': 'end'}, pc(g)));
+  for (const [v, n] of o.tick) s.append(sv('text', {x: px(v), y: h - 5, 'text-anchor': 'middle'}, n));
+  if (o.ref != null) s.append(sv('line', {x1: l, x2: w - r, y1: py(o.ref), y2: py(o.ref), class: 'ref'}));
+  if (o.diag) s.append(sv('line', {x1: px(o.diag[0]), y1: py(o.diag[0]), x2: px(o.diag[1]), y2: py(o.diag[1]), class: 'ref'}));
+  for (const q of o.ser) if (q.se) { const i = q.v.map((v, j) => j).filter(j => q.v[j] != null), up = i.map(j => `${px(o.x[j])},${py(q.v[j] + q.se[j])}`), dn = i.reverse().map(j => `${px(o.x[j])},${py(q.v[j] - q.se[j])}`); s.append(sv('polygon', {points: up.concat(dn).join(' '), class: 'band'})); }
+  for (const q of o.ser) {
+    let d = '', pen = 'M'; q.v.forEach((v, j) => { if (v == null) { pen = 'M'; return; } d += `${pen}${px(o.x[j]).toFixed(1)} ${py(v).toFixed(1)}`; pen = 'L'; }); s.append(sv('path', {d, class: 'l ' + q.k}));
+    if (q.k !== 'oth') q.v.forEach((v, j) => v != null && s.append(sv('circle', {cx: px(o.x[j]), cy: py(v), r: q.k === 'us' ? 4.5 : 4, class: 'd ' + q.k})));
+  }
+  box.style.height = h + 'px'; box.replaceChildren(s);
+}
+const others = (V, m) => Array.from({length: m - 1}, (_, i) => ({k: 'oth', v: V.map(c => c && c[i + 1])}));
+const series = (V, m, se) => [...others(V, m), {k: 'them', v: V.map(c => c && c[best(c)])}, {k: 'us', v: V.map(c => c && c[0]), se}];
+
+// sketches of the misfits, from their definitions: gray the fitted model, blue the truth
+const seq = (a, b, n = 49) => Array.from({length: n}, (_, i) => a + (b - a) * i / (n - 1)), avg = v => v.reduce((a, b) => a + b, 0) / v.length;
+const resid = (x, y) => { const mx = avg(x), my = avg(y), b = avg(x.map((v, i) => (v - mx) * (y[i] - my))) / avg(x.map(v => (v - mx) ** 2)), e = y.map((v, i) => v - my - b * (x[i] - mx)), s = Math.sqrt(avg(e.map(v => v * v))); return e.map(v => v / s); };
+const lg = z => 1 / (1 + Math.exp(-z)), erf = x => { const t = 1 / (1 + .3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; };
+const quant = (F, u) => { let a = -60, b = 60; for (let i = 0; i < 70; i++) { const m = (a + b) / 2; F(m) < u ? a = m : b = m; } return (a + b) / 2; }, match = F => { const m = quant(F, .5), s = (quant(F, .75) - quant(F, .25)) / (2 * Math.log(3)); return z => F(m + s * z); };   // same median and quartile range as the logistic
+function icon(k) {
+  const x = seq(.08, 4), z = seq(-2, 2), q = seq(-4.5, 4.5), g = [], b = [], line = (X, Y) => X.map((v, i) => [v, Y[i]]), fit = f => { const r = resid(x, x.map(f)), m = avg(x); g.push(line(x, x.map(v => .55 * (v - m)))); b.push(line(x, x.map((v, i) => .55 * (v - m) + .75 * r[i]))); };
+  const F = {probit: match(v => (1 + erf(v / Math.SQRT2)) / 2), cloglog: match(v => -Math.expm1(-Math.exp(v))), loglog: match(v => Math.exp(-Math.exp(-v))), cauchit: match(v => .5 + Math.atan(v) / Math.PI), aranda: match(v => -Math.expm1(-Math.log1p(5 * Math.exp(v)) / 5)), flip: v => { const p = lg(2 * v); return .88 * p + .12 * (1 - p); }}[k];
+  const S = {quad: v => v * v, log: Math.log, sqrt: Math.sqrt, step: v => +(v > 2), hinge: v => Math.max(0, v - 2), sine: v => Math.sin(2.5 * (v - 2))}[k]; if (S) fit(S);
+  if (F) { g.push(line(q, q.map(k === 'flip' ? v => lg(2 * v) : lg))); b.push(line(q, q.map(F))); }
+  if (k === 'int') for (const s of [-1, 1]) { g.push(line(z, z.map(v => .5 * v + .6 * s))); b.push(line(z, z.map(v => .5 * v + .6 * s + .8 * v * s))); }
+  if (k === 'catint') for (const s of [0, 1]) { g.push(line([0, 1], [0, 1].map(v => .5 * v + .9 * s))); b.push(line([0, 1], [0, 1].map(v => .5 * v + .9 * s + 1.5 * (v - .5) * (s - .5)))); }
+  if (k === 'int3') for (const c of [-1, 1]) for (const s of [-1, 1]) { const X = z.map(v => v + 2.4 * c); g.push(line(X, z.map(v => .35 * v + .5 * s))); b.push(line(X, z.map(v => .35 * v + .5 * s + .7 * v * s * c))); }
+  if (k === 'npo' || k === 'npom') for (const e of k === 'npo' ? [-1, 0, 1] : [-1, -1 / 3, 1 / 3, 1]) { g.push(line(z, z.map(v => 1.6 * e - .6 * v))); b.push(line(z, z.map(v => 1.6 * e - .6 * v + .55 * v * e))); }
+  if (k === 'scale') { g.push(line(q, q.map(lg))); for (const s of [-1, 1]) b.push(line(q, q.map(v => lg(v / Math.exp(.75 * s))))); }
+  if (k === 'mixture') { g.push(line(z, z.map(v => .5 * v + .35 * 1.5 * v))); b.push(line(z, z.map(v => .5 * v)), line(z, z.map(v => .5 * v + 1.5 * v))); }
+  const P = g.concat(b).flat(), [a1, a2, c1, c2] = [Math.min(...P.map(p => p[0])), Math.max(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[1]))], s = sv('svg', {viewBox: '0 0 60 38'}), d = L => L.map((p, i) => `${i ? 'L' : 'M'}${(2 + 56 * (p[0] - a1) / (a2 - a1)).toFixed(1)} ${(36 - 34 * (p[1] - c1) / (c2 - c1)).toFixed(1)}`).join('');
+  g.forEach(L => s.append(sv('path', {d: d(L), fill: 'none', stroke: 'var(--oth)', 'stroke-width': 2}))); b.forEach(L => s.append(sv('path', {d: d(L), fill: 'none', stroke: 'var(--us)', 'stroke-width': 1.8}))); return s;
+}
+
+const row = (name, track, num, cls = '') => el('div', {class: 'row ' + cls}, el('span', {text: name}), track, el('span', {class: 'n', text: num}));
+// one small chart for every kind; a cell is [data sets, standard error of the power, powers, standard errors of the leads]
+function panels(id, D, x, tick, log) {
+  const G = $(`#${id} .grid`), m = x.length; G.replaceChildren();
+  J.kind.forEach((k, i) => {
+    const c = D.slice(i * m, i * m + m); if (c.filter(Boolean).length < 2) return; const [name, formula, type] = KIND[k], box = el('div');
+    G.append(el('div', {class: 'pn'}, el('header', {}, el('div', {}, el('b', {text: name}), el('small', {text: TYPE[type] + (formula ? ', ' + formula : '')})), icon(k)), box));
+    chart(box, {x, tick, log, ser: series(c.map(q => q && q[2]), c.find(Boolean)[2].length, c.map(q => q ? q[1] : 0)), y: [0, 1000], yt: [0, 500, 1000]});
+  });
+}
+function draw(model) {
+  const a = J[model], n = J.n, m = a.tests.length, L = a.level, key = (e, q, sq) => $(`#${e} .key`).replaceChildren(...q.map(([c, t]) => el('span', {}, el('i', {class: sq ? 'sq' : '', style: `--c:var(--${c})`}), t)));
+  const three = [['us', 'Pretrained test'], ['them', 'Best published test in each cell'], ['oth', 'Other published tests']]; for (const e of ['size', 'strength', 'columns', 'cutoff']) key(e, three); key('alarm', [three[0], ['oth', 'Published tests']]);
+  panels('size', a.kind_n, n, n.map(v => [v, v]), true); panels('strength', a.kind_strength, [1, 2, 3], [[1, 'Weak'], [2, 'Medium'], [3, 'Strong']]);
+
+  const own = (V, se) => [...others(V, m), {k: 'us', v: V.map(v => v[0]), se}];
+  chart($('#alarm-n'), {x: n, log: true, tick: n.map(v => [v, 'n = ' + v]), ser: own(L.n.map(v => v.v), L.n.map(v => 2 * Math.sqrt(50 * 950 / v.m))), y: [0, 200], yt: [0, 50, 100, 150, 200], ref: 50, h: 250});
+  chart($('#alarm-a'), {x: L.at.map(v => 1000 * v.a), x0: 0, tick: [10, 50, 100, 150, 200].map(v => [v, pc(v)]), ser: own(L.at.map(v => v.v)), y: [0, 300], yt: [0, 100, 200, 300], diag: [0, 200], h: 250});
+
+  const xs = a.columns.map((c, i) => c ? i + 1 : 0).filter(Boolean), c = xs.map(i => a.columns[i - 1]);
+  chart($('#columns-p'), {x: xs, tick: xs.filter(v => v % 2).map(v => [v, v]), ser: series(c.map(q => q[2]), m, c.map(q => q[1])), y: [0, 800], yt: [0, 200, 400, 600, 800], h: 290});
+  $('#columns-m').replaceChildren(el('table', {}, el('tr', {}, el('th'), ...n.map(v => el('th', {text: 'n = ' + v}))), ...['1', '2–3', '4–7', '8–15'].map((name, i) => el('tr', {}, el('th', {scope: 'row', text: name}), ...n.map((_, j) => {
+    const q = a.columns_n[i * 4 + j]; if (!q) return el('td', {text: '–'}); const r = best(q[2]), d = q[2][0] - q[2][r]; return el('td', {text: sign(d), class: Math.abs(d) > 2 * q[3][r] ? 'y' : '', style: `--c:var(--${d > 0 ? 'us' : 'them'});--m:${Math.min(82, Math.abs(d) / 5.2).toFixed(0)}%`}); })))));
+
+  const H = a.who, all = H[0], z = m - 1, bi = all.both.slice(0, z).map((v, i) => v + all.pub[i]).reduce((k, v, i, w) => v > w[k] ? i : k, 0), SG = [['us', 'Pretrained test only'], ['both', 'Both'], ['them', `${NAME[a.tests[bi + 1]]} only`], ['none', 'Neither']]; key('who', SG, true);
+  const wide = $('#who-g').clientWidth - 140; $('#who-g').replaceChildren(...H.map((r, i) => r && [r, i]).filter(Boolean).map(([r, i]) => { const v = [r.own[bi], r.both[bi], r.pub[bi]]; v.push(1000 - v[0] - v[1] - v[2]);
+    return row(i ? Object.values(TYPE)[i - 1] : 'All types', el('div', {class: 'st'}, ...v.map((x, j) => x > 0 ? el('i', {style: `flex:${x} 1 0;--c:var(--${SG[j][0]});--t:${j === 3 ? 'var(--ink)' : '#fff'}`, text: x * wide > 36000 ? pc(x) : ''}) : '')), '', i ? '' : 'hi'); }));
+  const bar = (v, c) => el('div', {class: 'tr'}, el('u', {style: `width:${v / 7}%;--c:var(--${c})`}));
+  $('#who-a').replaceChildren(...[['Data sets with a misfit, rejected', all.both[z] + all.own[z], all.both[z] + all.pub[z]], ['Data sets without misfit, rejected', L.all.v[0], L.any]].map(([t, x, y]) => el('div', {}, el('h3', {text: t}), el('div', {class: 'rows', style: '--lab:10em'}, row('Pretrained test', bar(x, 'us'), pc(x), 'hi'), row('Any published test', bar(y, 'them'), pc(y))))));
+
+  const R = a.rates; chart($('#cutoff-g'), {x: R.map(v => 1000 * v.a), x0: 0, tick: [0, 50, 100, 200, 300, 400, 500].map(v => [v, pc(v)]), ser: series(R.map(v => v.v), m), y: [0, 1000], yt: [0, 250, 500, 750, 1000], diag: [0, 500], h: 340});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Licences of this archive
+
+Copyright (c) 2026 Ebrahim Khaled Ebrahim
+
+1. Code (the folder code/): GNU General Public License, version 3
+
+   The programs are free software: you can redistribute and modify them under the terms of the GNU General Public License as
+   published by the Free Software Foundation, version 3. They are distributed without any warranty. The full text is in
+   code/LICENSE and at https://www.gnu.org/licenses/gpl-3.0.html
+
+   code/bagoft_c.R follows the source code of the R packages BAGofT (GPL-3) and randomForest (Breiman, Cutler, Liaw and
+   Wiener; GPL-2 or later).
+
+2. Networks, stored results, tables of strengths, plan and text (networks/, results/, strength/, plan/, README.md):
+   Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+   https://creativecommons.org/licenses/by/4.0/
+
+   You are free to share and adapt these materials for any purpose, provided you give appropriate credit.
+   When you use the networks or the stored p-values, please cite the paper and this archive.
+
+The public data sets that the programs download or read from R packages are not part of this archive and keep their
+own licences.

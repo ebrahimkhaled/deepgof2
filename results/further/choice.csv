@@ -1,0 +1,16 @@
+block,version,power,change,se
+form of the network,one joint place for all squares and products,0.499,0.0,0.0
+form of the network,the same with the factor 1 - 2 Lambda (chosen),0.4991,0.0002,0.0025
+form of the network,scale of a direction depends on its information,0.4958,-0.0031,0.0024
+form of the network,more heads with fewer directions each,0.497,-0.002,0.0024
+form of the network,128 units and four layers,0.4966,-0.0024,0.0024
+training,"chosen form, 63 draws, learning rate 1.46e-3",0.4974,0.0,0.0
+training,255 draws,0.4978,0.0004,0.002
+training,twice the learning rate (chosen),0.5054,0.0079,0.0022
+training,places for products of three covariates,0.4986,0.0012,0.002
+training,both joint places,0.4994,0.002,0.0022
+"training, twice the learning rate",twice the learning rate (chosen),0.5054,0.0,0.0
+"training, twice the learning rate",four times the learning rate,0.4983,-0.0071,0.0021
+"training, twice the learning rate",real covariates only,0.4811,-0.0242,0.0026
+"training, twice the learning rate",two more epochs that maximize power,0.492,-0.0133,0.0023
+"training, twice the learning rate",two more epochs with 199 draws,0.5032,-0.0022,0.0015

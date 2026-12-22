@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this archive, please cite it as below, together with the paper it supports."
+type: software
+title: "A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression: code, networks and results"
+version: 1.0.0
+authors:
+  - family-names: Ebrahim
+    given-names: Ebrahim Khaled
+    orcid: "https://orcid.org/0009-0006-7839-8778"
+    affiliation: "Department of Statistics, Faculty of Business, Alexandria University"
+license:
+  - GPL-3.0-only
+  - CC-BY-4.0
+keywords:
+  - goodness of fit
+  - model criticism
+  - Bayes factors
+  - pretrained networks
+  - logistic regression
+  - ordinal regression

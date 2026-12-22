@@ -1,0 +1,109 @@
+study,source,block,dist,model,par1,par2,n,test,level,pct,reps
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,100,C10,0.05,4.62,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,200,C10,0.05,4.83,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,400,C10,0.05,4.87,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,800,C10,0.05,4.72,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,100,Lipsitz,0.05,7.14,20000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,200,Lipsitz,0.05,6.31,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,400,Lipsitz,0.05,5.79,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,800,Lipsitz,0.05,5.26,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,100,PRchi,0.05,5.49,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,200,PRchi,0.05,5.63,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,400,PRchi,0.05,5.72,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,800,PRchi,0.05,5.66,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,100,PRdev,0.05,7.94,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,200,PRdev,0.05,6.68,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,400,PRdev,0.05,6.15,60000
+FH13,Table II p2240 (avg models 11-13 and both x dists),null_avg,both,11-13,,,800,PRdev,0.05,5.9,60000
+FH13,Table III p2242,quad,N53,17,0.04,,100,C10,0.05,6.9,5000
+FH13,Table III p2242,quad,N53,17,0.04,,200,C10,0.05,11.4,5000
+FH13,Table III p2242,quad,N53,17,0.04,,400,C10,0.05,20.4,5000
+FH13,Table III p2242,quad,N53,17,0.04,,800,C10,0.05,39.3,5000
+FH13,Table III p2242,quad,N53,17,0.04,,200,Lipsitz,0.05,24.6,5000
+FH13,Table III p2242,quad,N53,17,0.04,,400,Lipsitz,0.05,39.9,5000
+FH13,Table III p2242,quad,N53,17,0.04,,800,Lipsitz,0.05,66.2,5000
+FH13,Table III p2242,quad,N53,17,0.04,,100,PRchi,0.05,5.24,5000
+FH13,Table III p2242,quad,N53,17,0.04,,200,PRchi,0.05,5.9,5000
+FH13,Table III p2242,quad,N53,17,0.04,,400,PRchi,0.05,5.88,5000
+FH13,Table III p2242,quad,N53,17,0.04,,800,PRchi,0.05,6.74,5000
+FH13,Table III p2242,quad,N53,17,0.04,,100,PRdev,0.05,7.74,5000
+FH13,Table III p2242,quad,N53,17,0.04,,200,PRdev,0.05,8.88,5000
+FH13,Table III p2242,quad,N53,17,0.04,,400,PRdev,0.05,8.46,5000
+FH13,Table III p2242,quad,N53,17,0.04,,800,PRdev,0.05,8.08,5000
+FH13,Table IV p2242,int,N53,18,0.4,,100,C10,0.05,20.9,5000
+FH13,Table IV p2242,int,N53,18,0.4,,200,C10,0.05,56.0,5000
+FH13,Table IV p2242,int,N53,18,0.4,,400,C10,0.05,94.1,5000
+FH13,Table IV p2242,int,N53,18,0.4,,800,C10,0.05,100.0,5000
+FH13,Table IV p2242,int,N53,18,0.4,,200,Lipsitz,0.05,82.8,5000
+FH13,Table IV p2242,int,N53,18,0.4,,400,Lipsitz,0.05,98.2,5000
+FH13,Table IV p2242,int,N53,18,0.4,,800,Lipsitz,0.05,99.1,5000
+FH13,Table IV p2242,int,N53,18,0.4,,100,PRchi,0.05,36.4,5000
+FH13,Table IV p2242,int,N53,18,0.4,,200,PRchi,0.05,71.8,5000
+FH13,Table IV p2242,int,N53,18,0.4,,400,PRchi,0.05,97.0,5000
+FH13,Table IV p2242,int,N53,18,0.4,,800,PRchi,0.05,100.0,5000
+FH13,Table IV p2242,int,N53,18,0.4,,100,PRdev,0.05,44.9,5000
+FH13,Table IV p2242,int,N53,18,0.4,,200,PRdev,0.05,74.7,5000
+FH13,Table IV p2242,int,N53,18,0.4,,400,PRdev,0.05,97.4,5000
+FH13,Table IV p2242,int,N53,18,0.4,,800,PRdev,0.05,100.0,5000
+FH13,Table V p2242,dint,N53,19,2.0,,100,C10,0.05,14.3,5000
+FH13,Table V p2242,dint,N53,19,2.0,,200,C10,0.05,26.0,5000
+FH13,Table V p2242,dint,N53,19,2.0,,400,C10,0.05,56.4,5000
+FH13,Table V p2242,dint,N53,19,2.0,,800,C10,0.05,92.0,5000
+FH13,Table V p2242,dint,N53,19,2.0,,200,Lipsitz,0.05,44.5,5000
+FH13,Table V p2242,dint,N53,19,2.0,,400,Lipsitz,0.05,78.9,5000
+FH13,Table V p2242,dint,N53,19,2.0,,800,Lipsitz,0.05,98.9,5000
+FH13,Table V p2242,dint,N53,19,2.0,,100,PRchi,0.05,26.7,5000
+FH13,Table V p2242,dint,N53,19,2.0,,200,PRchi,0.05,54.3,5000
+FH13,Table V p2242,dint,N53,19,2.0,,400,PRchi,0.05,88.9,5000
+FH13,Table V p2242,dint,N53,19,2.0,,800,PRchi,0.05,99.9,5000
+FH13,Table V p2242,dint,N53,19,2.0,,100,PRdev,0.05,32.5,5000
+FH13,Table V p2242,dint,N53,19,2.0,,200,PRdev,0.05,59.6,5000
+FH13,Table V p2242,dint,N53,19,2.0,,400,PRdev,0.05,90.1,5000
+FH13,Table V p2242,dint,N53,19,2.0,,800,PRdev,0.05,99.9,5000
+FH13,Table VI p2243,logx,N53,20,,,100,C10,0.05,5.22,5000
+FH13,Table VI p2243,logx,N53,20,,,200,C10,0.05,5.64,5000
+FH13,Table VI p2243,logx,N53,20,,,400,C10,0.05,5.52,5000
+FH13,Table VI p2243,logx,N53,20,,,800,C10,0.05,7.68,5000
+FH13,Table VI p2243,logx,N53,20,,,200,Lipsitz,0.05,8.18,5000
+FH13,Table VI p2243,logx,N53,20,,,400,Lipsitz,0.05,8.3,5000
+FH13,Table VI p2243,logx,N53,20,,,800,Lipsitz,0.05,9.7,5000
+FH13,Table VI p2243,logx,N53,20,,,100,PRchi,0.05,6.76,5000
+FH13,Table VI p2243,logx,N53,20,,,200,PRchi,0.05,6.14,5000
+FH13,Table VI p2243,logx,N53,20,,,400,PRchi,0.05,5.66,5000
+FH13,Table VI p2243,logx,N53,20,,,800,PRchi,0.05,5.76,5000
+FH13,Table VI p2243,logx,N53,20,,,100,PRdev,0.05,10.6,5000
+FH13,Table VI p2243,logx,N53,20,,,200,PRdev,0.05,8.08,5000
+FH13,Table VI p2243,logx,N53,20,,,400,PRdev,0.05,6.46,5000
+FH13,Table VI p2243,logx,N53,20,,,800,PRdev,0.05,5.62,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,100,C10,0.05,30.1,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,200,C10,0.05,48.2,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,400,C10,0.05,76.8,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,800,C10,0.05,98.1,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,100,Lipsitz,0.05,6.82,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,200,Lipsitz,0.05,6.66,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,400,Lipsitz,0.05,7.12,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,800,Lipsitz,0.05,10.2,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,100,PRchi,0.05,34.2,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,200,PRchi,0.05,54.3,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,400,PRchi,0.05,86.6,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,800,PRchi,0.05,99.4,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,100,PRdev,0.05,32.6,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,200,PRdev,0.05,53.8,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,400,PRdev,0.05,84.4,5000
+FH13,Table VII p2243,npo,N53,21-22,0.3,,800,PRdev,0.05,99.2,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,100,C10,0.05,32.1,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,200,C10,0.05,71.1,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,400,C10,0.05,97.9,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,800,C10,0.05,100.0,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,100,Lipsitz,0.05,9.3,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,200,Lipsitz,0.05,8.46,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,400,Lipsitz,0.05,9.48,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,800,Lipsitz,0.05,12.5,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,100,PRchi,0.05,57.8,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,200,PRchi,0.05,90.5,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,400,PRchi,0.05,99.7,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,800,PRchi,0.05,100.0,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,100,PRdev,0.05,60.0,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,200,PRdev,0.05,90.9,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,400,PRdev,0.05,99.7,5000
+FH13,Table VIII p2244,nominal,N53,23-24,,,800,PRdev,0.05,100.0,5000
