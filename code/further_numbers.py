@@ -5,7 +5,7 @@ Usage: python further_numbers.py [--final data/final] [--tex ../paper] [--out ..
 Everything comes from the stored p-values of the evaluation; nothing is simulated again.
  1 all published tests together, corrected for their number: every test runs at one common type I error rate, with its own critical
    values, and this rate is chosen so that at least one test rejects in 5% of the data sets without misfit of the same pool, model and n.
-   BAGofT, which ran on a sample, is left out.
+   BAGofT, which ran on a sample, is left out; on that sample the leads are computed with and without it.
  2 lead by the number of covariate columns in binary models at strengths of the misfit that occur for every number of columns, with
    equal weight for the types (from four columns on most ranges are doubled).
  3 the fully trained direct network on the data sets of the ablation table, also with the order of the categories reversed.
@@ -44,11 +44,11 @@ def smallest(nul, x):
     return np.where(np.isfinite(out), out, 1.0)
 
 
-def together(D, fam, reps, rng):
+def together(D, fam, reps, rng, tests=None):
     """Power of the corrected combination, power of the pretrained test and their difference with its standard error."""
     cells = []
     for n in NS:
-        g = D[D.n == n]; a, b = g[g.label == 0], g[g.label == 1]; cols = ["p_" + t for t in PUB[fam] if g["p_" + t].notna().any()]
+        g = D[D.n == n]; a, b = g[g.label == 0], g[g.label == 1]; cols = ["p_" + t for t in tests or PUB[fam] if g["p_" + t].notna().any()]
         cells.append((a[cols].to_numpy(float), a.p_N.to_numpy(float), [(b[b.type == t][cols].to_numpy(float), b[b.type == t].p_N.to_numpy(float)) for t in range(1, 7) if (b.type == t).sum() >= 5]))
 
     def one(draw):
@@ -59,7 +59,16 @@ def together(D, fam, reps, rng):
                 j = rng.integers(0, len(b), len(b)) if draw else np.arange(len(b)); c.append(reject(s0, smallest(A[i], B[j])).mean()); o.append(reject(a[i], b[j]).mean())
         return np.mean(c), np.mean(o)
 
-    c, o = one(False); s = np.array([one(True) for _ in range(reps)]); return c, o, o - c, (s[:, 1] - s[:, 0]).std(ddof=1)
+    c, o = one(False); s = np.array([one(True) for _ in range(reps)]); return c, o, o - c, (s[:, 1] - s[:, 0]).std(ddof=1) if reps else np.nan
+
+
+def bagoft(A):
+    """The corrected combination with and without BAGofT, on the data sets on which BAGofT ran."""
+    R = []
+    for q in POOLS:
+        D = A[(A.pool == q) & A.p_bagoft.notna()]; a, b = (together(D, "bin", 0, np.random.default_rng(1), t) for t in (None, PUB["bin"] + ["bagoft"]))
+        R.append(dict(part=1, what="the same on the sample of BAGofT, with BAGofT", group=q + " bin", sets=len(D), ours=b[1], other=b[0], diff=b[2])); R.append(dict(part=1, what="the same on the sample of BAGofT, without BAGofT", group=q + " bin", sets=len(D), ours=a[1], other=a[0], diff=a[2]))
+    d = [abs(R[i]["diff"] - R[i + 1]["diff"]) for i in range(0, len(R), 2)]; return R, f3(max(d))
 
 
 def columns(D, reps, rng):
@@ -115,7 +124,7 @@ def main():
     X = pd.DataFrame(R)
     for f, fn in FAM.items():
         x = X[X.group.str.endswith(f)]; M[f"RevAllMin{fn}"], M[f"RevAllMax{fn}"], M[f"RevAllLeadMin{fn}"], M[f"RevAllLeadMax{fn}"] = f3(x.other.min()), f3(x.other.max()), f3(x["diff"].min()), f3(x["diff"].max())
-    M["RevAllSEMax"] = f3(X.se.max())
+    M["RevAllSEMax"] = f3(X.se.max()); r, M["RevAllBagMax"] = bagoft(A); R += r
 
     # 2 the number of columns at equal strengths
     c = columns(A[A.fam == "bin"].reset_index(drop=True), a.reps, np.random.default_rng(12)); R += c

@@ -7,6 +7,14 @@ part,what,group,ours,other,diff,se,sets,test
 1,published tests together,held_out ord,0.49974,0.27147,0.22828,0.01329,,
 1,published tests together,textbook bin,0.44806,0.36912,0.07894,0.01102,,
 1,published tests together,textbook ord,0.4893,0.28689,0.20241,0.0134,,
+1,"the same on the sample of BAGofT, with BAGofT",basic bin,0.52162,0.39295,0.12866,,1988.0,
+1,"the same on the sample of BAGofT, without BAGofT",basic bin,0.52162,0.39174,0.12988,,1988.0,
+1,"the same on the sample of BAGofT, with BAGofT",broad bin,0.50043,0.4006,0.09983,,1947.0,
+1,"the same on the sample of BAGofT, without BAGofT",broad bin,0.50043,0.40131,0.09912,,1947.0,
+1,"the same on the sample of BAGofT, with BAGofT",held_out bin,0.45539,0.39693,0.05846,,1687.0,
+1,"the same on the sample of BAGofT, without BAGofT",held_out bin,0.45539,0.39157,0.06382,,1687.0,
+1,"the same on the sample of BAGofT, with BAGofT",textbook bin,0.48032,0.43327,0.04705,,2000.0,
+1,"the same on the sample of BAGofT, without BAGofT",textbook bin,0.48032,0.43657,0.04375,,2000.0,
 2,same strengths,1 to 1,0.45996,0.44423,0.01573,0.01774,771.0,stukel
 2,same strengths,2 to 3,0.47166,0.38007,0.09159,0.01214,2200.0,projp
 2,same strengths,4 to 7,0.38249,0.19049,0.19201,0.01399,2602.0,proj

@@ -23,7 +23,7 @@ def main():
     for K, g in m.groupby("K"):
         rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{{2 + len(cols)}}}{{l}}{{\\emph{{{'Binary models' if K == 2 else 'Ordinal models with four categories'}}}}} \\\\"]
         for r in g.itertuples():
-            rows.append([str(r.n), str(r.p)] + [sec(getattr(r, c)) for c, _ in cols])
+            rows.append([str(r.n), str(r.p)] + ["" if K > 2 and i > 2 else sec(getattr(r, c)) for i, (c, _) in enumerate(cols)])                # the published tests are those of binary models
     pub = len(cols) - 3
     table(a.tex + "/tables/bf_time.tex", ["$n$", "$p$"] + [h for _, h in cols], rows, "rr" + "r" * len(cols),
           f"& & \\multicolumn{{3}}{{c}}{{Pretrained test}} & \\multicolumn{{{pub}}}{{c}}{{Published}} \\\\ \\cmidrule(lr){{3-5}} \\cmidrule(lr){{6-{5 + pub}}}")
