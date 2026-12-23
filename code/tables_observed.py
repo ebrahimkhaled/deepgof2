@@ -16,8 +16,8 @@ from tables_main import table
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = "data"
 OUT = {"horse_colic_surgery", "lowbwt", "lowbwt_bwt4"}                      # outside the range of the test, not among the 20 sets
-BIN = [("hl", "HL"), ("lecessie", "Sum sq."), ("mccg", "McCull."), ("stukel", "Stukel"), ("giviti", "GiViTI"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "SZ raw"), ("ygn", "Yang"), ("grp", "GRP"), ("bagoft", "BAGofT"), ("spark", "SPARK"), ("gtps", "Splines"), ("gtks", "Smooth."), ("gtli", "Inter.")]
-ORD = [("po", "PO score"), ("brant", "Brant"), ("lipsitz", "Lipsitz"), ("hlord", "Ord. HL"), ("ygn", "Yang")]
+BIN = [("hl", "HL"), ("lecessie", "\\shortstack{Sum\\\\sq.}"), ("mccg", "McCull."), ("stukel", "Stukel"), ("giviti", "GiViTI"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "\\shortstack{SZ\\\\raw}"), ("ygn", "Yang"), ("grp", "GRP"), ("bagoft", "BAGofT"), ("spark", "SPARK"), ("gtps", "Splines"), ("gtks", "Smooth."), ("gtli", "Inter.")]
+ORD = [("po", "\\shortstack{PO\\\\score}"), ("brant", "Brant"), ("lipsitz", "Lipsitz"), ("hlord", "\\shortstack{Ord.\\\\HL}"), ("ygn", "Yang")]
 
 
 HEAD2 = "\\shortstack{Deep\\\\GOF-2}"                                  # the name of the test in two lines, because the table is wide
