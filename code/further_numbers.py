@@ -14,6 +14,8 @@ Everything comes from the stored p-values of the evaluation; nothing is simulate
  6 standard errors of the leads with real covariates when whole source data sets are resampled.
  7 real responses: detection and false alarms with the leverage factor, and the test that is told the term where that term is the main misfit.
  8 type I error rates at the 10% and 20% level.
+ 9 wrong links: ordinal models against the test of Yang et al. without the responses moved to a wrong category, and the Cauchy link in
+   binary models against the score test of Stukel.
 Writes the csv file and tables/numbers_bf_review.tex.
 """
 import argparse, json, os, sys
@@ -21,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 sys.dont_write_bytecode = True
-from names import NS
+from names import NS, SUBS, TYPES
 from report import BIN, ORD, Pool, cut, load, rd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(HERE)
@@ -112,6 +114,17 @@ def columns(D, reps, rng):
     return res
 
 
+def links(A, reps, rng):
+    """Leads on wrong links by pool: the link functions alone in ordinal models, the Cauchy link in binary models."""
+    R, M = [], {}
+    for what, key, f, t, pick in (("link functions alone", "LinkOnly", "ord", "ygn", lambda s: s != SUBS.index("flip")), ("Cauchy link", "Cauchy", "bin", "stukel", lambda s: s == SUBS.index("cauchit"))):
+        for q, pn in POOLS.items():
+            g = A[(A.pool == q) & (A.fam == f) & ((A.label == 0) | ((A.type == TYPES.index("link")) & pick(A["sub"])))].reset_index(drop=True); P = Pool(g, ["N", t]); e = P.adj(); B = [P.adj(rng) for _ in range(reps)]
+            R.append(dict(part=9, what=what, group=q + " " + f, sets=int((g.label == 1).sum()), test=t, ours=e["N"], other=e[t], diff=e["N"] - e[t], se=np.std([b["N"] - b[t] for b in B], ddof=1))); M[f"Rev{key}{pn}"] = f3(R[-1]["diff"])
+        d = [r["diff"] for r in R if r["what"] == what]; M[f"Rev{key}Min"], M[f"Rev{key}Max"] = f3(min(d)), f3(max(d))
+    return R, M
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--final", default="data/final"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--out", default=BASE + "/results/further/review.csv"); ap.add_argument("--reps", type=int, default=200)
     a = ap.parse_args(); R, M = [], {}; spec = lambda f: json.load(open(f"{a.final}/{f}", encoding="utf-8"))
@@ -175,6 +188,9 @@ def main():
         x = A[(A.fam == f) & (A.label == 0)].p_N
         for v, w in ((.1, "Ten"), (.2, "Twenty")):
             M[f"RevRate{w}{fn}"] = f3((x <= v).mean()); R.append(dict(part=8, what=f"type I error rate at {v}", group=f, sets=len(x), ours=(x <= v).mean()))
+
+    # 9 wrong links
+    r, m = links(A, a.reps, np.random.default_rng(15)); R += r; M.update(m)
     R = pd.DataFrame(R).round(5); R.to_csv(a.out, index=False); print(R.to_string())
     with open(a.tex + "/tables/numbers_bf_review.tex", "w", encoding="utf-8", newline="\n") as h:
         h.write("% written by code/further_numbers.py -- do not edit by hand\n" + "".join(f"\\newcommand{{\\bf{k}}}{{{v}}}\n" for k, v in M.items()))

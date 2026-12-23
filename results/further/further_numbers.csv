@@ -41,3 +41,11 @@ part,what,group,ours,other,diff,se,sets,test
 8,type I error rate at 0.2,bin,0.22039,,,,12151.0,
 8,type I error rate at 0.1,ord,0.11013,,,,16245.0,
 8,type I error rate at 0.2,ord,0.22505,,,,16245.0,
+9,link functions alone,basic ord,0.46174,0.47011,-0.00837,0.01384,1434.0,ygn
+9,link functions alone,broad ord,0.46751,0.43635,0.03116,0.01389,1155.0,ygn
+9,link functions alone,held_out ord,0.439,0.42869,0.01031,0.02151,527.0,ygn
+9,link functions alone,textbook ord,0.30804,0.39224,-0.08419,0.01916,1065.0,ygn
+9,Cauchy link,basic bin,0.42325,0.53143,-0.10817,0.02463,264.0,stukel
+9,Cauchy link,broad bin,0.33265,0.45689,-0.12425,0.02963,186.0,stukel
+9,Cauchy link,held_out bin,0.37055,0.42708,-0.05653,0.04196,86.0,stukel
+9,Cauchy link,textbook bin,0.29267,0.43792,-0.14525,0.02717,359.0,stukel
