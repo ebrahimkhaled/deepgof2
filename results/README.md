@@ -34,7 +34,7 @@
 | `theory/theory_3200.csv` | type I error rate of trained and of random networks by sample size |
 | `theory/local_power.csv` | power against misfits that shrink with the sample size |
 | `times.csv` | computing times in seconds |
-| `times_added.csv` | computing times of the published tests added later (BAGofT with its package, one data set) |
+| `times_added.csv` | computing times of the published tests added later (BAGofT with its package, one data set; `ygn` with the package assessor) |
 | `textbook_observed.csv` | p-values for the observed responses of the textbook data |
 | `evaluation/p_values_<pool>.csv.gz` | the p-value of every test on every data set of the evaluation (`_reversed`: with the order of the categories reversed) |
 | `evaluation/figures.json` | the numbers behind Figures S1 to S8 (`figures_appendix.py`) |
@@ -49,6 +49,6 @@ Names of the tests: `pretrained` (DeepGOF-2: draws at the fit, the main version)
 `projp` projection test, `proj` the same with raw residuals, `grp` generalized residual prediction, `gtps`, `gtks`, `gtli` global test with P-splines, smoothing and interactions,
 `po` score test for proportional odds, `brant`, `lipsitz`, `hlord` ordinal Hosmer-Lemeshow; `mmd` and `skce` kernel tests, `c2st` and `c2stl` classifier two-sample test with accuracy and
 mean output; added later: `szp` and `sz` Stute-Zhu with Pearson and raw residuals, `giviti` GiViTI calibration test, `mccg` McCullagh, `spark` SPARK, `bagoft` BAGofT (a random sample of 2,000
-data sets of each pool).
+data sets of each pool), and, for binary and ordinal models, `ygn` the test of Yang, Genest and Neslehova (2026).
 
 `textbook_observed.csv` has three data sets that are not in the pool (`lowbwt`, `lowbwt_bwt4`, `horse_colic_surgery`), because they have too few rows for their number of columns.

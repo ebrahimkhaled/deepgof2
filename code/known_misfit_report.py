@@ -38,10 +38,11 @@ ALPHA, CONS, MINFIT, MINSUB = 0.05, 0.05, 0.80, 20
 USED = {"burn", "womenlf", "wvs", "housing"}          # covariates already used to choose the network
 GT = os.environ.get("KNOWN_GT", "scores/known_global_test")      # the global test, csv files of global_test.R in L1 and L2
 PUB2 = os.environ.get("KNOWN_PUB2", "data/published2/all")                  # the tests of published_tests_added.R
+DISCRETE = os.environ.get("KNOWN_DISCRETE", "data/discrete/all")                # the test of published_test_discrete.R
 PEARSON = os.environ.get("KNOWN_PEARSON", "data/pearson")            # the projection test with Pearson residuals
-NAMES = dict(projp="projection, Pearson residuals", proj="projection.gof", grp="GRPtest", gtps="global, P-splines", gtks="global, smoothing", gtli="global, interactions", lecessie="le Cessie", hl="Hosmer-Lemeshow", stukel="Stukel", szp="Stute-Zhu", sz="Stute-Zhu, raw residuals", spark="SPARK", giviti="GiViTI", mccg="McCullagh", bagoft="BAGofT", po="PO score",
+NAMES = dict(projp="projection, Pearson residuals", proj="projection.gof", grp="GRPtest", gtps="global, P-splines", gtks="global, smoothing", gtli="global, interactions", lecessie="le Cessie", hl="Hosmer-Lemeshow", stukel="Stukel", szp="Stute-Zhu", sz="Stute-Zhu, raw residuals", spark="SPARK", giviti="GiViTI", mccg="McCullagh", ygn="Yang et al.", bagoft="BAGofT", po="PO score",
              brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL", term="knows the term")
-RIVALS = dict(bin=["projp", "proj", "grp", "gtps", "gtks", "gtli", "lecessie", "hl", "stukel", "szp", "sz", "spark", "giviti", "mccg", "bagoft"], ord=["po", "brant", "lipsitz", "hlord"])
+RIVALS = dict(bin=["projp", "proj", "grp", "gtps", "gtks", "gtli", "lecessie", "hl", "stukel", "szp", "sz", "spark", "giviti", "mccg", "bagoft", "ygn"], ord=["po", "brant", "lipsitz", "hlord", "ygn"])
 QUICK = ["po", "brant", "lipsitz", "hlord", "hl", "lecessie"]
 DETECT, ALARM, OTHER = "detection, simple model", "false alarms, adequate model", "corrected model, not adequate"
 UNUSED = DETECT + ", sets not used to choose the network"
@@ -77,6 +78,7 @@ def collect(pool, nets):
     g = [pd.read_csv(x) for x in sorted(glob.glob(os.path.join(GT, pool, "gt_*.csv")))]; g = [x for x in g if len(x)]
     d = d.merge(pd.concat(g, ignore_index=True)[["file", "p_gtps", "p_gtks", "p_gtli"]], on="file", how="left") if g else d.assign(p_gtps=np.nan, p_gtks=np.nan, p_gtli=np.nan)
     u = pd.read_csv(os.path.join(PUB2, pool + ".csv")); d = d.merge(u[["i"] + ["p_" + c for c in ("szp", "sz", "spark", "giviti", "mccg", "bagoft")]], on="i", how="left")
+    d = d.merge(pd.read_csv(os.path.join(DISCRETE, pool + ".csv"))[["i", "p_ygn"]], on="i", how="left")
     for name, dirs in nets.items():
         f = sorted(glob.glob(os.path.join(dirs[pool], "rows_*.csv")))
         v = pd.concat([pd.read_csv(x, usecols=["file", "p_net"]) for x in f], ignore_index=True)
@@ -104,7 +106,7 @@ def rates(D, nets):
         for (st, fam, n), g in d[(d.full == 0) & d.done].groupby(["set", "fam", "n"], sort=False):
             ok = g[g.fit_ok == 1]
             for q in methods(fam, nets, pool):
-                slow = q in ("proj", "projp", "grp", "szp", "sz", "spark", "giviti", "mccg", "bagoft"); m, r, se = rate(ok[f"p_{q}"])
+                slow = q in ("proj", "projp", "grp", "szp", "sz", "spark", "giviti", "mccg", "bagoft") or (q == "ygn" and fam == "bin"); m, r, se = rate(ok[f"p_{q}"])
                 out.append(dict(pool=pool, set=st, fam=fam, p=int(g.p.iloc[0]), n=n, method=q, subsamples=int(g.slow.sum()) if slow else len(g),
                                 good_fits=int((ok.slow == 1).sum()) if slow else len(ok), fit_share=len(ok) / len(g), with_p=m, rate=r, se=se))
     return pd.DataFrame(out)

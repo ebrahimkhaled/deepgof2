@@ -14,7 +14,7 @@ from tables_more import macros
 from tables_main import BASE, BIN, FAMS, ML, NAME, ORD, POOLS, f3, table
 
 SHORT = dict(projp="projection", proj="projection, raw", grp="GRP", szp="Stute–Zhu", sz="Stute–Zhu, raw", bagoft="BAGofT", spark="SPARK", gtps="global, P-splines", gtks="global, smoothing", gtli="global, interactions", stukel="Stukel",
-             giviti="GiViTI", lecessie="sum of squares", mccg="McCullagh", hl="Hosmer–Lemeshow", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL")
+             giviti="GiViTI", lecessie="sum of squares", mccg="McCullagh", hl="Hosmer–Lemeshow", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL", ygn="Yang et al.")
 BLUE, DARK, GRAY, INK = "#2a6fbb", "#3a3a38", "#a9a9a4", "#222222"
 
 

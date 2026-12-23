@@ -95,12 +95,12 @@ Rscript collection.R ../data/collections ../work/KEEPOUT.rds $GOF_RES
 
 The published tests run in three steps: the fast ones with the pools (`rivals=1`), the projection test and the GRP test afterwards with the
 mode `slow` of the same programs, and the others with programs of their own: `global_test.R` (global test), `stukel.py` (score test of Stukel),
-`projection_pearson.R` (projection test with Pearson residuals) and `published_tests_added.R` (Stute-Zhu, SPARK, GiViTI, McCullagh, and BAGofT with
-`bagoft_c.R`). The three methods from machine learning run with `ml_tests_run.py`.
+`projection_pearson.R` (projection test with Pearson residuals), `published_tests_added.R` (Stute-Zhu, SPARK, GiViTI, McCullagh, and BAGofT with
+`bagoft_c.R`) and `published_test_discrete.R` (the test of Yang, Genest and Neslehova 2026, for binary and ordinal models). The three methods from machine learning run with `ml_tests_run.py`.
 
 Other studies of the paper: `other_designs.R` (simulation designs of other authors), `design_spark.R` (simulation of the SPARK paper),
-`theory_check.py` and `local_power.py` (checks of the theory), `penalized_fit.R` (the penalized fit of the R package), `timing.R` and `timing_added.R`
-(computing times), `examples.R` (the two examples).
+`theory_check.py` and `local_power.py` (checks of the theory), `penalized_fit.R` (the penalized fit of the R package), `timing.R`, `timing_added.R`
+and `timing_discrete.R` (computing times), `examples.R` (the two examples).
 
 ## Training
 

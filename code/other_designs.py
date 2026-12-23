@@ -21,7 +21,7 @@ import pandas as pd
 from report import cut, power
 from tables_main import BASE, TEXT, table
 
-BIN = ["projp", "proj", "szp", "sz", "bagoft", "spark", "gtps", "gtks", "gtli", "stukel", "giviti", "lecessie", "mccg", "hl"]; ORD = ["po", "brant", "lipsitz", "hlord"]
+BIN = ["projp", "proj", "szp", "sz", "ygn", "bagoft", "spark", "gtps", "gtks", "gtli", "stukel", "giviti", "lecessie", "mccg", "hl"]; ORD = ["po", "brant", "lipsitz", "hlord", "ygn"]
 PAPERS = [("H97", "Hos", "Hosmer and Hjort (2002), binary models", BIN), ("L24", "Liu", "Liu et al.\\ (2024), binary models", BIN),
           ("FH13", "Fag", "Fagerland and Hosmer (2013), ordinal models", ORD)]
 KINDS = ["quad", "int", "log", "npo", "nominal", "asym", "cloglog", "short", "S1", "S2", "S3", "S4"]                     # order in the table
@@ -29,7 +29,7 @@ BASIS = dict(asym="logit", cloglog="logit", short="logit", log="linear", nominal
 TYPES = [("Square", ["quad", "S1", "S2"]), ("Product", ["int", "S3", "S4"]), ("Link", ["asym", "cloglog", "short"]),                 # binary designs of both papers
          ("OneColumn", ["quad", "asym", "cloglog", "short", "S1"]), ("MoreColumns", ["int", "S2", "S3", "S4"]), ("All", None)]
 MACRO = dict(quad="Square", int="Product", log="Logarithm", npo="Slopes", nominal="Nominal", asym="Asymmetric", cloglog="Cloglog", short="Short", S1="One", S2="Two", S3="Three", S4="Four")
-HEAD = dict(projp="Proj.", proj="Raw", gtps="Splines", gtks="Smooth.", gtli="Inter.", stukel="Stukel", lecessie="SS", hl="HL", szp="SZ", sz="SZ raw", bagoft="BAGofT", spark="SPARK", giviti="GiViTI", mccg="McCull.", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="Ord.\\ HL")
+HEAD = dict(projp="Proj.", proj="Raw", gtps="Splines", gtks="Smooth.", gtli="Inter.", stukel="Stukel", lecessie="SS", hl="HL", szp="SZ", sz="SZ raw", bagoft="BAGofT", spark="SPARK", giviti="GiViTI", mccg="McCull.", ygn="Yang", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="Ord.\\ HL")
 MINSETS = 100                                                                                                            # p-values needed for a rate
 fmt = lambda v, d: "--" if v is None or not np.isfinite(v) else f"{0 if abs(v) < .5 * 10 ** -d else v:.{d}f}".replace("-", "$-$")     # no minus sign before a zero
 f2, f3 = lambda v: fmt(v, 2), lambda v: fmt(v, 3)
@@ -60,7 +60,9 @@ def with_pearson(data, D):
     if ((D.q_y.notna()) & ((D.q_y != D.fp_y) | ((D.q_x - D.fp_x).abs() > 1e-6))).any():
         raise SystemExit("the second pass did not make the same data sets")
     D = D.drop(columns=["q_y", "q_x"]); E = pd.read_csv(f"{os.path.dirname(data)}/published2/all/EX.csv"); E["cell"], E["set"] = E.i // 10000, E.i % 10000          # published_tests_added.py has checked the data sets
-    return D.merge(E[["cell", "set"] + [c for c in E if c.startswith("p_")]], on=["cell", "set"], how="left")
+    D = D.merge(E[["cell", "set"] + [c for c in E if c.startswith("p_")]], on=["cell", "set"], how="left")
+    Y = pd.read_csv(f"{os.path.dirname(data)}/discrete/all/EX.csv"); Y["cell"], Y["set"] = Y.i // 10000, Y.i % 10000          # published_test_discrete.py has checked the data sets
+    return D.merge(Y[["cell", "set", "p_ygn"]], on=["cell", "set"], how="left")
 
 
 class Study:
@@ -182,7 +184,7 @@ def main():
         v = est[[(c, t) for c in m.cell]].dropna(); M["Low" + t.capitalize()] = f3(v.min()); M["First" + t.capitalize()] = word(first.count(t)); print(f"{t}: lowest power {v.min():.3f}, best published test in {first.count(t)} of {len(first)} cells")
     M["FirstTests"] = word(len(set(first))); M["LowFirstMax"] = f3(max(float(M["Low" + t.capitalize()]) for t in set(first))); E = pd.DataFrame(keep); E.round(5).to_csv(a.out + "/external.csv", index=False)
     v = E[(E.row == "no misfit") & (E.design == "all") & (E.n != "all")]
-    for t in ["net"] + BIN + ORD:
+    for t in dict.fromkeys(["net"] + BIN + ORD):
         q = v[v.test == t].rate.dropna(); M["LevMin" + t.capitalize()], M["LevMax" + t.capitalize()] = f3(q.min()), f3(q.max())
     table(a.tex + "/tables/bf_external.tex", head(BIN), rows, "lr" + "c" * (2 + len(BIN))); table(a.tex + "/tables/bf_external_ord.tex", head(ORD), R2, "lr" + "c" * (2 + len(ORD)))
     E["cell"] = E.design + " " + E.strength.map(lambda u: "" if pd.isna(u) else f"{u:g}") + " n=" + E.n.astype(str)

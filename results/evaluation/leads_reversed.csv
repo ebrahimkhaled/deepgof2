@@ -23,6 +23,7 @@ held_out,bin,all,all,pretrained,spark,0,0,0.44677,0.05606,0.39072,0.01634
 held_out,bin,all,all,pretrained,giviti,0,0,0.44677,0.1987,0.24808,0.01627
 held_out,bin,all,all,pretrained,mccg,0,0,0.44677,0.1554,0.29137,0.01816
 held_out,bin,all,all,pretrained,bagoft,0,0,0.44677,0.19877,0.24801,0.01911
+held_out,bin,all,all,pretrained,ygn,0,0,0.44677,0.19128,0.25549,0.01791
 held_out,bin,type,smooth,pretrained,leverage,0,0,0.74765,0.75014,-0.0025,0.00977
 held_out,bin,type,smooth,pretrained,direct,0,0,0.74765,0.59096,0.15668,0.02317
 held_out,bin,type,smooth,leverage,direct,0,0,0.75014,0.59096,0.15918,0.02414
@@ -47,6 +48,7 @@ held_out,bin,type,smooth,pretrained,spark,0,0,0.74765,0.05644,0.69121,0.02561
 held_out,bin,type,smooth,pretrained,giviti,0,0,0.74765,0.24813,0.49952,0.02682
 held_out,bin,type,smooth,pretrained,mccg,0,0,0.74765,0.18826,0.55939,0.0285
 held_out,bin,type,smooth,pretrained,bagoft,0,0,0.74765,0.52488,0.22277,0.03586
+held_out,bin,type,smooth,pretrained,ygn,0,0,0.74765,0.22882,0.51883,0.02901
 held_out,bin,type,interaction,pretrained,leverage,0,0,0.5825,0.57254,0.00996,0.00919
 held_out,bin,type,interaction,pretrained,direct,0,0,0.5825,0.31703,0.26547,0.02903
 held_out,bin,type,interaction,leverage,direct,0,0,0.57254,0.31703,0.25551,0.02929
@@ -71,6 +73,7 @@ held_out,bin,type,interaction,pretrained,spark,0,0,0.5825,0.05361,0.52889,0.0269
 held_out,bin,type,interaction,pretrained,giviti,0,0,0.5825,0.21231,0.37019,0.02932
 held_out,bin,type,interaction,pretrained,mccg,0,0,0.5825,0.20129,0.3812,0.02901
 held_out,bin,type,interaction,pretrained,bagoft,0,0,0.5825,0.20208,0.38041,0.03555
+held_out,bin,type,interaction,pretrained,ygn,0,0,0.5825,0.18903,0.39347,0.02759
 held_out,bin,type,link,pretrained,leverage,0,0,0.21519,0.22003,-0.00484,0.00594
 held_out,bin,type,link,pretrained,direct,0,0,0.21519,0.23089,-0.01571,0.0221
 held_out,bin,type,link,leverage,direct,0,0,0.22003,0.23089,-0.01086,0.02187
@@ -95,6 +98,7 @@ held_out,bin,type,link,pretrained,spark,0,0,0.21519,0.05621,0.15898,0.02516
 held_out,bin,type,link,pretrained,giviti,0,0,0.21519,0.20369,0.0115,0.02264
 held_out,bin,type,link,pretrained,mccg,0,0,0.21519,0.15074,0.06445,0.02578
 held_out,bin,type,link,pretrained,bagoft,0,0,0.21519,0.04026,0.17493,0.02754
+held_out,bin,type,link,pretrained,ygn,0,0,0.21519,0.21437,0.00082,0.01941
 held_out,bin,type,scale,pretrained,leverage,0,0,0.35238,0.3397,0.01268,0.01077
 held_out,bin,type,scale,pretrained,direct,0,0,0.35238,0.36909,-0.01671,0.02406
 held_out,bin,type,scale,leverage,direct,0,0,0.3397,0.36909,-0.02939,0.02618
@@ -119,6 +123,7 @@ held_out,bin,type,scale,pretrained,spark,0,0,0.35238,0.05107,0.30131,0.02613
 held_out,bin,type,scale,pretrained,giviti,0,0,0.35238,0.21102,0.14136,0.02331
 held_out,bin,type,scale,pretrained,mccg,0,0,0.35238,0.10097,0.25142,0.02571
 held_out,bin,type,scale,pretrained,bagoft,0,0,0.35238,0.09226,0.26012,0.02994
+held_out,bin,type,scale,pretrained,ygn,0,0,0.35238,0.17593,0.17645,0.02479
 held_out,bin,type,mixture,pretrained,leverage,0,0,0.33615,0.32355,0.01261,0.00865
 held_out,bin,type,mixture,pretrained,direct,0,0,0.33615,0.28565,0.0505,0.02232
 held_out,bin,type,mixture,leverage,direct,0,0,0.32355,0.28565,0.0379,0.02362
@@ -143,6 +148,7 @@ held_out,bin,type,mixture,pretrained,spark,0,0,0.33615,0.06295,0.2732,0.02595
 held_out,bin,type,mixture,pretrained,giviti,0,0,0.33615,0.11833,0.21782,0.02502
 held_out,bin,type,mixture,pretrained,mccg,0,0,0.33615,0.13576,0.20039,0.02546
 held_out,bin,type,mixture,pretrained,bagoft,0,0,0.33615,0.13435,0.2018,0.03041
+held_out,bin,type,mixture,pretrained,ygn,0,0,0.33615,0.14826,0.18789,0.02444
 held_out,bin,n,100,pretrained,leverage,0,0,0.34745,0.34605,0.0014,0.0121
 held_out,bin,n,100,pretrained,direct,0,0,0.34745,0.28977,0.05768,0.02919
 held_out,bin,n,100,leverage,direct,0,0,0.34605,0.28977,0.05628,0.02893
@@ -167,6 +173,7 @@ held_out,bin,n,100,pretrained,spark,0,0,0.34745,0.0647,0.28275,0.02802
 held_out,bin,n,100,pretrained,giviti,0,0,0.34745,0.17546,0.17199,0.02753
 held_out,bin,n,100,pretrained,mccg,0,0,0.34745,0.15514,0.19231,0.03229
 held_out,bin,n,100,pretrained,bagoft,0,0,0.34745,0.20036,0.14709,0.02982
+held_out,bin,n,100,pretrained,ygn,0,0,0.34745,0.15552,0.19193,0.04395
 held_out,bin,n,200,pretrained,leverage,0,0,0.41229,0.39647,0.01582,0.01548
 held_out,bin,n,200,pretrained,direct,0,0,0.41229,0.33104,0.08125,0.04314
 held_out,bin,n,200,leverage,direct,0,0,0.39647,0.33104,0.06543,0.04662
@@ -191,6 +198,7 @@ held_out,bin,n,200,pretrained,spark,0,0,0.41229,0.07049,0.3418,0.03248
 held_out,bin,n,200,pretrained,giviti,0,0,0.41229,0.18516,0.22713,0.0267
 held_out,bin,n,200,pretrained,mccg,0,0,0.41229,0.12444,0.28785,0.03147
 held_out,bin,n,200,pretrained,bagoft,0,0,0.41229,0.20991,0.20238,0.03501
+held_out,bin,n,200,pretrained,ygn,0,0,0.41229,0.14959,0.2627,0.02978
 held_out,bin,n,400,pretrained,leverage,0,0,0.46045,0.45702,0.00343,0.01304
 held_out,bin,n,400,pretrained,direct,0,0,0.46045,0.36723,0.09321,0.03483
 held_out,bin,n,400,leverage,direct,0,0,0.45702,0.36723,0.08979,0.03658
@@ -215,6 +223,7 @@ held_out,bin,n,400,pretrained,spark,0,0,0.46045,0.05973,0.40071,0.03841
 held_out,bin,n,400,pretrained,giviti,0,0,0.46045,0.2104,0.25005,0.04385
 held_out,bin,n,400,pretrained,mccg,0,0,0.46045,0.14743,0.31302,0.042
 held_out,bin,n,400,pretrained,bagoft,0,0,0.46045,0.15279,0.30765,0.0432
+held_out,bin,n,400,pretrained,ygn,0,0,0.46045,0.24256,0.21789,0.03512
 held_out,bin,n,800,pretrained,leverage,0,0,0.56691,0.56523,0.00169,0.00528
 held_out,bin,n,800,pretrained,direct,0,0,0.56691,0.44686,0.12005,0.03317
 held_out,bin,n,800,leverage,direct,0,0,0.56523,0.44686,0.11836,0.03381
@@ -239,6 +248,7 @@ held_out,bin,n,800,pretrained,spark,0,0,0.56691,0.02931,0.53761,0.03118
 held_out,bin,n,800,pretrained,giviti,0,0,0.56691,0.22376,0.34315,0.03124
 held_out,bin,n,800,pretrained,mccg,0,0,0.56691,0.19461,0.3723,0.03434
 held_out,bin,n,800,pretrained,bagoft,0,0,0.56691,0.23201,0.3349,0.0452
+held_out,bin,n,800,pretrained,ygn,0,0,0.56691,0.21747,0.34944,0.03082
 held_out,ord,all,all,pretrained,leverage,0,0,0.51021,0.50666,0.00354,0.0033
 held_out,ord,all,all,pretrained,direct,0,0,0.51021,0.43031,0.0799,0.01226
 held_out,ord,all,all,leverage,direct,0,0,0.50666,0.43031,0.07635,0.01203
@@ -253,6 +263,7 @@ held_out,ord,all,all,pretrained,brant,0,0,0.51021,0.08318,0.42703,0.01755
 held_out,ord,all,all,pretrained,brant_gofcat,0,0,0.51021,0.07872,0.43148,0.01716
 held_out,ord,all,all,pretrained,lipsitz,0,0,0.51021,0.1295,0.38071,0.01384
 held_out,ord,all,all,pretrained,hlord,0,0,0.51021,0.15663,0.35358,0.01455
+held_out,ord,all,all,pretrained,ygn,0,0,0.51021,0.18572,0.32449,0.01314
 held_out,ord,type,smooth,pretrained,leverage,0,0,0.61171,0.61065,0.00106,0.00574
 held_out,ord,type,smooth,pretrained,direct,0,0,0.61171,0.42731,0.18439,0.02195
 held_out,ord,type,smooth,leverage,direct,0,0,0.61065,0.42731,0.18333,0.0218
@@ -267,6 +278,7 @@ held_out,ord,type,smooth,pretrained,brant,0,0,0.61171,0.0448,0.56691,0.02504
 held_out,ord,type,smooth,pretrained,brant_gofcat,0,0,0.61171,0.03633,0.57538,0.02506
 held_out,ord,type,smooth,pretrained,lipsitz,1,0,0.61171,0.19912,0.41259,0.02625
 held_out,ord,type,smooth,pretrained,hlord,0,0,0.61171,0.11977,0.49193,0.02573
+held_out,ord,type,smooth,pretrained,ygn,0,0,0.61171,0.08041,0.53129,0.02565
 held_out,ord,type,interaction,pretrained,leverage,0,0,0.39672,0.38662,0.0101,0.00593
 held_out,ord,type,interaction,pretrained,direct,0,0,0.39672,0.14949,0.24723,0.02393
 held_out,ord,type,interaction,leverage,direct,0,0,0.38662,0.14949,0.23713,0.02323
@@ -281,6 +293,7 @@ held_out,ord,type,interaction,pretrained,brant,0,0,0.39672,0.07128,0.32544,0.024
 held_out,ord,type,interaction,pretrained,brant_gofcat,0,0,0.39672,0.06617,0.33055,0.02483
 held_out,ord,type,interaction,pretrained,lipsitz,1,0,0.39672,0.1397,0.25702,0.02594
 held_out,ord,type,interaction,pretrained,hlord,0,0,0.39672,0.08834,0.30839,0.02478
+held_out,ord,type,interaction,pretrained,ygn,0,0,0.39672,0.07937,0.31735,0.02411
 held_out,ord,type,link,pretrained,leverage,0,0,0.43672,0.44187,-0.00515,0.00629
 held_out,ord,type,link,pretrained,direct,0,0,0.43672,0.43206,0.00466,0.01687
 held_out,ord,type,link,leverage,direct,0,0,0.44187,0.43206,0.00981,0.01689
@@ -294,7 +307,8 @@ held_out,ord,type,link,pretrained,po,0,1,0.43672,0.1499,0.28682,0.02179
 held_out,ord,type,link,pretrained,brant,0,0,0.43672,0.05505,0.38167,0.02314
 held_out,ord,type,link,pretrained,brant_gofcat,0,0,0.43672,0.05972,0.377,0.02322
 held_out,ord,type,link,pretrained,lipsitz,0,0,0.43672,0.14508,0.29164,0.02178
-held_out,ord,type,link,pretrained,hlord,1,0,0.43672,0.27253,0.1642,0.02261
+held_out,ord,type,link,pretrained,hlord,0,0,0.43672,0.27253,0.1642,0.02261
+held_out,ord,type,link,pretrained,ygn,1,0,0.43672,0.36739,0.06933,0.0201
 held_out,ord,type,npo,pretrained,leverage,0,0,0.50096,0.49971,0.00125,0.00509
 held_out,ord,type,npo,pretrained,direct,0,0,0.50096,0.47489,0.02607,0.01829
 held_out,ord,type,npo,leverage,direct,0,0,0.49971,0.47489,0.02482,0.01828
@@ -309,6 +323,7 @@ held_out,ord,type,npo,pretrained,brant,0,0,0.50096,0.09794,0.40302,0.0281
 held_out,ord,type,npo,pretrained,brant_gofcat,0,0,0.50096,0.08828,0.41268,0.02876
 held_out,ord,type,npo,pretrained,lipsitz,0,0,0.50096,0.06659,0.43437,0.02333
 held_out,ord,type,npo,pretrained,hlord,0,0,0.50096,0.14482,0.35614,0.02553
+held_out,ord,type,npo,pretrained,ygn,0,0,0.50096,0.19969,0.30127,0.02362
 held_out,ord,type,scale,pretrained,leverage,0,0,0.62345,0.62031,0.00314,0.00408
 held_out,ord,type,scale,pretrained,direct,0,0,0.62345,0.64867,-0.02522,0.01725
 held_out,ord,type,scale,leverage,direct,0,0,0.62031,0.64867,-0.02836,0.01744
@@ -323,6 +338,7 @@ held_out,ord,type,scale,pretrained,brant,0,0,0.62345,0.13852,0.48493,0.028
 held_out,ord,type,scale,pretrained,brant_gofcat,0,0,0.62345,0.1399,0.48355,0.02717
 held_out,ord,type,scale,pretrained,lipsitz,0,0,0.62345,0.09337,0.53008,0.02429
 held_out,ord,type,scale,pretrained,hlord,0,0,0.62345,0.16186,0.46159,0.02519
+held_out,ord,type,scale,pretrained,ygn,0,0,0.62345,0.23218,0.39127,0.02347
 held_out,ord,type,mixture,pretrained,leverage,0,0,0.49169,0.48083,0.01086,0.00555
 held_out,ord,type,mixture,pretrained,direct,0,0,0.49169,0.44945,0.04224,0.02116
 held_out,ord,type,mixture,leverage,direct,0,0,0.48083,0.44945,0.03138,0.02115
@@ -337,6 +353,7 @@ held_out,ord,type,mixture,pretrained,brant,0,0,0.49169,0.0915,0.40019,0.02565
 held_out,ord,type,mixture,pretrained,brant_gofcat,0,0,0.49169,0.08195,0.40975,0.02454
 held_out,ord,type,mixture,pretrained,lipsitz,0,0,0.49169,0.13316,0.35853,0.02304
 held_out,ord,type,mixture,pretrained,hlord,0,0,0.49169,0.15249,0.3392,0.02307
+held_out,ord,type,mixture,pretrained,ygn,0,0,0.49169,0.15526,0.33643,0.02355
 held_out,ord,n,100,pretrained,leverage,0,0,0.41176,0.4096,0.00216,0.00898
 held_out,ord,n,100,pretrained,direct,0,0,0.41176,0.36283,0.04893,0.03009
 held_out,ord,n,100,leverage,direct,0,0,0.4096,0.36283,0.04677,0.02908
@@ -351,6 +368,7 @@ held_out,ord,n,100,pretrained,brant,0,0,0.41176,0.09704,0.31472,0.03234
 held_out,ord,n,100,pretrained,brant_gofcat,0,0,0.41176,0.09972,0.31204,0.03183
 held_out,ord,n,100,pretrained,lipsitz,0,0,0.41176,0.11328,0.29848,0.03076
 held_out,ord,n,100,pretrained,hlord,0,0,0.41176,0.1302,0.28156,0.02895
+held_out,ord,n,100,pretrained,ygn,0,0,0.41176,0.11669,0.29507,0.02774
 held_out,ord,n,200,pretrained,leverage,0,0,0.49128,0.49166,-0.00038,0.00848
 held_out,ord,n,200,pretrained,direct,0,0,0.49128,0.39523,0.09605,0.02115
 held_out,ord,n,200,leverage,direct,0,0,0.49166,0.39523,0.09643,0.02046
@@ -365,6 +383,7 @@ held_out,ord,n,200,pretrained,brant,0,0,0.49128,0.07983,0.41145,0.02714
 held_out,ord,n,200,pretrained,brant_gofcat,0,0,0.49128,0.09094,0.40034,0.02841
 held_out,ord,n,200,pretrained,lipsitz,0,0,0.49128,0.11672,0.37456,0.02492
 held_out,ord,n,200,pretrained,hlord,0,0,0.49128,0.12548,0.3658,0.02939
+held_out,ord,n,200,pretrained,ygn,0,0,0.49128,0.16497,0.32631,0.02387
 held_out,ord,n,400,pretrained,leverage,0,0,0.52659,0.52166,0.00494,0.00462
 held_out,ord,n,400,pretrained,direct,0,0,0.52659,0.44644,0.08016,0.02398
 held_out,ord,n,400,leverage,direct,0,0,0.52166,0.44644,0.07522,0.02328
@@ -379,6 +398,7 @@ held_out,ord,n,400,pretrained,brant,0,0,0.52659,0.07473,0.45186,0.02797
 held_out,ord,n,400,pretrained,brant_gofcat,0,0,0.52659,0.07081,0.45578,0.03017
 held_out,ord,n,400,pretrained,lipsitz,0,0,0.52659,0.12881,0.39778,0.02975
 held_out,ord,n,400,pretrained,hlord,0,0,0.52659,0.18495,0.34165,0.03173
+held_out,ord,n,400,pretrained,ygn,0,0,0.52659,0.20557,0.32102,0.02681
 held_out,ord,n,800,pretrained,leverage,0,0,0.6112,0.60374,0.00746,0.00475
 held_out,ord,n,800,pretrained,direct,0,0,0.6112,0.51675,0.09445,0.02304
 held_out,ord,n,800,leverage,direct,0,0,0.60374,0.51675,0.08699,0.02325
@@ -393,6 +413,7 @@ held_out,ord,n,800,pretrained,brant,0,0,0.6112,0.08112,0.53008,0.04606
 held_out,ord,n,800,pretrained,brant_gofcat,0,0,0.6112,0.05342,0.55778,0.03871
 held_out,ord,n,800,pretrained,lipsitz,0,0,0.6112,0.15919,0.45201,0.02755
 held_out,ord,n,800,pretrained,hlord,0,0,0.6112,0.1859,0.4253,0.02787
+held_out,ord,n,800,pretrained,ygn,0,0,0.6112,0.25563,0.35556,0.02551
 textbook,bin,all,all,pretrained,leverage,0,0,0.44207,0.44568,-0.00361,0.00384
 textbook,bin,all,all,pretrained,direct,0,0,0.44207,0.3743,0.06777,0.0129
 textbook,bin,all,all,leverage,direct,0,0,0.44568,0.3743,0.07138,0.01348
@@ -417,6 +438,7 @@ textbook,bin,all,all,pretrained,spark,0,0,0.44207,0.03974,0.40233,0.01207
 textbook,bin,all,all,pretrained,giviti,0,0,0.44207,0.20477,0.2373,0.01502
 textbook,bin,all,all,pretrained,mccg,0,0,0.44207,0.10615,0.33592,0.0121
 textbook,bin,all,all,pretrained,bagoft,0,0,0.44207,0.25737,0.1847,0.02209
+textbook,bin,all,all,pretrained,ygn,0,0,0.44207,0.21371,0.22836,0.0132
 textbook,bin,type,smooth,pretrained,leverage,0,0,0.69106,0.69329,-0.00224,0.00442
 textbook,bin,type,smooth,pretrained,direct,0,0,0.69106,0.54011,0.15095,0.01546
 textbook,bin,type,smooth,leverage,direct,0,0,0.69329,0.54011,0.15318,0.01541
@@ -441,6 +463,7 @@ textbook,bin,type,smooth,pretrained,spark,0,0,0.69106,0.04758,0.64347,0.01871
 textbook,bin,type,smooth,pretrained,giviti,0,0,0.69106,0.21989,0.47117,0.01893
 textbook,bin,type,smooth,pretrained,mccg,0,0,0.69106,0.15475,0.53631,0.01914
 textbook,bin,type,smooth,pretrained,bagoft,0,0,0.69106,0.55686,0.1342,0.03548
+textbook,bin,type,smooth,pretrained,ygn,0,0,0.69106,0.23004,0.46101,0.01815
 textbook,bin,type,interaction,pretrained,leverage,0,0,0.55521,0.55265,0.00256,0.00521
 textbook,bin,type,interaction,pretrained,direct,0,0,0.55521,0.27935,0.27586,0.01714
 textbook,bin,type,interaction,leverage,direct,0,0,0.55265,0.27935,0.2733,0.01711
@@ -465,6 +488,7 @@ textbook,bin,type,interaction,pretrained,spark,0,0,0.55521,0.0432,0.51201,0.0176
 textbook,bin,type,interaction,pretrained,giviti,0,0,0.55521,0.15618,0.39903,0.02002
 textbook,bin,type,interaction,pretrained,mccg,0,0,0.55521,0.11499,0.44022,0.01927
 textbook,bin,type,interaction,pretrained,bagoft,0,0,0.55521,0.25529,0.29992,0.03635
+textbook,bin,type,interaction,pretrained,ygn,0,0,0.55521,0.13886,0.41635,0.01754
 textbook,bin,type,link,pretrained,leverage,0,0,0.19604,0.20586,-0.00983,0.00627
 textbook,bin,type,link,pretrained,direct,0,0,0.19604,0.20601,-0.00998,0.02007
 textbook,bin,type,link,leverage,direct,0,0,0.20586,0.20601,-0.00015,0.02031
@@ -484,11 +508,12 @@ textbook,bin,type,link,pretrained,gtks,0,0,0.19604,0.06404,0.132,0.01835
 textbook,bin,type,link,pretrained,gtli,0,0,0.19604,0.0658,0.13023,0.01776
 textbook,bin,type,link,pretrained,stukel,0,0,0.19604,0.19479,0.00124,0.02055
 textbook,bin,type,link,pretrained,szp,0,0,0.19604,0.16558,0.03045,0.02211
-textbook,bin,type,link,pretrained,sz,1,0,0.19604,0.20424,-0.0082,0.01909
+textbook,bin,type,link,pretrained,sz,0,0,0.19604,0.20424,-0.0082,0.01909
 textbook,bin,type,link,pretrained,spark,0,0,0.19604,0.04234,0.1537,0.017
 textbook,bin,type,link,pretrained,giviti,0,0,0.19604,0.19324,0.0028,0.01719
 textbook,bin,type,link,pretrained,mccg,0,0,0.19604,0.12099,0.07505,0.01832
 textbook,bin,type,link,pretrained,bagoft,0,0,0.19604,0.08518,0.11086,0.02651
+textbook,bin,type,link,pretrained,ygn,1,0,0.19604,0.23263,-0.03659,0.01944
 textbook,bin,type,scale,pretrained,leverage,0,0,0.38501,0.39222,-0.00721,0.00671
 textbook,bin,type,scale,pretrained,direct,0,0,0.38501,0.4541,-0.06909,0.01827
 textbook,bin,type,scale,leverage,direct,0,0,0.39222,0.4541,-0.06188,0.01795
@@ -513,6 +538,7 @@ textbook,bin,type,scale,pretrained,spark,0,0,0.38501,0.03977,0.34524,0.02134
 textbook,bin,type,scale,pretrained,giviti,1,0,0.38501,0.26586,0.11915,0.02354
 textbook,bin,type,scale,pretrained,mccg,0,0,0.38501,0.04836,0.33665,0.02143
 textbook,bin,type,scale,pretrained,bagoft,0,0,0.38501,0.17473,0.21028,0.03745
+textbook,bin,type,scale,pretrained,ygn,0,0,0.38501,0.23383,0.15117,0.02246
 textbook,bin,type,mixture,pretrained,leverage,0,0,0.38303,0.38436,-0.00133,0.00553
 textbook,bin,type,mixture,pretrained,direct,0,0,0.38303,0.39192,-0.00889,0.01916
 textbook,bin,type,mixture,leverage,direct,0,0,0.38436,0.39192,-0.00756,0.01888
@@ -537,6 +563,7 @@ textbook,bin,type,mixture,pretrained,spark,0,0,0.38303,0.02583,0.3572,0.01783
 textbook,bin,type,mixture,pretrained,giviti,0,0,0.38303,0.1887,0.19433,0.01957
 textbook,bin,type,mixture,pretrained,mccg,0,0,0.38303,0.09165,0.29138,0.01869
 textbook,bin,type,mixture,pretrained,bagoft,0,0,0.38303,0.2148,0.16823,0.03457
+textbook,bin,type,mixture,pretrained,ygn,0,0,0.38303,0.23316,0.14987,0.01962
 textbook,bin,n,100,pretrained,leverage,0,0,0.36669,0.38416,-0.01746,0.01035
 textbook,bin,n,100,pretrained,direct,0,0,0.36669,0.29459,0.0721,0.02272
 textbook,bin,n,100,leverage,direct,0,0,0.38416,0.29459,0.08956,0.02172
@@ -561,6 +588,7 @@ textbook,bin,n,100,pretrained,spark,0,0,0.36669,0.02591,0.34078,0.01644
 textbook,bin,n,100,pretrained,giviti,0,0,0.36669,0.18758,0.17911,0.0196
 textbook,bin,n,100,pretrained,mccg,0,0,0.36669,0.08592,0.28078,0.01653
 textbook,bin,n,100,pretrained,bagoft,0,0,0.36669,0.21681,0.14988,0.03584
+textbook,bin,n,100,pretrained,ygn,0,0,0.36669,0.15751,0.20918,0.02194
 textbook,bin,n,200,pretrained,leverage,0,0,0.37377,0.37787,-0.0041,0.00731
 textbook,bin,n,200,pretrained,direct,0,0,0.37377,0.32158,0.05219,0.01511
 textbook,bin,n,200,leverage,direct,0,0,0.37787,0.32158,0.05629,0.01491
@@ -585,6 +613,7 @@ textbook,bin,n,200,pretrained,spark,0,0,0.37377,0.03378,0.33999,0.01828
 textbook,bin,n,200,pretrained,giviti,0,0,0.37377,0.12578,0.24799,0.01944
 textbook,bin,n,200,pretrained,mccg,0,0,0.37377,0.09336,0.28041,0.01923
 textbook,bin,n,200,pretrained,bagoft,0,0,0.37377,0.19689,0.17688,0.03428
+textbook,bin,n,200,pretrained,ygn,0,0,0.37377,0.13335,0.24042,0.01771
 textbook,bin,n,400,pretrained,leverage,0,0,0.44281,0.44235,0.00045,0.00647
 textbook,bin,n,400,pretrained,direct,0,0,0.44281,0.38769,0.05512,0.01894
 textbook,bin,n,400,leverage,direct,0,0,0.44235,0.38769,0.05466,0.01987
@@ -609,6 +638,7 @@ textbook,bin,n,400,pretrained,spark,0,0,0.44281,0.06178,0.38103,0.01959
 textbook,bin,n,400,pretrained,giviti,0,0,0.44281,0.18406,0.25875,0.01803
 textbook,bin,n,400,pretrained,mccg,0,0,0.44281,0.10198,0.34083,0.02137
 textbook,bin,n,400,pretrained,bagoft,0,0,0.44281,0.23545,0.20736,0.04167
+textbook,bin,n,400,pretrained,ygn,0,0,0.44281,0.18729,0.25552,0.02011
 textbook,bin,n,800,pretrained,leverage,0,0,0.585,0.57833,0.00667,0.00618
 textbook,bin,n,800,pretrained,direct,0,0,0.585,0.49333,0.09167,0.04096
 textbook,bin,n,800,leverage,direct,0,0,0.57833,0.49333,0.085,0.04058
@@ -633,6 +663,7 @@ textbook,bin,n,800,pretrained,spark,0,0,0.585,0.0375,0.5475,0.03857
 textbook,bin,n,800,pretrained,giviti,0,0,0.585,0.32167,0.26333,0.04896
 textbook,bin,n,800,pretrained,mccg,0,0,0.585,0.14333,0.44167,0.03949
 textbook,bin,n,800,pretrained,bagoft,0,0,0.585,0.38034,0.20466,0.06217
+textbook,bin,n,800,pretrained,ygn,0,0,0.585,0.37667,0.20833,0.03908
 textbook,ord,all,all,pretrained,leverage,0,0,0.49806,0.4974,0.00066,0.00333
 textbook,ord,all,all,pretrained,direct,0,0,0.49806,0.40932,0.08873,0.01468
 textbook,ord,all,all,leverage,direct,0,0,0.4974,0.40932,0.08807,0.01506
@@ -646,6 +677,7 @@ textbook,ord,all,all,pretrained,po,1,1,0.49806,0.26785,0.23021,0.01487
 textbook,ord,all,all,pretrained,brant,0,0,0.49806,0.24038,0.25768,0.01561
 textbook,ord,all,all,pretrained,lipsitz,0,0,0.49806,0.11215,0.38591,0.01488
 textbook,ord,all,all,pretrained,hlord,0,0,0.49806,0.15894,0.33912,0.01581
+textbook,ord,all,all,pretrained,ygn,0,0,0.49806,0.19312,0.30494,0.01521
 textbook,ord,type,smooth,pretrained,leverage,0,0,0.69923,0.69714,0.00209,0.00425
 textbook,ord,type,smooth,pretrained,direct,0,0,0.69923,0.5544,0.14483,0.01904
 textbook,ord,type,smooth,leverage,direct,0,0,0.69714,0.5544,0.14274,0.01902
@@ -659,6 +691,7 @@ textbook,ord,type,smooth,pretrained,po,0,1,0.69923,0.08182,0.61741,0.02073
 textbook,ord,type,smooth,pretrained,brant,0,0,0.69923,0.09236,0.60687,0.0211
 textbook,ord,type,smooth,pretrained,lipsitz,1,0,0.69923,0.18267,0.51656,0.02341
 textbook,ord,type,smooth,pretrained,hlord,0,0,0.69923,0.13564,0.56359,0.02277
+textbook,ord,type,smooth,pretrained,ygn,0,0,0.69923,0.09108,0.60815,0.02139
 textbook,ord,type,interaction,pretrained,leverage,0,0,0.45469,0.45188,0.00281,0.00494
 textbook,ord,type,interaction,pretrained,direct,0,0,0.45469,0.10857,0.34612,0.02497
 textbook,ord,type,interaction,leverage,direct,0,0,0.45188,0.10857,0.3433,0.02492
@@ -672,6 +705,7 @@ textbook,ord,type,interaction,pretrained,po,0,1,0.45469,0.07306,0.38163,0.02377
 textbook,ord,type,interaction,pretrained,brant,0,0,0.45469,0.09049,0.3642,0.02395
 textbook,ord,type,interaction,pretrained,lipsitz,1,0,0.45469,0.10347,0.35121,0.0256
 textbook,ord,type,interaction,pretrained,hlord,0,0,0.45469,0.08438,0.37031,0.0241
+textbook,ord,type,interaction,pretrained,ygn,0,0,0.45469,0.08097,0.37372,0.02559
 textbook,ord,type,link,pretrained,leverage,0,0,0.31178,0.31171,7e-05,0.00458
 textbook,ord,type,link,pretrained,direct,0,0,0.31178,0.30507,0.00671,0.0181
 textbook,ord,type,link,leverage,direct,0,0,0.31171,0.30507,0.00664,0.01842
@@ -684,7 +718,8 @@ textbook,ord,type,link,network1,direct1,0,0,0.30215,0.27668,0.02547,0.01877
 textbook,ord,type,link,pretrained,po,0,1,0.31178,0.18698,0.1248,0.02112
 textbook,ord,type,link,pretrained,brant,0,0,0.31178,0.16684,0.14494,0.02149
 textbook,ord,type,link,pretrained,lipsitz,0,0,0.31178,0.08143,0.23036,0.01933
-textbook,ord,type,link,pretrained,hlord,1,0,0.31178,0.22366,0.08812,0.02103
+textbook,ord,type,link,pretrained,hlord,0,0,0.31178,0.22366,0.08812,0.02103
+textbook,ord,type,link,pretrained,ygn,1,0,0.31178,0.39224,-0.08046,0.01983
 textbook,ord,type,npo,pretrained,leverage,0,0,0.57557,0.5752,0.00038,0.00472
 textbook,ord,type,npo,pretrained,direct,0,0,0.57557,0.58424,-0.00867,0.01664
 textbook,ord,type,npo,leverage,direct,0,0,0.5752,0.58424,-0.00904,0.01709
@@ -698,6 +733,7 @@ textbook,ord,type,npo,pretrained,po,1,1,0.57557,0.64062,-0.06505,0.01724
 textbook,ord,type,npo,pretrained,brant,0,0,0.57557,0.54597,0.0296,0.02283
 textbook,ord,type,npo,pretrained,lipsitz,0,0,0.57557,0.05358,0.522,0.01965
 textbook,ord,type,npo,pretrained,hlord,0,0,0.57557,0.19312,0.38245,0.02293
+textbook,ord,type,npo,pretrained,ygn,0,0,0.57557,0.23562,0.33995,0.02232
 textbook,ord,type,scale,pretrained,leverage,0,0,0.56019,0.5604,-0.00022,0.00451
 textbook,ord,type,scale,pretrained,direct,0,0,0.56019,0.60624,-0.04606,0.01865
 textbook,ord,type,scale,leverage,direct,0,0,0.5604,0.60624,-0.04584,0.01882
@@ -711,6 +747,7 @@ textbook,ord,type,scale,pretrained,po,1,1,0.56019,0.43746,0.12273,0.02115
 textbook,ord,type,scale,pretrained,brant,0,0,0.56019,0.36635,0.19384,0.02209
 textbook,ord,type,scale,pretrained,lipsitz,0,0,0.56019,0.0753,0.48489,0.02094
 textbook,ord,type,scale,pretrained,hlord,0,0,0.56019,0.13456,0.42563,0.0225
+textbook,ord,type,scale,pretrained,ygn,0,0,0.56019,0.19695,0.36324,0.02153
 textbook,ord,type,mixture,pretrained,leverage,0,0,0.38689,0.38805,-0.00116,0.00462
 textbook,ord,type,mixture,pretrained,direct,0,0,0.38689,0.29743,0.08946,0.02743
 textbook,ord,type,mixture,leverage,direct,0,0,0.38805,0.29743,0.09062,0.02722
@@ -724,6 +761,7 @@ textbook,ord,type,mixture,pretrained,po,1,1,0.38689,0.18716,0.19973,0.02275
 textbook,ord,type,mixture,pretrained,brant,0,0,0.38689,0.18027,0.20662,0.02475
 textbook,ord,type,mixture,pretrained,lipsitz,0,0,0.38689,0.17644,0.21045,0.02377
 textbook,ord,type,mixture,pretrained,hlord,0,0,0.38689,0.18229,0.2046,0.02564
+textbook,ord,type,mixture,pretrained,ygn,0,0,0.38689,0.16185,0.22504,0.02589
 textbook,ord,n,100,pretrained,leverage,0,0,0.41186,0.40787,0.004,0.00717
 textbook,ord,n,100,pretrained,direct,0,0,0.41186,0.35906,0.0528,0.02006
 textbook,ord,n,100,leverage,direct,0,0,0.40787,0.35906,0.04881,0.01844
@@ -737,6 +775,7 @@ textbook,ord,n,100,pretrained,po,1,1,0.41186,0.22988,0.18198,0.02207
 textbook,ord,n,100,pretrained,brant,0,0,0.41186,0.13906,0.2728,0.02842
 textbook,ord,n,100,pretrained,lipsitz,0,0,0.41186,0.09822,0.31364,0.02085
 textbook,ord,n,100,pretrained,hlord,0,0,0.41186,0.11465,0.29721,0.02443
+textbook,ord,n,100,pretrained,ygn,0,0,0.41186,0.11748,0.29438,0.02098
 textbook,ord,n,200,pretrained,leverage,0,0,0.43361,0.43657,-0.00296,0.00703
 textbook,ord,n,200,pretrained,direct,0,0,0.43361,0.41931,0.01431,0.02011
 textbook,ord,n,200,leverage,direct,0,0,0.43657,0.41931,0.01727,0.02296
@@ -750,6 +789,7 @@ textbook,ord,n,200,pretrained,po,0,1,0.43361,0.25194,0.18167,0.0204
 textbook,ord,n,200,pretrained,brant,1,0,0.43361,0.25486,0.17875,0.0261
 textbook,ord,n,200,pretrained,lipsitz,0,0,0.43361,0.08069,0.35292,0.02411
 textbook,ord,n,200,pretrained,hlord,0,0,0.43361,0.10444,0.32917,0.0233
+textbook,ord,n,200,pretrained,ygn,0,0,0.43361,0.13694,0.29667,0.02238
 textbook,ord,n,400,pretrained,leverage,0,0,0.53194,0.53449,-0.00255,0.00596
 textbook,ord,n,400,pretrained,direct,0,0,0.53194,0.43218,0.09977,0.02504
 textbook,ord,n,400,leverage,direct,0,0,0.53449,0.43218,0.10231,0.02489
@@ -763,6 +803,7 @@ textbook,ord,n,400,pretrained,po,1,1,0.53194,0.25579,0.27616,0.03865
 textbook,ord,n,400,pretrained,brant,0,0,0.53194,0.25417,0.27778,0.03631
 textbook,ord,n,400,pretrained,lipsitz,0,0,0.53194,0.12014,0.41181,0.02795
 textbook,ord,n,400,pretrained,hlord,0,0,0.53194,0.17546,0.35648,0.03257
+textbook,ord,n,400,pretrained,ygn,0,0,0.53194,0.25185,0.28009,0.03458
 textbook,ord,n,800,pretrained,leverage,0,0,0.61481,0.61065,0.00417,0.00542
 textbook,ord,n,800,pretrained,direct,0,0,0.61481,0.42676,0.18806,0.04835
 textbook,ord,n,800,leverage,direct,0,0,0.61065,0.42676,0.18389,0.0489
@@ -776,6 +817,7 @@ textbook,ord,n,800,pretrained,po,1,1,0.61481,0.3338,0.28102,0.03506
 textbook,ord,n,800,pretrained,brant,0,0,0.61481,0.31343,0.30139,0.03544
 textbook,ord,n,800,pretrained,lipsitz,0,0,0.61481,0.14954,0.46528,0.03803
 textbook,ord,n,800,pretrained,hlord,0,0,0.61481,0.2412,0.37361,0.04487
+textbook,ord,n,800,pretrained,ygn,0,0,0.61481,0.2662,0.34861,0.03842
 broad,bin,all,all,pretrained,leverage,0,0,0.51626,0.5142,0.00207,0.00381
 broad,bin,all,all,pretrained,direct,0,0,0.51626,0.43387,0.0824,0.01018
 broad,bin,all,all,leverage,direct,0,0,0.5142,0.43387,0.08033,0.01063
@@ -800,6 +842,7 @@ broad,bin,all,all,pretrained,spark,0,0,0.51626,0.04666,0.4696,0.01011
 broad,bin,all,all,pretrained,giviti,0,0,0.51626,0.1889,0.32736,0.01064
 broad,bin,all,all,pretrained,mccg,0,0,0.51626,0.13947,0.3768,0.01064
 broad,bin,all,all,pretrained,bagoft,0,0,0.51626,0.21072,0.30554,0.01658
+broad,bin,all,all,pretrained,ygn,0,0,0.51626,0.18307,0.3332,0.00983
 broad,bin,type,smooth,pretrained,leverage,0,0,0.76379,0.76471,-0.00093,0.00463
 broad,bin,type,smooth,pretrained,direct,0,0,0.76379,0.64467,0.11912,0.0134
 broad,bin,type,smooth,leverage,direct,0,0,0.76471,0.64467,0.12005,0.0136
@@ -824,6 +867,7 @@ broad,bin,type,smooth,pretrained,spark,0,0,0.76379,0.04286,0.72093,0.01551
 broad,bin,type,smooth,pretrained,giviti,0,0,0.76379,0.18181,0.58198,0.01731
 broad,bin,type,smooth,pretrained,mccg,0,0,0.76379,0.14083,0.62296,0.01829
 broad,bin,type,smooth,pretrained,bagoft,0,0,0.76379,0.49367,0.27011,0.03406
+broad,bin,type,smooth,pretrained,ygn,0,0,0.76379,0.16875,0.59504,0.01674
 broad,bin,type,interaction,pretrained,leverage,0,0,0.57398,0.55956,0.01442,0.00564
 broad,bin,type,interaction,pretrained,direct,0,0,0.57398,0.27341,0.30056,0.01855
 broad,bin,type,interaction,leverage,direct,0,0,0.55956,0.27341,0.28614,0.01855
@@ -848,6 +892,7 @@ broad,bin,type,interaction,pretrained,spark,0,0,0.57398,0.05427,0.51971,0.01871
 broad,bin,type,interaction,pretrained,giviti,0,0,0.57398,0.16079,0.41319,0.01849
 broad,bin,type,interaction,pretrained,mccg,0,0,0.57398,0.14422,0.42976,0.01864
 broad,bin,type,interaction,pretrained,bagoft,0,0,0.57398,0.17831,0.39567,0.03253
+broad,bin,type,interaction,pretrained,ygn,0,0,0.57398,0.14804,0.42594,0.01824
 broad,bin,type,link,pretrained,leverage,0,0,0.3038,0.30683,-0.00303,0.00549
 broad,bin,type,link,pretrained,direct,0,0,0.3038,0.30315,0.00065,0.0129
 broad,bin,type,link,leverage,direct,0,0,0.30683,0.30315,0.00368,0.01302
@@ -872,6 +917,7 @@ broad,bin,type,link,pretrained,spark,0,0,0.3038,0.05194,0.25186,0.01713
 broad,bin,type,link,pretrained,giviti,0,0,0.3038,0.24053,0.06328,0.01614
 broad,bin,type,link,pretrained,mccg,0,0,0.3038,0.15221,0.15159,0.0163
 broad,bin,type,link,pretrained,bagoft,0,0,0.3038,0.07937,0.22443,0.02307
+broad,bin,type,link,pretrained,ygn,0,0,0.3038,0.26593,0.03788,0.0149
 broad,bin,type,scale,pretrained,leverage,0,0,0.57539,0.58031,-0.00493,0.00658
 broad,bin,type,scale,pretrained,direct,0,0,0.57539,0.63855,-0.06316,0.01213
 broad,bin,type,scale,leverage,direct,0,0,0.58031,0.63855,-0.05823,0.01277
@@ -896,6 +942,7 @@ broad,bin,type,scale,pretrained,spark,0,0,0.57539,0.03399,0.54139,0.01791
 broad,bin,type,scale,pretrained,giviti,0,0,0.57539,0.25201,0.32338,0.01887
 broad,bin,type,scale,pretrained,mccg,0,0,0.57539,0.15017,0.42522,0.0191
 broad,bin,type,scale,pretrained,bagoft,0,0,0.57539,0.16066,0.41473,0.02952
+broad,bin,type,scale,pretrained,ygn,0,0,0.57539,0.21367,0.36172,0.01935
 broad,bin,type,mixture,pretrained,leverage,0,0,0.36436,0.35957,0.00479,0.00542
 broad,bin,type,mixture,pretrained,direct,0,0,0.36436,0.30956,0.0548,0.01455
 broad,bin,type,mixture,leverage,direct,0,0,0.35957,0.30956,0.05001,0.01486
@@ -920,6 +967,7 @@ broad,bin,type,mixture,pretrained,spark,0,0,0.36436,0.05023,0.31413,0.01679
 broad,bin,type,mixture,pretrained,giviti,0,0,0.36436,0.10939,0.25497,0.01628
 broad,bin,type,mixture,pretrained,mccg,0,0,0.36436,0.10992,0.25444,0.01675
 broad,bin,type,mixture,pretrained,bagoft,0,0,0.36436,0.1416,0.22276,0.02625
+broad,bin,type,mixture,pretrained,ygn,0,0,0.36436,0.11896,0.24541,0.01613
 broad,bin,n,100,pretrained,leverage,0,0,0.40907,0.41331,-0.00424,0.00849
 broad,bin,n,100,pretrained,direct,0,0,0.40907,0.32163,0.08743,0.01499
 broad,bin,n,100,leverage,direct,0,0,0.41331,0.32163,0.09167,0.01633
@@ -944,6 +992,7 @@ broad,bin,n,100,pretrained,spark,0,0,0.40907,0.04598,0.36309,0.01838
 broad,bin,n,100,pretrained,giviti,0,0,0.40907,0.16333,0.24574,0.01563
 broad,bin,n,100,pretrained,mccg,0,0,0.40907,0.12451,0.28455,0.01834
 broad,bin,n,100,pretrained,bagoft,0,0,0.40907,0.21366,0.19541,0.03713
+broad,bin,n,100,pretrained,ygn,0,0,0.40907,0.13885,0.27021,0.01658
 broad,bin,n,200,pretrained,leverage,0,0,0.46639,0.4609,0.00549,0.01077
 broad,bin,n,200,pretrained,direct,0,0,0.46639,0.41857,0.04782,0.02556
 broad,bin,n,200,leverage,direct,0,0,0.4609,0.41857,0.04234,0.02526
@@ -968,6 +1017,7 @@ broad,bin,n,200,pretrained,spark,0,0,0.46639,0.04545,0.42093,0.02375
 broad,bin,n,200,pretrained,giviti,0,0,0.46639,0.17239,0.294,0.02791
 broad,bin,n,200,pretrained,mccg,0,0,0.46639,0.14913,0.31726,0.02505
 broad,bin,n,200,pretrained,bagoft,0,0,0.46639,0.2178,0.24859,0.04059
+broad,bin,n,200,pretrained,ygn,0,0,0.46639,0.15931,0.30708,0.0243
 broad,bin,n,400,pretrained,leverage,0,0,0.5517,0.54888,0.00282,0.00575
 broad,bin,n,400,pretrained,direct,0,0,0.5517,0.44772,0.10399,0.02038
 broad,bin,n,400,leverage,direct,0,0,0.54888,0.44772,0.10116,0.02027
@@ -992,6 +1042,7 @@ broad,bin,n,400,pretrained,spark,0,0,0.5517,0.04786,0.50385,0.01931
 broad,bin,n,400,pretrained,giviti,0,0,0.5517,0.18418,0.36752,0.0179
 broad,bin,n,400,pretrained,mccg,0,0,0.5517,0.13639,0.41531,0.01996
 broad,bin,n,400,pretrained,bagoft,0,0,0.5517,0.21258,0.33912,0.02826
+broad,bin,n,400,pretrained,ygn,0,0,0.5517,0.19199,0.35972,0.02106
 broad,bin,n,800,pretrained,leverage,0,0,0.6379,0.6337,0.00421,0.0063
 broad,bin,n,800,pretrained,direct,0,0,0.6379,0.54756,0.09035,0.01918
 broad,bin,n,800,leverage,direct,0,0,0.6337,0.54756,0.08614,0.01922
@@ -1016,6 +1067,7 @@ broad,bin,n,800,pretrained,spark,0,0,0.6379,0.04735,0.59055,0.02103
 broad,bin,n,800,pretrained,giviti,0,0,0.6379,0.23572,0.40218,0.02254
 broad,bin,n,800,pretrained,mccg,0,0,0.6379,0.14784,0.49006,0.02379
 broad,bin,n,800,pretrained,bagoft,0,0,0.6379,0.19885,0.43905,0.03076
+broad,bin,n,800,pretrained,ygn,0,0,0.6379,0.24213,0.39577,0.0199
 broad,ord,all,all,pretrained,leverage,0,0,0.49656,0.49725,-0.00069,0.00216
 broad,ord,all,all,pretrained,direct,0,0,0.49656,0.44203,0.05453,0.00767
 broad,ord,all,all,leverage,direct,0,0,0.49725,0.44203,0.05522,0.00757
@@ -1030,6 +1082,7 @@ broad,ord,all,all,pretrained,brant,0,0,0.49656,0.13651,0.36005,0.01009
 broad,ord,all,all,pretrained,brant_gofcat,0,0,0.49656,0.13729,0.35927,0.01021
 broad,ord,all,all,pretrained,lipsitz,0,0,0.49656,0.10645,0.39011,0.00804
 broad,ord,all,all,pretrained,hlord,0,0,0.49656,0.13942,0.35714,0.00827
+broad,ord,all,all,pretrained,ygn,0,0,0.49656,0.15774,0.33882,0.00835
 broad,ord,type,smooth,pretrained,leverage,0,0,0.59935,0.60311,-0.00376,0.00317
 broad,ord,type,smooth,pretrained,direct,0,0,0.59935,0.4712,0.12815,0.01352
 broad,ord,type,smooth,leverage,direct,0,0,0.60311,0.4712,0.13191,0.01349
@@ -1044,6 +1097,7 @@ broad,ord,type,smooth,pretrained,brant,0,0,0.59935,0.06798,0.53137,0.01558
 broad,ord,type,smooth,pretrained,brant_gofcat,0,0,0.59935,0.06586,0.53349,0.01563
 broad,ord,type,smooth,pretrained,lipsitz,1,0,0.59935,0.1549,0.44445,0.01636
 broad,ord,type,smooth,pretrained,hlord,0,0,0.59935,0.1226,0.47675,0.01541
+broad,ord,type,smooth,pretrained,ygn,0,0,0.59935,0.06635,0.533,0.01556
 broad,ord,type,interaction,pretrained,leverage,0,0,0.37561,0.37505,0.00057,0.00358
 broad,ord,type,interaction,pretrained,direct,0,0,0.37561,0.13933,0.23628,0.0153
 broad,ord,type,interaction,leverage,direct,0,0,0.37505,0.13933,0.23571,0.01525
@@ -1058,6 +1112,7 @@ broad,ord,type,interaction,pretrained,brant,0,0,0.37561,0.06344,0.31217,0.01577
 broad,ord,type,interaction,pretrained,brant_gofcat,0,0,0.37561,0.06785,0.30776,0.01629
 broad,ord,type,interaction,pretrained,lipsitz,1,0,0.37561,0.09603,0.27959,0.01638
 broad,ord,type,interaction,pretrained,hlord,0,0,0.37561,0.07152,0.30409,0.01638
+broad,ord,type,interaction,pretrained,ygn,0,0,0.37561,0.04506,0.33056,0.01464
 broad,ord,type,link,pretrained,leverage,0,0,0.46396,0.46579,-0.00183,0.00254
 broad,ord,type,link,pretrained,direct,0,0,0.46396,0.47698,-0.01302,0.00985
 broad,ord,type,link,leverage,direct,0,0,0.46579,0.47698,-0.0112,0.00965
@@ -1071,7 +1126,8 @@ broad,ord,type,link,pretrained,po,0,1,0.46396,0.12901,0.33495,0.01521
 broad,ord,type,link,pretrained,brant,0,0,0.46396,0.12713,0.33683,0.01549
 broad,ord,type,link,pretrained,brant_gofcat,0,0,0.46396,0.12733,0.33663,0.01557
 broad,ord,type,link,pretrained,lipsitz,0,0,0.46396,0.14768,0.31628,0.01483
-broad,ord,type,link,pretrained,hlord,1,0,0.46396,0.2905,0.17346,0.01302
+broad,ord,type,link,pretrained,hlord,0,0,0.46396,0.2905,0.17346,0.01302
+broad,ord,type,link,pretrained,ygn,1,0,0.46396,0.37972,0.08424,0.0125
 broad,ord,type,npo,pretrained,leverage,0,0,0.43339,0.43282,0.00057,0.00329
 broad,ord,type,npo,pretrained,direct,0,0,0.43339,0.43239,0.001,0.01232
 broad,ord,type,npo,leverage,direct,0,0,0.43282,0.43239,0.00043,0.01216
@@ -1086,6 +1142,7 @@ broad,ord,type,npo,pretrained,brant,0,0,0.43339,0.23343,0.19996,0.01772
 broad,ord,type,npo,pretrained,brant_gofcat,0,0,0.43339,0.23623,0.19716,0.01801
 broad,ord,type,npo,pretrained,lipsitz,0,0,0.43339,0.05959,0.3738,0.01592
 broad,ord,type,npo,pretrained,hlord,0,0,0.43339,0.08511,0.34828,0.01459
+broad,ord,type,npo,pretrained,ygn,0,0,0.43339,0.12212,0.31127,0.0147
 broad,ord,type,scale,pretrained,leverage,0,0,0.62706,0.62701,5e-05,0.00336
 broad,ord,type,scale,pretrained,direct,0,0,0.62706,0.66615,-0.03908,0.00902
 broad,ord,type,scale,leverage,direct,0,0,0.62701,0.66615,-0.03913,0.00935
@@ -1100,6 +1157,7 @@ broad,ord,type,scale,pretrained,brant,0,0,0.62706,0.18012,0.44695,0.01679
 broad,ord,type,scale,pretrained,brant_gofcat,0,0,0.62706,0.17751,0.44955,0.0166
 broad,ord,type,scale,pretrained,lipsitz,0,0,0.62706,0.07268,0.55438,0.01513
 broad,ord,type,scale,pretrained,hlord,0,0,0.62706,0.16041,0.46665,0.01554
+broad,ord,type,scale,pretrained,ygn,0,0,0.62706,0.2386,0.38846,0.0164
 broad,ord,type,mixture,pretrained,leverage,0,0,0.47998,0.47973,0.00024,0.00414
 broad,ord,type,mixture,pretrained,direct,0,0,0.47998,0.46612,0.01386,0.01365
 broad,ord,type,mixture,leverage,direct,0,0,0.47973,0.46612,0.01362,0.01371
@@ -1114,6 +1172,7 @@ broad,ord,type,mixture,pretrained,brant,0,0,0.47998,0.14693,0.33305,0.01462
 broad,ord,type,mixture,pretrained,brant_gofcat,0,0,0.47998,0.14897,0.33101,0.0149
 broad,ord,type,mixture,pretrained,lipsitz,0,0,0.47998,0.10783,0.37214,0.01421
 broad,ord,type,mixture,pretrained,hlord,0,0,0.47998,0.1064,0.37358,0.01495
+broad,ord,type,mixture,pretrained,ygn,0,0,0.47998,0.09461,0.38536,0.01399
 broad,ord,n,100,pretrained,leverage,0,0,0.42652,0.42583,0.00069,0.00593
 broad,ord,n,100,pretrained,direct,0,0,0.42652,0.36597,0.06055,0.01638
 broad,ord,n,100,leverage,direct,0,0,0.42583,0.36597,0.05986,0.01554
@@ -1128,6 +1187,7 @@ broad,ord,n,100,pretrained,brant,0,0,0.42652,0.1063,0.32022,0.01843
 broad,ord,n,100,pretrained,brant_gofcat,0,0,0.42652,0.11721,0.30931,0.01859
 broad,ord,n,100,pretrained,lipsitz,0,0,0.42652,0.0855,0.34102,0.01809
 broad,ord,n,100,pretrained,hlord,0,0,0.42652,0.11552,0.311,0.01708
+broad,ord,n,100,pretrained,ygn,0,0,0.42652,0.12184,0.30468,0.01533
 broad,ord,n,200,pretrained,leverage,0,0,0.45516,0.45843,-0.00327,0.00465
 broad,ord,n,200,pretrained,direct,0,0,0.45516,0.41686,0.03831,0.01376
 broad,ord,n,200,leverage,direct,0,0,0.45843,0.41686,0.04158,0.01396
@@ -1142,6 +1202,7 @@ broad,ord,n,200,pretrained,brant,0,0,0.45516,0.11069,0.34447,0.01882
 broad,ord,n,200,pretrained,brant_gofcat,0,0,0.45516,0.10614,0.34903,0.01766
 broad,ord,n,200,pretrained,lipsitz,0,0,0.45516,0.10697,0.3482,0.01534
 broad,ord,n,200,pretrained,hlord,0,0,0.45516,0.12439,0.33078,0.01622
+broad,ord,n,200,pretrained,ygn,0,0,0.45516,0.158,0.29716,0.01539
 broad,ord,n,400,pretrained,leverage,0,0,0.51841,0.52054,-0.00213,0.00409
 broad,ord,n,400,pretrained,direct,0,0,0.51841,0.47638,0.04203,0.01601
 broad,ord,n,400,leverage,direct,0,0,0.52054,0.47638,0.04415,0.01641
@@ -1156,6 +1217,7 @@ broad,ord,n,400,pretrained,brant,0,0,0.51841,0.1328,0.38561,0.0238
 broad,ord,n,400,pretrained,brant_gofcat,0,0,0.51841,0.12959,0.38882,0.02438
 broad,ord,n,400,pretrained,lipsitz,0,0,0.51841,0.08611,0.4323,0.01539
 broad,ord,n,400,pretrained,hlord,0,0,0.51841,0.13427,0.38414,0.01595
+broad,ord,n,400,pretrained,ygn,0,0,0.51841,0.16059,0.35782,0.01515
 broad,ord,n,800,pretrained,leverage,0,0,0.58615,0.5842,0.00194,0.00259
 broad,ord,n,800,pretrained,direct,0,0,0.58615,0.50891,0.07724,0.01586
 broad,ord,n,800,leverage,direct,0,0,0.5842,0.50891,0.07529,0.01529
@@ -1170,6 +1232,7 @@ broad,ord,n,800,pretrained,brant,0,0,0.58615,0.19623,0.38992,0.01732
 broad,ord,n,800,pretrained,brant_gofcat,0,0,0.58615,0.19623,0.38992,0.01783
 broad,ord,n,800,pretrained,lipsitz,0,0,0.58615,0.14722,0.43893,0.01749
 broad,ord,n,800,pretrained,hlord,0,0,0.58615,0.18353,0.40262,0.02024
+broad,ord,n,800,pretrained,ygn,0,0,0.58615,0.19053,0.39561,0.0182
 basic,bin,all,all,pretrained,leverage,0,0,0.53498,0.53608,-0.0011,0.00376
 basic,bin,all,all,pretrained,direct,0,0,0.53498,0.42899,0.10599,0.00969
 basic,bin,all,all,leverage,direct,0,0,0.53608,0.42899,0.10709,0.01008
@@ -1194,6 +1257,7 @@ basic,bin,all,all,pretrained,spark,0,0,0.53498,0.05587,0.47911,0.01003
 basic,bin,all,all,pretrained,giviti,0,0,0.53498,0.17651,0.35847,0.00994
 basic,bin,all,all,pretrained,mccg,0,0,0.53498,0.12681,0.40817,0.01065
 basic,bin,all,all,pretrained,bagoft,0,0,0.53498,0.17233,0.36266,0.01685
+basic,bin,all,all,pretrained,ygn,0,0,0.53498,0.17252,0.36246,0.01027
 basic,bin,type,smooth,pretrained,leverage,0,0,0.79712,0.79665,0.00047,0.00364
 basic,bin,type,smooth,pretrained,direct,0,0,0.79712,0.71662,0.08051,0.01067
 basic,bin,type,smooth,leverage,direct,0,0,0.79665,0.71662,0.08004,0.01107
@@ -1218,6 +1282,7 @@ basic,bin,type,smooth,pretrained,spark,0,0,0.79712,0.07066,0.72646,0.01522
 basic,bin,type,smooth,pretrained,giviti,0,0,0.79712,0.19983,0.5973,0.01647
 basic,bin,type,smooth,pretrained,mccg,0,0,0.79712,0.1515,0.64562,0.01587
 basic,bin,type,smooth,pretrained,bagoft,0,0,0.79712,0.5392,0.25792,0.03953
+basic,bin,type,smooth,pretrained,ygn,0,0,0.79712,0.16121,0.63592,0.01624
 basic,bin,type,interaction,pretrained,leverage,0,0,0.66705,0.65801,0.00904,0.00481
 basic,bin,type,interaction,pretrained,direct,0,0,0.66705,0.21766,0.44939,0.01841
 basic,bin,type,interaction,leverage,direct,0,0,0.65801,0.21766,0.44035,0.01839
@@ -1242,6 +1307,7 @@ basic,bin,type,interaction,pretrained,spark,0,0,0.66705,0.04141,0.62564,0.01653
 basic,bin,type,interaction,pretrained,giviti,0,0,0.66705,0.12574,0.54131,0.01597
 basic,bin,type,interaction,pretrained,mccg,0,0,0.66705,0.11751,0.54954,0.01631
 basic,bin,type,interaction,pretrained,bagoft,0,0,0.66705,0.12137,0.54568,0.02604
+basic,bin,type,interaction,pretrained,ygn,0,0,0.66705,0.12167,0.54538,0.01733
 basic,bin,type,link,pretrained,leverage,0,0,0.26187,0.28091,-0.01905,0.00551
 basic,bin,type,link,pretrained,direct,0,0,0.26187,0.26111,0.00076,0.01229
 basic,bin,type,link,leverage,direct,0,0,0.28091,0.26111,0.01981,0.01211
@@ -1266,6 +1332,7 @@ basic,bin,type,link,pretrained,spark,0,0,0.26187,0.05984,0.20203,0.01705
 basic,bin,type,link,pretrained,giviti,0,0,0.26187,0.20114,0.06073,0.01398
 basic,bin,type,link,pretrained,mccg,0,0,0.26187,0.09383,0.16804,0.01485
 basic,bin,type,link,pretrained,bagoft,0,0,0.26187,0.02642,0.23545,0.02133
+basic,bin,type,link,pretrained,ygn,0,0,0.26187,0.24436,0.0175,0.01448
 basic,bin,type,scale,pretrained,leverage,0,0,0.56018,0.56031,-0.00014,0.00712
 basic,bin,type,scale,pretrained,direct,0,0,0.56018,0.62523,-0.06506,0.01536
 basic,bin,type,scale,leverage,direct,0,0,0.56031,0.62523,-0.06492,0.01538
@@ -1290,6 +1357,7 @@ basic,bin,type,scale,pretrained,spark,0,0,0.56018,0.05235,0.50783,0.01878
 basic,bin,type,scale,pretrained,giviti,0,0,0.56018,0.24372,0.31646,0.01816
 basic,bin,type,scale,pretrained,mccg,0,0,0.56018,0.15174,0.40844,0.01805
 basic,bin,type,scale,pretrained,bagoft,0,0,0.56018,0.08438,0.47579,0.02785
+basic,bin,type,scale,pretrained,ygn,0,0,0.56018,0.22775,0.33242,0.01912
 basic,bin,type,mixture,pretrained,leverage,0,0,0.38869,0.38449,0.00419,0.0074
 basic,bin,type,mixture,pretrained,direct,0,0,0.38869,0.32434,0.06435,0.01795
 basic,bin,type,mixture,leverage,direct,0,0,0.38449,0.32434,0.06016,0.01795
@@ -1314,6 +1382,7 @@ basic,bin,type,mixture,pretrained,spark,0,0,0.38869,0.05511,0.33358,0.01939
 basic,bin,type,mixture,pretrained,giviti,0,0,0.38869,0.11215,0.27654,0.01675
 basic,bin,type,mixture,pretrained,mccg,0,0,0.38869,0.11947,0.26922,0.01857
 basic,bin,type,mixture,pretrained,bagoft,0,0,0.38869,0.09025,0.29843,0.02692
+basic,bin,type,mixture,pretrained,ygn,0,0,0.38869,0.1076,0.28108,0.01696
 basic,bin,n,100,pretrained,leverage,0,0,0.44903,0.44281,0.00622,0.00888
 basic,bin,n,100,pretrained,direct,0,0,0.44903,0.3381,0.11093,0.0196
 basic,bin,n,100,leverage,direct,0,0,0.44281,0.3381,0.10471,0.02047
@@ -1338,6 +1407,7 @@ basic,bin,n,100,pretrained,spark,0,0,0.44903,0.04404,0.40499,0.0205
 basic,bin,n,100,pretrained,giviti,0,0,0.44903,0.14868,0.30035,0.01915
 basic,bin,n,100,pretrained,mccg,0,0,0.44903,0.12983,0.3192,0.01846
 basic,bin,n,100,pretrained,bagoft,0,0,0.44903,0.17671,0.27232,0.03242
+basic,bin,n,100,pretrained,ygn,0,0,0.44903,0.14705,0.30198,0.02039
 basic,bin,n,200,pretrained,leverage,0,0,0.47859,0.48396,-0.00537,0.00861
 basic,bin,n,200,pretrained,direct,0,0,0.47859,0.42181,0.05678,0.02078
 basic,bin,n,200,leverage,direct,0,0,0.48396,0.42181,0.06215,0.02116
@@ -1362,6 +1432,7 @@ basic,bin,n,200,pretrained,spark,0,0,0.47859,0.06459,0.414,0.01888
 basic,bin,n,200,pretrained,giviti,0,0,0.47859,0.14454,0.33405,0.01935
 basic,bin,n,200,pretrained,mccg,0,0,0.47859,0.12591,0.35268,0.02165
 basic,bin,n,200,pretrained,bagoft,0,0,0.47859,0.16432,0.31427,0.0348
+basic,bin,n,200,pretrained,ygn,0,0,0.47859,0.12369,0.3549,0.01835
 basic,bin,n,400,pretrained,leverage,0,0,0.54392,0.54949,-0.00557,0.00841
 basic,bin,n,400,pretrained,direct,0,0,0.54392,0.42419,0.11973,0.02023
 basic,bin,n,400,leverage,direct,0,0,0.54949,0.42419,0.1253,0.02016
@@ -1386,6 +1457,7 @@ basic,bin,n,400,pretrained,spark,0,0,0.54392,0.05942,0.4845,0.02018
 basic,bin,n,400,pretrained,giviti,0,0,0.54392,0.15941,0.38451,0.01894
 basic,bin,n,400,pretrained,mccg,0,0,0.54392,0.10668,0.43724,0.02004
 basic,bin,n,400,pretrained,bagoft,0,0,0.54392,0.17649,0.36743,0.03008
+basic,bin,n,400,pretrained,ygn,0,0,0.54392,0.18344,0.36048,0.02347
 basic,bin,n,800,pretrained,leverage,0,0,0.66838,0.66804,0.00034,0.00493
 basic,bin,n,800,pretrained,direct,0,0,0.66838,0.53185,0.13653,0.01873
 basic,bin,n,800,leverage,direct,0,0,0.66804,0.53185,0.13619,0.01915
@@ -1410,6 +1482,7 @@ basic,bin,n,800,pretrained,spark,0,0,0.66838,0.05544,0.61294,0.02243
 basic,bin,n,800,pretrained,giviti,0,0,0.66838,0.25342,0.41496,0.02259
 basic,bin,n,800,pretrained,mccg,0,0,0.66838,0.14482,0.52355,0.02089
 basic,bin,n,800,pretrained,bagoft,0,0,0.66838,0.17178,0.4966,0.04495
+basic,bin,n,800,pretrained,ygn,0,0,0.66838,0.23589,0.43248,0.02217
 basic,ord,all,all,pretrained,leverage,0,0,0.5105,0.511,-0.0005,0.00247
 basic,ord,all,all,pretrained,direct,0,0,0.5105,0.45357,0.05693,0.0078
 basic,ord,all,all,leverage,direct,0,0,0.511,0.45357,0.05743,0.00789
@@ -1424,6 +1497,7 @@ basic,ord,all,all,pretrained,brant,0,0,0.5105,0.1419,0.3686,0.01001
 basic,ord,all,all,pretrained,brant_gofcat,0,0,0.5105,0.13901,0.37149,0.01016
 basic,ord,all,all,pretrained,lipsitz,0,0,0.5105,0.10029,0.41021,0.0091
 basic,ord,all,all,pretrained,hlord,0,0,0.5105,0.14833,0.36217,0.00945
+basic,ord,all,all,pretrained,ygn,0,0,0.5105,0.18466,0.32584,0.00904
 basic,ord,type,smooth,pretrained,leverage,0,0,0.6089,0.60604,0.00286,0.00379
 basic,ord,type,smooth,pretrained,direct,0,0,0.6089,0.49859,0.11031,0.01313
 basic,ord,type,smooth,leverage,direct,0,0,0.60604,0.49859,0.10745,0.01331
@@ -1438,6 +1512,7 @@ basic,ord,type,smooth,pretrained,brant,0,0,0.6089,0.06762,0.54128,0.01583
 basic,ord,type,smooth,pretrained,brant_gofcat,0,0,0.6089,0.06556,0.54334,0.01574
 basic,ord,type,smooth,pretrained,lipsitz,1,0,0.6089,0.1427,0.4662,0.01617
 basic,ord,type,smooth,pretrained,hlord,0,0,0.6089,0.1013,0.5076,0.0156
+basic,ord,type,smooth,pretrained,ygn,0,0,0.6089,0.06823,0.54067,0.0154
 basic,ord,type,interaction,pretrained,leverage,0,0,0.39649,0.39273,0.00376,0.00408
 basic,ord,type,interaction,pretrained,direct,0,0,0.39649,0.08498,0.31151,0.01432
 basic,ord,type,interaction,leverage,direct,0,0,0.39273,0.08498,0.30775,0.01415
@@ -1452,6 +1527,7 @@ basic,ord,type,interaction,pretrained,brant,0,0,0.39649,0.0693,0.32719,0.0156
 basic,ord,type,interaction,pretrained,brant_gofcat,0,0,0.39649,0.06788,0.3286,0.01542
 basic,ord,type,interaction,pretrained,lipsitz,1,0,0.39649,0.09624,0.30025,0.01567
 basic,ord,type,interaction,pretrained,hlord,0,0,0.39649,0.08667,0.30982,0.01628
+basic,ord,type,interaction,pretrained,ygn,0,0,0.39649,0.07251,0.32398,0.01489
 basic,ord,type,link,pretrained,leverage,0,0,0.46685,0.47601,-0.00916,0.00359
 basic,ord,type,link,pretrained,direct,0,0,0.46685,0.48552,-0.01868,0.01084
 basic,ord,type,link,leverage,direct,0,0,0.47601,0.48552,-0.00951,0.0112
@@ -1465,7 +1541,8 @@ basic,ord,type,link,pretrained,po,0,1,0.46685,0.11948,0.34737,0.01528
 basic,ord,type,link,pretrained,brant,0,0,0.46685,0.09968,0.36716,0.01527
 basic,ord,type,link,pretrained,brant_gofcat,0,0,0.46685,0.09887,0.36798,0.01557
 basic,ord,type,link,pretrained,lipsitz,0,0,0.46685,0.10935,0.3575,0.01629
-basic,ord,type,link,pretrained,hlord,1,0,0.46685,0.29237,0.17448,0.01377
+basic,ord,type,link,pretrained,hlord,0,0,0.46685,0.29237,0.17448,0.01377
+basic,ord,type,link,pretrained,ygn,1,0,0.46685,0.47011,-0.00327,0.01179
 basic,ord,type,npo,pretrained,leverage,0,0,0.45745,0.45703,0.00042,0.0037
 basic,ord,type,npo,pretrained,direct,0,0,0.45745,0.51707,-0.05962,0.01319
 basic,ord,type,npo,leverage,direct,0,0,0.45703,0.51707,-0.06004,0.01303
@@ -1480,6 +1557,7 @@ basic,ord,type,npo,pretrained,brant,0,0,0.45745,0.28213,0.17532,0.01822
 basic,ord,type,npo,pretrained,brant_gofcat,0,0,0.45745,0.27674,0.18071,0.01886
 basic,ord,type,npo,pretrained,lipsitz,0,0,0.45745,0.05528,0.40217,0.01612
 basic,ord,type,npo,pretrained,hlord,0,0,0.45745,0.1068,0.35064,0.01696
+basic,ord,type,npo,pretrained,ygn,0,0,0.45745,0.13128,0.32617,0.01617
 basic,ord,type,scale,pretrained,leverage,0,0,0.65158,0.65143,0.00015,0.00308
 basic,ord,type,scale,pretrained,direct,0,0,0.65158,0.69949,-0.04791,0.0098
 basic,ord,type,scale,leverage,direct,0,0,0.65143,0.69949,-0.04806,0.00985
@@ -1494,6 +1572,7 @@ basic,ord,type,scale,pretrained,brant,0,0,0.65158,0.1932,0.45838,0.01726
 basic,ord,type,scale,pretrained,brant_gofcat,0,0,0.65158,0.18692,0.46466,0.01758
 basic,ord,type,scale,pretrained,lipsitz,0,0,0.65158,0.08283,0.56875,0.01522
 basic,ord,type,scale,pretrained,hlord,0,0,0.65158,0.19118,0.4604,0.01542
+basic,ord,type,scale,pretrained,ygn,0,0,0.65158,0.25954,0.39204,0.01567
 basic,ord,type,mixture,pretrained,leverage,0,0,0.48174,0.48275,-0.00101,0.00424
 basic,ord,type,mixture,pretrained,direct,0,0,0.48174,0.43577,0.04597,0.01398
 basic,ord,type,mixture,leverage,direct,0,0,0.48275,0.43577,0.04698,0.0135
@@ -1508,6 +1587,7 @@ basic,ord,type,mixture,pretrained,brant,0,0,0.48174,0.13944,0.3423,0.01665
 basic,ord,type,mixture,pretrained,brant_gofcat,0,0,0.48174,0.1381,0.34364,0.01662
 basic,ord,type,mixture,pretrained,lipsitz,0,0,0.48174,0.11537,0.36637,0.01571
 basic,ord,type,mixture,pretrained,hlord,0,0,0.48174,0.11167,0.37007,0.01569
+basic,ord,type,mixture,pretrained,ygn,0,0,0.48174,0.10631,0.37543,0.01599
 basic,ord,n,100,pretrained,leverage,0,0,0.41866,0.42185,-0.00319,0.00761
 basic,ord,n,100,pretrained,direct,0,0,0.41866,0.36902,0.04964,0.01922
 basic,ord,n,100,leverage,direct,0,0,0.42185,0.36902,0.05283,0.02157
@@ -1522,6 +1602,7 @@ basic,ord,n,100,pretrained,brant,0,0,0.41866,0.09242,0.32623,0.02348
 basic,ord,n,100,pretrained,brant_gofcat,0,0,0.41866,0.09097,0.32769,0.02428
 basic,ord,n,100,pretrained,lipsitz,0,0,0.41866,0.09535,0.3233,0.02192
 basic,ord,n,100,pretrained,hlord,0,0,0.41866,0.13928,0.27938,0.02177
+basic,ord,n,100,pretrained,ygn,0,0,0.41866,0.1522,0.26646,0.02159
 basic,ord,n,200,pretrained,leverage,0,0,0.4676,0.46727,0.00033,0.00406
 basic,ord,n,200,pretrained,direct,0,0,0.4676,0.42009,0.04751,0.01466
 basic,ord,n,200,leverage,direct,0,0,0.46727,0.42009,0.04718,0.01475
@@ -1536,6 +1617,7 @@ basic,ord,n,200,pretrained,brant,0,0,0.4676,0.11411,0.35349,0.02022
 basic,ord,n,200,pretrained,brant_gofcat,0,0,0.4676,0.1122,0.3554,0.01924
 basic,ord,n,200,pretrained,lipsitz,0,0,0.4676,0.08256,0.38504,0.01545
 basic,ord,n,200,pretrained,hlord,0,0,0.4676,0.12823,0.33937,0.01647
+basic,ord,n,200,pretrained,ygn,0,0,0.4676,0.17625,0.29135,0.0163
 basic,ord,n,400,pretrained,leverage,0,0,0.53201,0.53411,-0.0021,0.00424
 basic,ord,n,400,pretrained,direct,0,0,0.53201,0.48427,0.04775,0.01619
 basic,ord,n,400,leverage,direct,0,0,0.53411,0.48427,0.04984,0.01504
@@ -1550,6 +1632,7 @@ basic,ord,n,400,pretrained,brant,0,0,0.53201,0.15598,0.37603,0.02196
 basic,ord,n,400,pretrained,brant_gofcat,0,0,0.53201,0.14913,0.38288,0.02227
 basic,ord,n,400,pretrained,lipsitz,0,0,0.53201,0.10225,0.42977,0.02102
 basic,ord,n,400,pretrained,hlord,0,0,0.53201,0.14368,0.38834,0.02032
+basic,ord,n,400,pretrained,ygn,0,0,0.53201,0.18705,0.34496,0.0181
 basic,ord,n,800,pretrained,leverage,0,0,0.62373,0.62076,0.00297,0.00242
 basic,ord,n,800,pretrained,direct,0,0,0.62373,0.5409,0.08283,0.01306
 basic,ord,n,800,leverage,direct,0,0,0.62076,0.5409,0.07986,0.01266
@@ -1564,3 +1647,4 @@ basic,ord,n,800,pretrained,brant,0,0,0.62373,0.20507,0.41866,0.01766
 basic,ord,n,800,pretrained,brant_gofcat,0,0,0.62373,0.20376,0.41998,0.01827
 basic,ord,n,800,pretrained,lipsitz,0,0,0.62373,0.12102,0.50271,0.01754
 basic,ord,n,800,pretrained,hlord,0,0,0.62373,0.18214,0.44159,0.01617
+basic,ord,n,800,pretrained,ygn,0,0,0.62373,0.22315,0.40058,0.01603

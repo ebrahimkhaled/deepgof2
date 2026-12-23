@@ -16,8 +16,8 @@ from tables_main import table
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = "data"
 OUT = {"horse_colic_surgery", "lowbwt", "lowbwt_bwt4"}                      # outside the range of the test, not among the 20 sets
-BIN = [("hl", "HL"), ("lecessie", "Sum sq."), ("mccg", "McCull."), ("stukel", "Stukel"), ("giviti", "GiViTI"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "SZ raw"), ("grp", "GRP"), ("bagoft", "BAGofT"), ("spark", "SPARK"), ("gtps", "Splines"), ("gtks", "Smooth."), ("gtli", "Inter.")]
-ORD = [("po", "PO score"), ("brant", "Brant"), ("lipsitz", "Lipsitz"), ("hlord", "Ord. HL")]
+BIN = [("hl", "HL"), ("lecessie", "Sum sq."), ("mccg", "McCull."), ("stukel", "Stukel"), ("giviti", "GiViTI"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "SZ raw"), ("ygn", "Yang"), ("grp", "GRP"), ("bagoft", "BAGofT"), ("spark", "SPARK"), ("gtps", "Splines"), ("gtks", "Smooth."), ("gtli", "Inter.")]
+ORD = [("po", "PO score"), ("brant", "Brant"), ("lipsitz", "Lipsitz"), ("hlord", "Ord. HL"), ("ygn", "Yang")]
 
 
 HEAD2 = "\\shortstack{Deep\\\\GOF-2}"                                  # the name of the test in two lines, because the table is wide
@@ -47,15 +47,16 @@ def main():
         d = d.join(q[["p_" + c for c in cols]].rename(columns=lambda c: c[2:]))
     q = pd.read_csv(D + "/gt/RS_stukel/all.csv").set_index("file"); d["stukel"] = q["p_stukel"]                                   # stukel.py
     q = pd.read_csv(D + "/published2/all/RS.csv").set_index("file"); d = d.join(q[["p_" + c for c in ("szp", "sz", "spark", "giviti", "mccg", "bagoft")]].rename(columns=lambda c: c[2:]))          # published_tests_added.R
+    d = d.join(pd.read_csv(D + "/discrete/all/RS.csv").set_index("file")["p_ygn"].rename("ygn"))                                 # published_test_discrete.R
     for v, folder in (("N", "rs_N/N"), ("L", "rs_L/L"), ("B", "rs_b/B")):
         if os.path.isdir(f"{a.scores}/{folder}"):
             d["net_" + v] = rows_of(f"{a.scores}/{folder}")
-    tests = [c for c, _ in BIN + ORD]; nets = [c for c in d if c.startswith("net_")]
+    tests = list(dict.fromkeys(c for c, _ in BIN + ORD)); nets = [c for c in d if c.startswith("net_")]
     g = d.groupby(["set", "fam", "K", "p", "N", "n"], sort=False)
     m = g[nets + tests].median().reset_index(); m["repeats"] = g.size().to_numpy(); m["range_main"] = (g["net_" + a.main].max() - g["net_" + a.main].min()).to_numpy()
     os.makedirs(BASE + "/results/further", exist_ok=True); m.to_csv(BASE + "/results/further/observed.csv", index=False)
     m = m[~m["set"].isin(OUT)]; main = "net_" + a.main
-    name = lambda s: ("\\scalebox{.88}[1]{\\texttt{%s}}" if len(s) > 23 else "\\texttt{%s}") % s.replace("_", "\\_")               # the longest name touched the next column
+    name = lambda s: ("\\scalebox{.72}[1]{\\texttt{%s}}" if len(s) > 19 else "\\texttt{%s}") % s.replace("_", "\\_")               # the longest name touched the next column
     body = []
     for fam, tt in (("bin", BIN), ("ord", ORD)):
         if fam == "ord":

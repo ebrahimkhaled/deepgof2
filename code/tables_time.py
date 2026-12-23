@@ -6,7 +6,7 @@ from tables_more import macros
 from tables_main import BASE, table
 
 COL = [("draws", "Draws"), ("one", "One network"), ("refit", "Refits"), ("proj", "Proj."), ("grp", "GRP"), ("gtps", "Splines"), ("gtks", "Smooth."), ("gtli", "Inter.")]
-MORE = [("sz", "SZ"), ("spark", "SPARK"), ("giviti", "GiViTI"), ("bagoft", "BAGofT")]          # binary models only
+MORE = [("sz", "SZ"), ("spark", "SPARK"), ("giviti", "GiViTI"), ("bagoft", "BAGofT"), ("ygn", "Yang")]          # binary models only, except the last one
 
 
 def sec(v):
@@ -23,14 +23,14 @@ def main():
     for K, g in m.groupby("K"):
         rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{{2 + len(cols)}}}{{l}}{{\\emph{{{'Binary models' if K == 2 else 'Ordinal models with four categories'}}}}} \\\\"]
         for r in g.itertuples():
-            rows.append([str(r.n), str(r.p)] + ["" if K > 2 and i > 2 else sec(getattr(r, c)) for i, (c, _) in enumerate(cols)])                # the published tests are those of binary models
+            rows.append([str(r.n), str(r.p)] + ["" if K > 2 and i > 2 and c != "ygn" else sec(getattr(r, c)) for i, (c, _) in enumerate(cols)])                # most of the published tests are those of binary models
     pub = len(cols) - 3
     table(a.tex + "/tables/bf_time.tex", ["$n$", "$p$"] + [h for _, h in cols], rows, "rr" + "r" * len(cols),
           f"& & \\multicolumn{{3}}{{c}}{{DeepGOF-2}} & \\multicolumn{{{pub}}}{{c}}{{Published}} \\\\ \\cmidrule(lr){{3-5}} \\cmidrule(lr){{6-{5 + pub}}}")
     q = m.refit / m.draws; b = m[m.K == 2]
     M = dict(TimeRefitMin=f"{q.min():.0f}", TimeRefitMax=f"{q.max():.0f}", TimeReps=str(int(d.groupby(["K", "n", "p"]).size().min())), TimeMax=sec(m.draws.max()), TimeSmall=sec(m.draws.min()))
     if a.more:
-        M.update(TimeBagMin=sec(b.bagoft.min()), TimeBagMax=sec(b.bagoft.max()), TimeBagMinutesMin=f"{b.bagoft.min() / 60:.0f}", TimeBagMinutesMax=f"{b.bagoft.max() / 60:.0f}", TimeMoreReps=str(int(pd.read_csv(a.more).groupby(["n", "p"]).sz.count().min())))
+        M.update(TimeBagMin=sec(b.bagoft.min()), TimeBagMax=sec(b.bagoft.max()), TimeBagMinutesMin=f"{b.bagoft.min() / 60:.0f}", TimeBagMinutesMax=f"{b.bagoft.max() / 60:.0f}", TimeMoreReps=str(int(pd.read_csv(a.more).query("K == 2").groupby(["n", "p"]).sz.count().min())), TimeYangMin=sec(m.ygn.min()), TimeYangMax=sec(m.ygn.max()))
     macros(a, "time", M); print(m.round(3).to_string(index=False)); print("projection / pretrained", (b.proj / b.draws).round(1).tolist(), "GRP / pretrained", (b.grp / b.draws).round(1).tolist())
 
 

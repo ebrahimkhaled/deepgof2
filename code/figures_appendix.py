@@ -21,7 +21,7 @@ from report import cut
 
 HERE = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(HERE)
 POOLS = ["basic", "broad", "held_out", "textbook"]
-PUB = {"bin": ["projp", "proj", "grp", "gtps", "gtks", "gtli", "stukel", "giviti", "sz", "szp", "lecessie", "mccg", "hl", "spark"], "ord": ["po", "brant", "lipsitz", "hlord"]}
+PUB = {"bin": ["projp", "proj", "grp", "gtps", "gtks", "gtli", "stukel", "giviti", "sz", "szp", "lecessie", "mccg", "hl", "spark", "ygn"], "ord": ["po", "brant", "lipsitz", "hlord", "ygn"]}
 KIND = ["quad", "log", "sqrt", "step", "hinge", "sine", "int", "catint", "int3", "probit", "cloglog", "loglog", "cauchit", "aranda", "flip", "npo", "npom", "scale", "mixture"]      # order of the panels
 BANDS = [(1, 1), (2, 3), (4, 7), (8, 99)]
 LEVELS = [.01, .02, .03, .04, .05, .06, .08, .1, .12, .15, .2]                                  # right part of Figure S5

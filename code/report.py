@@ -24,8 +24,8 @@ import pandas as pd
 
 from names import BIN_RIV, NS, ORD_RIV, SUBS, TYPES
 
-BIN = [m for m in BIN_RIV if m != "bagoft"] + ["projp", "gtps", "gtks", "gtli", "stukel", "szp", "sz", "spark", "giviti", "mccg", "bagoft"]         # the last six: published_tests_added.R
-ORD = ORD_RIV
+BIN = [m for m in BIN_RIV if m != "bagoft"] + ["projp", "gtps", "gtks", "gtli", "stukel", "szp", "sz", "spark", "giviti", "mccg", "bagoft", "ygn"]         # szp to bagoft: published_tests_added.R; ygn, for both kinds of models: published_test_discrete.R
+ORD = ORD_RIV + ["ygn"]
 
 
 def rd(folder):

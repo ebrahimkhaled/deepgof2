@@ -12,10 +12,10 @@ import numpy as np
 import pandas as pd
 
 POOLS = ["basic", "broad", "held_out", "textbook"]
-PUBLISHED = {"binary": ["projp", "proj", "grp", "gtps", "stukel", "bagoft", "gtks", "giviti", "sz", "szp", "gtli", "mccg", "hl", "lecessie", "spark"], "ordinal": ["po", "hlord", "brant", "lipsitz"]}
+PUBLISHED = {"binary": ["projp", "proj", "grp", "gtps", "stukel", "bagoft", "gtks", "giviti", "sz", "szp", "gtli", "mccg", "hl", "lecessie", "spark", "ygn"], "ordinal": ["po", "hlord", "brant", "lipsitz", "ygn"]}
 OTHERS = ["mmd", "skce", "c2st", "c2stl", "direct"]
 NAMES = dict(pretrained="DeepGOF-2", projp="Projection", proj="Projection, raw", grp="GRP", gtps="Global, P-splines", stukel="Stukel", bagoft="BAGofT", gtks="Global, smoothing", giviti="GiViTI", sz="Stute-Zhu, raw",
-             szp="Stute-Zhu", gtli="Global, interactions", mccg="McCullagh", hl="Hosmer-Lemeshow", lecessie="Sum of squares", spark="SPARK", po="PO score", hlord="Ordinal HL", brant="Brant", lipsitz="Lipsitz",
+             szp="Stute-Zhu", gtli="Global, interactions", mccg="McCullagh", hl="Hosmer-Lemeshow", lecessie="Sum of squares", spark="SPARK", po="PO score", hlord="Ordinal HL", brant="Brant", lipsitz="Lipsitz", ygn="Yang et al.",
              mmd="MMD", skce="SKCE", c2st="C2ST", c2stl="C2ST, mean", direct="Direct network")
 
 
