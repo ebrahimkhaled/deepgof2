@@ -1,0 +1,24 @@
+{
+  "title": "Reproduction materials: A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression",
+  "upload_type": "software",
+  "license": "gpl-3.0-only",
+  "creators": [
+    {
+      "name": "Ebrahim, Ebrahim Khaled",
+      "orcid": "0009-0006-7839-8778",
+      "affiliation": "Department of Statistics, Faculty of Business, Alexandria University"
+    }
+  ],
+  "description": "Code, trained networks and results for the paper 'A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression'. DeepGOF-2 is a goodness-of-fit test for fitted binary logistic and proportional-odds models: a neural network, trained once on simulated data, reads the covariates and the fitted model, but not the responses, and proposes the functions that the model may have missed. The archive contains the programs that made the data sets, trained the networks and ran the test and the published tests, the frozen networks, the plan that was written before the evaluation, and the p-value of every test on every data set of the evaluation. The program table1.py gives the main table of the paper from these p-values in a few seconds. The code is under GPL-3; networks, results and text are under CC BY 4.0. The R package deepgof runs the test: https://github.com/ebrahimkhaled/deepgof.",
+  "keywords": [
+    "goodness of fit",
+    "model criticism",
+    "Bayes factors",
+    "pretrained networks",
+    "logistic regression",
+    "ordinal regression",
+    "simulation study",
+    "reproducibility"
+  ],
+  "version": "1.0.0"
+}
