@@ -4,6 +4,8 @@ Programs, trained networks and stored results behind the paper
 
 > Ebrahim, E. K. *A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression.*
 
+A permanent copy of version 1.0.0 is on Zenodo: [doi:10.5281/zenodo.25574283](https://doi.org/10.5281/zenodo.25574283).
+
 The paper proposes a goodness-of-fit test, DeepGOF-2, for fitted binary logistic and proportional-odds models. A neural network reads
 the covariates and the fitted model, but not the responses, and proposes functions that the model may have missed. Each group of
 functions gives a Bayes factor in closed form, the test statistic is the weighted average of these factors, and the p-value comes from
