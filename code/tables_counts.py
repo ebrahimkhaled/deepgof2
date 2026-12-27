@@ -10,7 +10,7 @@ TRAIN = dict(Basic=(("p2/T", 0), ("p2/T2", 238964)), Broad=(("p3/T", 0), ("p3/T2
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("scores"); ap.add_argument("pools"); ap.add_argument("--tex", default=BASE + "/paper")
-    ap.add_argument("--p2", type=int, default=0, help="misfit sets in p2/T"); ap.add_argument("--p3", type=int, default=0, help="misfit sets in p3/T"); a = ap.parse_args(); num = lambda v: f"{int(v):,}".replace(",", "{,}")
+    ap.add_argument("--p2", type=int, default=0, help="misfit sets in p2/T"); ap.add_argument("--p3", type=int, default=0, help="misfit sets in p3/T"); ap.add_argument("--pen", default="data/final/pen", help="folder with the p-values of the penalized fit"); a = ap.parse_args(); num = lambda v: f"{int(v):,}".replace(",", "{,}")
     M = {}; P = pd.read_csv(a.pools).set_index("pool")
     D = []
     for q in ("p2", "p3", "p5", "PE"):

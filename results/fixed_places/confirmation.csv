@@ -1,0 +1,21 @@
+what,test,value,change,se,worst
+trained,pretrained,0.49313,-0.00572,0.00756,-0.0287
+trained,networks_alone,0.49885,0.0,0.0,0.0
+trained,fixed_places_alone,0.29667,-0.20218,0.01534,-0.22816
+trained,nothing_learned_fixed_places,0.41682,-0.08203,0.01452,-0.10356
+trained,nothing_learned,0.41424,-0.08461,0.01325,-0.1064
+all new kinds,pretrained,0.37039,0.1488,0.00935,
+all new kinds,networks_alone,0.22159,0.0,0.0,
+all new kinds,fixed_places_alone,0.44527,0.22368,0.01469,
+all new kinds,nothing_learned_fixed_places,0.35806,0.13647,0.0138,
+all new kinds,nothing_learned,0.18705,-0.03454,0.01149,
+usual strength,pretrained,0.20891,0.063,0.0113,
+usual strength,networks_alone,0.14591,0.0,0.0,
+usual strength,fixed_places_alone,0.26578,0.11987,0.01607,
+usual strength,nothing_learned_fixed_places,0.19536,0.04945,0.01403,
+usual strength,nothing_learned,0.10469,-0.04121,0.01205,
+strong,pretrained,0.5311,0.23573,0.0122,
+strong,networks_alone,0.29537,0.0,0.0,
+strong,fixed_places_alone,0.62448,0.32911,0.01773,
+strong,nothing_learned_fixed_places,0.51989,0.22451,0.01783,
+strong,nothing_learned,0.26785,-0.02752,0.01409,

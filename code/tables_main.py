@@ -1,6 +1,7 @@
 """tables_main.py -- tables and number macros of the evaluation of the averaged-factor test.
 
-Usage: python tables_main.py --conf results/evaluation [--main N] [--tex paper]
+Usage: python tables_main.py --conf results/evaluation [--main N] [--versions N,L,B] [--single 1] [--tex paper]
+--versions: the versions of the test with a line of their own; --single 0 leaves out the line of one network.
 Reads what report.py wrote into <conf>/no (sets as generated) and <conf>/y (categories reversed): LEVEL.csv, POWER.csv,
 LEADS.csv, and <conf>/POOLS.csv (made, fitted and counts). Writes <tex>/tables/bf_*.tex and <tex>/tables/numbers_bf.tex. Every
 number of the new sections that comes from this study is a macro from the last file.
@@ -20,7 +21,7 @@ TEXT = dict(hl="the Hosmer--Lemeshow test", lecessie="the sum of squares test", 
             brant_gofcat="Brant's test (\\texttt{gofcat})", lipsitz="the Lipsitz test", hlord="the ordinal Hosmer--Lemeshow test",
             szp="the test of Stute and Zhu", sz="the test of Stute and Zhu with raw residuals", spark="SPARK", giviti="the GiViTI test", mccg="McCullagh's test", bagoft="BAGofT", ygn="the test of Yang et al.")
 BIN = ["projp", "proj", "szp", "sz", "ygn", "grp", "bagoft", "spark", "gtps", "gtks", "gtli", "stukel", "giviti", "lecessie", "mccg", "hl"]; ORD = ["po", "brant", "lipsitz", "hlord", "ygn"]; ML = ["mmd", "skce", "c2st", "c2stl"]
-VERSION = dict(N="plain draws", L="leverage factor", B="refits")
+VERSION = dict(N="plain draws", L="leverage factor", B="refits", A="networks alone", G="fixed places alone", H="nothing learned", HF="nothing learned, fixed places")
 TYPE = dict(smooth="Smooth", interaction="Interaction", link="Link", npo="Non-proportional", scale="Scale", mixture="Mixture")
 f3 = lambda v: "--" if v is None or not np.isfinite(v) else f"{v:.3f}".replace("-", "$-$")
 f2 = lambda v: "--" if v is None or not np.isfinite(v) else f"{v:.2f}".replace("-0.00", "0.00").replace("-", "$-$")
@@ -39,8 +40,8 @@ def table(path, head, rows, spec, groups=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--conf", required=True); ap.add_argument("--main", default="N"); ap.add_argument("--tex", default=BASE + "/paper")
-    a = ap.parse_args(); T = a.tex + "/tables/"; M = {}; m0 = a.main
+    ap.add_argument("--conf", required=True); ap.add_argument("--main", default="N"); ap.add_argument("--versions", default="N,L,B"); ap.add_argument("--single", type=int, default=1); ap.add_argument("--tex", default=BASE + "/paper")
+    a = ap.parse_args(); vers = a.versions.split(","); T = a.tex + "/tables/"; M = {}; m0 = a.main
     rd = lambda how, f: pd.read_csv(f"{a.conf}/{how}/{f}.csv")
     L, W, D = rd("no", "LEVEL"), rd("no", "POWER"), rd("no", "LEADS")
     L["level"] = (L.level * L.sets).round() / L.sets                                    # the exact share, not five decimals of it
@@ -48,7 +49,7 @@ def main():
     lev = L[L.n.astype(str) == "all"].set_index(["pool", "fam", "test"])
     pw = W[W.by == "all"].set_index(["pool", "fam", "test"]); ld = D[D.by == "all"]
     get = lambda t, k, c: float(t.loc[k, c]) if k in t.index else np.nan
-    others = [v for v in "NLB" if v != m0]
+    others = [v for v in vers if v != m0]
     cells = [(p, f) for p in have for f in FAMS]
 
     # type I error rate and power, one row a test
@@ -63,7 +64,7 @@ def main():
         return out
     best = {(p[0], f[0]): max((t for t in (BIN if f[0] == "bin" else ORD) if np.isfinite(get(pw, (p[0], f[0], t), "adj"))), key=lambda t: get(pw, (p[0], f[0], t), "adj"), default=None) for p, f in cells}
     def block(tab, col, star=None):
-        rows = [line("DeepGOF-2", m0, tab, col)] + [line(f"\\quad {VERSION[v]}", v, tab, col) for v in others] + [line("\\quad one network", m0 + "1", tab, col), line("Direct network", "R", tab, col), "\\midrule"]
+        rows = [line("DeepGOF-2", m0, tab, col)] + [line(f"\\quad {VERSION[v]}", v, tab, col) for v in others] + ([line("\\quad one network", m0 + "1", tab, col)] if a.single else []) + [line("Direct network", "R", tab, col), "\\midrule"]
         rows += [line(NAME[t], t, tab, col, star) for t in BIN] + ["\\midrule"] + [line(NAME[t], t, tab, col, star) for t in ORD if t not in BIN]          # the test of Yang et al. has one line for both kinds of models
         ml = [line(NAME[t], t, tab, col) for t in ML]; rows += ["\\midrule"] + ml if any(c != "--" for r in ml for c in r[1:]) else []
         return [r for r in rows if isinstance(r, str) or any(c != "--" for c in r[1:])]
@@ -78,7 +79,7 @@ def main():
     # macros of every cell
     for p, f in cells:
         k = p[2] + f[2]; key = (p[0], f[0])
-        for t, nm in ((m0, ""), (m0 + "1", "One"), ("R", "Dir"), *((v, "V" + v) for v in "NLB")):
+        for t, nm in ((m0, ""), (m0 + "1", "One"), ("R", "Dir"), *((v, "V" + v) for v in vers)):
             M[f"Lev{nm}{k}"], M[f"LevSE{nm}{k}"] = f3(get(lev, key + (t,), "level")), f3(get(lev, key + (t,), "se"))
             M[f"Pow{nm}{k}"], M[f"Raw{nm}{k}"] = f3(get(pw, key + (t,), "adj")), f3(get(pw, key + (t,), "raw"))
         M["Nulls" + k] = f"{int(get(lev, key + (m0,), 'sets')):,}".replace(",", "{,}")
@@ -86,7 +87,7 @@ def main():
         if b:
             q = ld[(ld.pool == p[0]) & (ld.fam == f[0]) & (ld.a == m0) & (ld.b == b)].iloc[0]
             M["Best" + k], M["BestPow" + k], M["Lead" + k], M["LeadSE" + k] = TEXT[b], f3(q.adj_b), f3(q.lead), f3(q.se)
-        for x, y, nm in ((m0, "R", "OverDir"), (m0, m0 + "1", "OverOne"), ("N", "L", "NL"), ("N", "B", "NB")):
+        for x, y, nm in ((m0, "R", "OverDir"), (m0, m0 + "1", "OverOne"), *(("N", v, "N" + v) for v in vers if v != "N")):
             q = ld[(ld.pool == p[0]) & (ld.fam == f[0]) & (ld.a == x) & (ld.b == y)]
             if len(q):
                 M[nm + k], M[nm + "SE" + k] = f3(q.lead.iloc[0]), f3(q.se.iloc[0])
@@ -94,7 +95,7 @@ def main():
         v = [float(M[nm + p[2] + f[2]].replace("$-$", "-")) for p, f in cells if sel(p, f) and M.get(nm + p[2] + f[2], "--") != "--"]
         return (fmt(min(v)), fmt(max(v))) if v else ("--", "--")
     real = lambda p, f: p[0] in ("p5", "PE")
-    for nm in ("Lev", "LevVN", "LevVL", "LevVB", "Pow", "Lead", "LeadSE", "OverDir", "OverOne", "LevSE", "LevDir"):
+    for nm in ("Lev", *("LevV" + v for v in vers), "Pow", "Lead", "LeadSE", "OverDir", "OverOne", "LevSE", "LevDir", *("N" + v for v in vers if v != "N" and v not in "LB"), *("N" + v + "SE" for v in vers if v != "N" and v not in "LB")):
         M[nm + "Min"], M[nm + "Max"] = span(nm); M[nm + "RealMin"], M[nm + "RealMax"] = span(nm, real); M[nm + "SimMin"], M[nm + "SimMax"] = span(nm, lambda p, f: not real(p, f))
     for f in FAMS:
         M["LeadMin" + f[2]], M["LeadMax" + f[2]] = span("Lead", lambda p, g: g == f)
@@ -159,7 +160,7 @@ def main():
             q = bn[(bn.pool == p[0]) & (bn.fam == f[0]) & (bn.group.astype(str) == str(n_))]
             if len(q):
                 M[f"LeadN{c}{p[2]}{f[2]}"], M[f"LeadSEN{c}{p[2]}{f[2]}"] = f3(q.lead.iloc[0]), f3(q.se.iloc[0])
-            for v in "NLB":
+            for v in vers:
                 q = ln[(ln.pool == p[0]) & (ln.fam == f[0]) & (ln.test == v) & (ln.n.astype(str) == str(n_))]
                 if len(q):
                     M[f"LevV{v}N{c}{p[2]}{f[2]}"] = f3(q.level.iloc[0])

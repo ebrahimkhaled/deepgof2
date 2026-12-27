@@ -37,7 +37,7 @@ def rows_of(folder):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--main", default="N"); ap.add_argument("--scores", default=D + "/final/scores"); ap.add_argument("--tex", default=BASE + "/paper")
+    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--main", default="N"); ap.add_argument("--scores", default=D + "/final/scores"); ap.add_argument("--tex", default=BASE + "/paper")
     a = ap.parse_args()
     t = pd.read_csv(D + "/res_rs/TASKS_RS.csv").set_index("file")
     meta = [dict(file=os.path.basename(f), **{k[2:]: v for k, v in read_set(f, boot=False)["meta"].items() if k.startswith("p_")}) for f in list_pool(D + "/e/p2/RS")]
@@ -48,13 +48,13 @@ def main():
     q = pd.read_csv(D + "/gt/RS_stukel/all.csv").set_index("file"); d["stukel"] = q["p_stukel"]                                   # stukel.py
     q = pd.read_csv(D + "/published2/all/RS.csv").set_index("file"); d = d.join(q[["p_" + c for c in ("szp", "sz", "spark", "giviti", "mccg", "bagoft")]].rename(columns=lambda c: c[2:]))          # published_tests_added.R
     d = d.join(pd.read_csv(D + "/discrete/all/RS.csv").set_index("file")["p_ygn"].rename("ygn"))                                 # published_test_discrete.R
-    for v, folder in (("N", "rs_N/N"), ("L", "rs_L/L"), ("B", "rs_b/B")):
+    for v, folder in (("N", "rs_N/N"), ("L", "rs_L/L"), ("B", "rs_b/B"), ("A", "rs_A/A")):
         if os.path.isdir(f"{a.scores}/{folder}"):
             d["net_" + v] = rows_of(f"{a.scores}/{folder}")
     tests = list(dict.fromkeys(c for c, _ in BIN + ORD)); nets = [c for c in d if c.startswith("net_")]
     g = d.groupby(["set", "fam", "K", "p", "N", "n"], sort=False)
     m = g[nets + tests].median().reset_index(); m["repeats"] = g.size().to_numpy(); m["range_main"] = (g["net_" + a.main].max() - g["net_" + a.main].min()).to_numpy()
-    os.makedirs(BASE + "/results/further", exist_ok=True); m.to_csv(BASE + "/results/further/observed.csv", index=False)
+    os.makedirs(a.out, exist_ok=True); m.to_csv(a.out + "/observed.csv", index=False)
     m = m[~m["set"].isin(OUT)]; main = "net_" + a.main
     name = lambda s: ("\\scalebox{.72}[1]{\\texttt{%s}}" if len(s) > 19 else "\\texttt{%s}") % s.replace("_", "\\_")               # the longest name touched the next column
     body = []

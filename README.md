@@ -4,23 +4,27 @@ Programs, trained networks and stored results behind the paper
 
 > Ebrahim, E. K. *A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression.*
 
-A permanent copy of version 1.0.0 is on Zenodo: [doi:10.5281/zenodo.25574283](https://doi.org/10.5281/zenodo.25574283).
+Permanent copies of all versions are on Zenodo: [doi:10.5281/zenodo.25574282](https://doi.org/10.5281/zenodo.25574282). This is version 1.1.0.
 
 The paper proposes a goodness-of-fit test, DeepGOF-2, for fitted binary logistic and proportional-odds models. A neural network reads
-the covariates and the fitted model, but not the responses, and proposes functions that the model may have missed. Each group of
-functions gives a Bayes factor in closed form, the test statistic is the weighted average of these factors, and the p-value comes from
-responses drawn from the fitted model.
+only the covariates and the fitted model, and proposes functions that the model may have missed. One fifth of the weight belongs to the
+*fixed places*, further functions that are the same for every data set and can take any smooth shape. Each group of functions gives a
+Bayes factor in closed form, the test statistic is the weighted average of these factors, and the p-value comes from responses drawn
+from the fitted model.
+
+Version 1.0.0 of this archive had the networks alone. Version 1.1.0 adds the fixed places, and all results are those of the complete
+test; the p-values of the networks alone are in the columns `networks_alone`.
 
 To **use** the test, install the R package [`deepgof`](https://github.com/ebrahimkhaled/deepgof). This repository is for **checking and
 repeating** the study.
 
 | Folder | Content |
 |---|---|
-| `networks/` | the five trained networks, `s1` to `s5`: weights (`last.pt`) and settings (`config.json`), and the course of the training (`training.csv`) |
+| `networks/` | the five trained networks, `s1` to `s5`: weights (`last.pt`) and settings (`config.json`), and the course of the training (`training.csv`); `nothing_learned` has the functions written down by hand |
 | `code/` | all programs (R and Python) |
 | `strength/` | the ranges of the strength of every kind of misfit |
 | `results/` | the p-value of every test on every data set of the evaluation, and the numbers behind the tables, as csv files; `results/README.md` lists them |
-| `plan/` | the plan of the evaluation, with its rule for success, as it stood before any result was read |
+| `plan/` | the plan of the evaluation, with its rule for success, as it stood before any result was read (`README.md`), and the plan of the fixed places with the rules for their choice and their confirmation (`fixed_places.md`) |
 
 ## The main results in a minute
 
@@ -38,10 +42,10 @@ samples the first two lines take several minutes, and `--reps 20` is enough for 
 mkdir -p ../work/report ../paper/tables ../paper/figures && cp ../results/evaluation/pools.csv ../work/report/POOLS.csv
 python report.py --spec ../results/evaluation/spec.json --out ../work/report/no --kinds
 python report.py --spec ../results/evaluation/spec_reversed.json --out ../work/report/y
-python tables_main.py --conf ../work/report --tex ../paper      # type I error rate, power, leads by type
+python tables_main.py --conf ../work/report --versions N,L,A,G --single 0 --tex ../paper      # type I error rate, power, leads by type
 python tables_short.py --conf ../work/report --tex ../paper     # Table 1 and Figure 1
 python figure_types.py --conf ../work/report --tex ../paper     # Figure 3
-python figures_appendix.py --draw                               # Figures S1 to S8 (needs playwright and pypdf)
+python figures_appendix.py --draw                               # the figures of Section S14 (needs playwright and pypdf)
 ```
 
 ## Setup
@@ -100,9 +104,11 @@ mode `slow` of the same programs, and the others with programs of their own: `gl
 `projection_pearson.R` (projection test with Pearson residuals), `published_tests_added.R` (Stute-Zhu, SPARK, GiViTI, McCullagh, and BAGofT with
 `bagoft_c.R`) and `published_test_discrete.R` (the test of Yang, Genest and Neslehova 2026, for binary and ordinal models). The three methods from machine learning run with `ml_tests_run.py`.
 
-Other studies of the paper: `other_designs.R` (simulation designs of other authors), `design_spark.R` (simulation of the SPARK paper),
-`theory_check.py` and `local_power.py` (checks of the theory), `penalized_fit.R` (the penalized fit of the R package), `timing.R`, `timing_added.R`
-and `timing_discrete.R` (computing times), `examples.R` (the two examples).
+Other studies of the paper: `other_designs.R` (simulation designs of other authors), `design_spark.R` and `design_spark_test.R` (simulation of the SPARK paper),
+`theory_check.py`, `local_power.py`, `consistency.py` and `many_functions.py` (checks of the theory), `penalized_fit.R` (the penalized fit of the R package),
+`timing.R`, `timing_added.R`, `timing_discrete.R` and `timing_fixed.R` (computing times), `examples.R` (the two examples), `misfit_types.R` (from a rejection to the type of
+the misfit), `omitted_covariate.R` (a covariate that was left out), `category_counts.R`, `proportional_odds_tests.R` and `proportional_odds_ratio.R` (tests of proportional odds
+with small response categories).
 
 ## Training
 
@@ -126,16 +132,32 @@ and `compare_forms.py` compare versions of the network on development pools (poo
 ## Evaluation from new p-values
 
 ```sh
-python score.py --pool-dir $GOF_DATA/p2/CF --out ../work/scores/p2 --draws 199 --arm N=lme:../networks/s1+../networks/s2+../networks/s3+../networks/s4+../networks/s5
+python fixed_places.py --pool $GOF_DATA/p2/CF --out ../work/scores/p2.csv --name p2 --hand --lev
 python report.py --spec spec.json --out ../work/report/no --kinds
 ```
 
-`score.py` gives the p-values. `report.py` gives the type I error rates, the size-adjusted power and the standard errors; its file `spec.json`
+`fixed_places.py` gives the p-values of the test and of its parts: `p_F` the test, `p_FL` with the leverage factor, `p_N` and `p_NL` the networks alone, `p_G` the fixed
+places alone, and with `--hand` `p_H` and `p_HF`, the version in which nothing is learned, without and with the fixed places. `collect_p_values.py` puts them into the
+folders that the report programs read. `score.py` gives the p-values of the networks alone, with draws or, without `--draws`, with the stored refits. `report.py` gives the type I error rates, the size-adjusted power and the standard errors; its file `spec.json`
 names the folders with the p-values of every test (the format is described at the top of `report.py`). The programs `tables_*.py` write
 the tables of the paper and of the online appendix from these results.
 
-The programs use short codes for the versions of the test: `N` draws at the fit (the main version), `L` draws with the leverage factor, `B`
-refits, `R` the direct network, `N1` to `N5` single networks.
+The programs use short codes for the versions of the test: `N` the test (draws at the fit), `L` with the leverage factor, `A` and `AL` the networks alone, `G` the fixed places
+alone, `H` and `HF` nothing learned, without and with the fixed places, `A1` to `A5` single networks, `R` the direct network. In `score.py`, which knows no fixed places,
+`N`, `L` and `B` are the networks alone with draws, with the leverage factor and with refits.
+
+## Fixed places
+
+`fixed_places.py` is the reference program of the fixed places; the R package has them in C++. Their form was chosen with `fixed_places_kernels.py`, `fixed_places_products.py`,
+`fixed_places_forms.py` and `fixed_places_table.py` on development data, and confirmed with `fixed_places_check.py`. The data sets with new kinds of misfit come from
+`simulate_new_kinds.py`, the published tests on them from `new_kinds_for_r.py` and `published_tests_new_kinds.R`, and `tables_new_kinds.py` makes the tables:
+
+```sh
+python simulate_new_kinds.py --source $TEXTBOOK_DATA/PL $GOF_DATA/p3/W --out ../work/new_kinds --seed 7 --kinds 21-26
+python fixed_places.py --pool ../work/new_kinds --out ../work/new_kinds.csv --name conf1 --hand
+```
+
+What the fixed places cost on real responses is in `results/known_misfit/change.csv` (`known_misfit_change.py`).
 
 ## Direct network
 

@@ -1,0 +1,13 @@
+group,test,sets,rate,se
+fewer than 10,Po,1060,0.05472,0.00699
+fewer than 10,Us,1060,0.04811,0.00657
+fewer than 10,Brant,1057,0.2649,0.01357
+fewer than 10,Lipsitz,1054,0.08539,0.00861
+fewer than 10,Hlord,1060,0.06698,0.00768
+fewer than 10,Yang,1060,0.06226,0.00742
+10 or more,Po,15185,0.04814,0.00174
+10 or more,Us,15185,0.05347,0.00183
+10 or more,Brant,15179,0.12913,0.00272
+10 or more,Lipsitz,15148,0.07612,0.00215
+10 or more,Hlord,15185,0.05104,0.00179
+10 or more,Yang,15185,0.05117,0.00179

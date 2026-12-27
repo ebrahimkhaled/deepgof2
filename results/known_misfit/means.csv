@@ -1,16 +1,34 @@
 block,group,method,n,cells,rate,se
-"detection, simple model",bin,pretrained,100,6,0.14589,0.00838
-"detection, simple model",bin,pretrained,200,6,0.28222,0.00946
-"detection, simple model",bin,pretrained,400,4,0.39083,0.01253
-"detection, simple model",bin,pretrained,800,2,0.59167,0.01974
-"detection, simple model",bin,pretrained,100 and 200,12,0.21406,0.00632
-"detection, simple model",bin,pretrained,all,18,0.2953,0.0055
-"detection, simple model",bin,leverage,100,6,0.09197,0.00687
-"detection, simple model",bin,leverage,200,6,0.23611,0.00915
-"detection, simple model",bin,leverage,400,4,0.37417,0.01246
-"detection, simple model",bin,leverage,800,2,0.57667,0.01978
-"detection, simple model",bin,leverage,100 and 200,12,0.16404,0.00572
-"detection, simple model",bin,leverage,all,18,0.25658,0.0052
+"detection, simple model",bin,pretrained,100,6,0.12641,0.00787
+"detection, simple model",bin,pretrained,200,6,0.25556,0.00931
+"detection, simple model",bin,pretrained,400,4,0.39583,0.01247
+"detection, simple model",bin,pretrained,800,2,0.62,0.01933
+"detection, simple model",bin,pretrained,100 and 200,12,0.19098,0.0061
+"detection, simple model",bin,pretrained,all,18,0.28417,0.00537
+"detection, simple model",bin,leverage,100,6,0.07572,0.00626
+"detection, simple model",bin,leverage,200,6,0.20722,0.00871
+"detection, simple model",bin,leverage,400,4,0.37583,0.01249
+"detection, simple model",bin,leverage,800,2,0.60667,0.01949
+"detection, simple model",bin,leverage,100 and 200,12,0.14147,0.00536
+"detection, simple model",bin,leverage,all,18,0.24524,0.00502
+"detection, simple model",bin,networks_alone,100,6,0.14589,0.00838
+"detection, simple model",bin,networks_alone,200,6,0.28222,0.00946
+"detection, simple model",bin,networks_alone,400,4,0.39083,0.01253
+"detection, simple model",bin,networks_alone,800,2,0.59167,0.01974
+"detection, simple model",bin,networks_alone,100 and 200,12,0.21406,0.00632
+"detection, simple model",bin,networks_alone,all,18,0.2953,0.0055
+"detection, simple model",bin,nothing_learned,100,6,0.11127,0.00747
+"detection, simple model",bin,nothing_learned,200,6,0.22722,0.00921
+"detection, simple model",bin,nothing_learned,400,4,0.3725,0.0118
+"detection, simple model",bin,nothing_learned,800,2,0.43667,0.02012
+"detection, simple model",bin,nothing_learned,100 and 200,12,0.16925,0.00593
+"detection, simple model",bin,nothing_learned,all,18,0.24413,0.00524
+"detection, simple model",bin,nothing_learned_fixed_places,100,6,0.10302,0.00722
+"detection, simple model",bin,nothing_learned_fixed_places,200,6,0.23,0.00912
+"detection, simple model",bin,nothing_learned_fixed_places,400,4,0.39167,0.01214
+"detection, simple model",bin,nothing_learned_fixed_places,800,2,0.56167,0.01964
+"detection, simple model",bin,nothing_learned_fixed_places,100 and 200,12,0.16651,0.00582
+"detection, simple model",bin,nothing_learned_fixed_places,all,18,0.26045,0.0052
 "detection, simple model",bin,projp,100,6,0.05648,0.00546
 "detection, simple model",bin,projp,200,6,0.07389,0.00608
 "detection, simple model",bin,projp,400,4,0.17167,0.01049
@@ -113,18 +131,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model",bin,term,800,2,0.72667,0.01708
 "detection, simple model",bin,term,100 and 200,12,0.32464,0.00648
 "detection, simple model",bin,term,all,18,0.40105,0.00563
-"detection, simple model",bin1,pretrained,100,2,0.13,0.01372
-"detection, simple model",bin1,pretrained,200,2,0.26167,0.01749
-"detection, simple model",bin1,pretrained,400,1,0.33,0.02715
-"detection, simple model",bin1,pretrained,800,1,0.62333,0.02798
-"detection, simple model",bin1,pretrained,100 and 200,4,0.19583,0.01112
-"detection, simple model",bin1,pretrained,all,6,0.28944,0.00986
-"detection, simple model",bin1,leverage,100,2,0.11833,0.01319
-"detection, simple model",bin1,leverage,200,2,0.24833,0.01727
-"detection, simple model",bin1,leverage,400,1,0.32333,0.02701
-"detection, simple model",bin1,leverage,800,1,0.62333,0.02798
-"detection, simple model",bin1,leverage,100 and 200,4,0.18333,0.01086
-"detection, simple model",bin1,leverage,all,6,0.28,0.00972
+"detection, simple model",bin1,pretrained,100,2,0.11833,0.01319
+"detection, simple model",bin1,pretrained,200,2,0.23167,0.017
+"detection, simple model",bin1,pretrained,400,1,0.32667,0.02708
+"detection, simple model",bin1,pretrained,800,1,0.65,0.02754
+"detection, simple model",bin1,pretrained,100 and 200,4,0.175,0.01076
+"detection, simple model",bin1,pretrained,all,6,0.27944,0.00964
+"detection, simple model",bin1,leverage,100,2,0.09833,0.01216
+"detection, simple model",bin1,leverage,200,2,0.22333,0.01676
+"detection, simple model",bin1,leverage,400,1,0.32667,0.02708
+"detection, simple model",bin1,leverage,800,1,0.64667,0.0276
+"detection, simple model",bin1,leverage,100 and 200,4,0.16083,0.01035
+"detection, simple model",bin1,leverage,all,6,0.26944,0.00944
+"detection, simple model",bin1,networks_alone,100,2,0.13,0.01372
+"detection, simple model",bin1,networks_alone,200,2,0.26167,0.01749
+"detection, simple model",bin1,networks_alone,400,1,0.33,0.02715
+"detection, simple model",bin1,networks_alone,800,1,0.62333,0.02798
+"detection, simple model",bin1,networks_alone,100 and 200,4,0.19583,0.01112
+"detection, simple model",bin1,networks_alone,all,6,0.28944,0.00986
+"detection, simple model",bin1,nothing_learned,100,2,0.08833,0.01158
+"detection, simple model",bin1,nothing_learned,200,2,0.20667,0.01626
+"detection, simple model",bin1,nothing_learned,400,1,0.21,0.02352
+"detection, simple model",bin1,nothing_learned,800,1,0.44333,0.02868
+"detection, simple model",bin1,nothing_learned,100 and 200,4,0.1475,0.00998
+"detection, simple model",bin1,nothing_learned,all,6,0.20722,0.00908
+"detection, simple model",bin1,nothing_learned_fixed_places,100,2,0.08333,0.01128
+"detection, simple model",bin1,nothing_learned_fixed_places,200,2,0.19833,0.01612
+"detection, simple model",bin1,nothing_learned_fixed_places,400,1,0.25333,0.02511
+"detection, simple model",bin1,nothing_learned_fixed_places,800,1,0.55667,0.02868
+"detection, simple model",bin1,nothing_learned_fixed_places,100 and 200,4,0.14083,0.00984
+"detection, simple model",bin1,nothing_learned_fixed_places,all,6,0.22889,0.00913
 "detection, simple model",bin1,projp,100,2,0.10667,0.01248
 "detection, simple model",bin1,projp,200,2,0.24667,0.0176
 "detection, simple model",bin1,projp,400,1,0.48333,0.02885
@@ -215,18 +251,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model",bin1,term,800,1,0.86333,0.01983
 "detection, simple model",bin1,term,100 and 200,4,0.23583,0.01173
 "detection, simple model",bin1,term,all,6,0.38333,0.00976
-"detection, simple model",ord,pretrained,100,4,0.17417,0.01041
-"detection, simple model",ord,pretrained,200,2,0.36,0.01656
-"detection, simple model",ord,pretrained,400,2,0.55,0.01067
-"detection, simple model",ord,pretrained,800,2,0.595,0.01132
-"detection, simple model",ord,pretrained,100 and 200,6,0.23611,0.00887
-"detection, simple model",ord,pretrained,all,10,0.37067,0.00616
-"detection, simple model",ord,leverage,100,4,0.14667,0.00965
-"detection, simple model",ord,leverage,200,2,0.33667,0.01646
-"detection, simple model",ord,leverage,400,2,0.54167,0.01039
-"detection, simple model",ord,leverage,800,2,0.59,0.01109
-"detection, simple model",ord,leverage,100 and 200,6,0.21,0.00845
-"detection, simple model",ord,leverage,all,10,0.35233,0.00591
+"detection, simple model",ord,pretrained,100,4,0.1675,0.0103
+"detection, simple model",ord,pretrained,200,2,0.34667,0.01662
+"detection, simple model",ord,pretrained,400,2,0.54167,0.01105
+"detection, simple model",ord,pretrained,800,2,0.59833,0.01147
+"detection, simple model",ord,pretrained,100 and 200,6,0.22722,0.00882
+"detection, simple model",ord,pretrained,all,10,0.36433,0.00618
+"detection, simple model",ord,leverage,100,4,0.13583,0.00937
+"detection, simple model",ord,leverage,200,2,0.32167,0.01656
+"detection, simple model",ord,leverage,400,2,0.535,0.01066
+"detection, simple model",ord,leverage,800,2,0.59667,0.0114
+"detection, simple model",ord,leverage,100 and 200,6,0.19778,0.00834
+"detection, simple model",ord,leverage,all,10,0.345,0.0059
+"detection, simple model",ord,networks_alone,100,4,0.17417,0.01041
+"detection, simple model",ord,networks_alone,200,2,0.36,0.01656
+"detection, simple model",ord,networks_alone,400,2,0.55,0.01067
+"detection, simple model",ord,networks_alone,800,2,0.595,0.01132
+"detection, simple model",ord,networks_alone,100 and 200,6,0.23611,0.00887
+"detection, simple model",ord,networks_alone,all,10,0.37067,0.00616
+"detection, simple model",ord,nothing_learned,100,4,0.18333,0.01043
+"detection, simple model",ord,nothing_learned,200,2,0.385,0.01548
+"detection, simple model",ord,nothing_learned,400,2,0.53667,0.00905
+"detection, simple model",ord,nothing_learned,800,2,0.55333,0.00891
+"detection, simple model",ord,nothing_learned,100 and 200,6,0.25056,0.00866
+"detection, simple model",ord,nothing_learned,all,10,0.36833,0.00578
+"detection, simple model",ord,nothing_learned_fixed_places,100,4,0.18,0.01046
+"detection, simple model",ord,nothing_learned_fixed_places,200,2,0.36667,0.01611
+"detection, simple model",ord,nothing_learned_fixed_places,400,2,0.53167,0.00998
+"detection, simple model",ord,nothing_learned_fixed_places,800,2,0.57,0.01002
+"detection, simple model",ord,nothing_learned_fixed_places,100 and 200,6,0.24222,0.0088
+"detection, simple model",ord,nothing_learned_fixed_places,all,10,0.36567,0.00599
 "detection, simple model",ord,po,100,4,0.24417,0.01028
 "detection, simple model",ord,po,200,2,0.36,0.01508
 "detection, simple model",ord,po,400,2,0.52667,0.00824
@@ -263,18 +317,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model",ord,term,800,2,0.40333,0.0181
 "detection, simple model",ord,term,100 and 200,5,0.17067,0.00947
 "detection, simple model",ord,term,all,9,0.23148,0.00756
-"detection, simple model, sets not used to choose the network",bin,pretrained,100,5,0.14265,0.00907
-"detection, simple model, sets not used to choose the network",bin,pretrained,200,5,0.26533,0.00989
-"detection, simple model, sets not used to choose the network",bin,pretrained,400,3,0.27222,0.01446
-"detection, simple model, sets not used to choose the network",bin,pretrained,800,2,0.59167,0.01974
-"detection, simple model, sets not used to choose the network",bin,pretrained,100 and 200,10,0.20399,0.00671
-"detection, simple model, sets not used to choose the network",bin,pretrained,all,15,0.26933,0.00594
-"detection, simple model, sets not used to choose the network",bin,leverage,100,5,0.09105,0.00748
-"detection, simple model, sets not used to choose the network",bin,leverage,200,5,0.22333,0.00962
-"detection, simple model, sets not used to choose the network",bin,leverage,400,3,0.25667,0.01423
-"detection, simple model, sets not used to choose the network",bin,leverage,800,2,0.57667,0.01978
-"detection, simple model, sets not used to choose the network",bin,leverage,100 and 200,10,0.15719,0.00609
-"detection, simple model, sets not used to choose the network",bin,leverage,all,15,0.23302,0.00562
+"detection, simple model, sets not used to choose the network",bin,pretrained,100,5,0.13721,0.00894
+"detection, simple model, sets not used to choose the network",bin,pretrained,200,5,0.24933,0.00988
+"detection, simple model, sets not used to choose the network",bin,pretrained,400,3,0.27556,0.01444
+"detection, simple model, sets not used to choose the network",bin,pretrained,800,2,0.62,0.01933
+"detection, simple model, sets not used to choose the network",bin,pretrained,100 and 200,10,0.19327,0.00666
+"detection, simple model, sets not used to choose the network",bin,pretrained,all,15,0.26663,0.00589
+"detection, simple model, sets not used to choose the network",bin,leverage,100,5,0.08466,0.00723
+"detection, simple model, sets not used to choose the network",bin,leverage,200,5,0.20867,0.00938
+"detection, simple model, sets not used to choose the network",bin,leverage,400,3,0.26222,0.01422
+"detection, simple model, sets not used to choose the network",bin,leverage,800,2,0.60667,0.01949
+"detection, simple model, sets not used to choose the network",bin,leverage,100 and 200,10,0.14666,0.00592
+"detection, simple model, sets not used to choose the network",bin,leverage,all,15,0.23111,0.00552
+"detection, simple model, sets not used to choose the network",bin,networks_alone,100,5,0.14265,0.00907
+"detection, simple model, sets not used to choose the network",bin,networks_alone,200,5,0.26533,0.00989
+"detection, simple model, sets not used to choose the network",bin,networks_alone,400,3,0.27222,0.01446
+"detection, simple model, sets not used to choose the network",bin,networks_alone,800,2,0.59167,0.01974
+"detection, simple model, sets not used to choose the network",bin,networks_alone,100 and 200,10,0.20399,0.00671
+"detection, simple model, sets not used to choose the network",bin,networks_alone,all,15,0.26933,0.00594
+"detection, simple model, sets not used to choose the network",bin,nothing_learned,100,5,0.10249,0.00789
+"detection, simple model, sets not used to choose the network",bin,nothing_learned,200,5,0.20133,0.00956
+"detection, simple model, sets not used to choose the network",bin,nothing_learned,400,3,0.22444,0.01385
+"detection, simple model, sets not used to choose the network",bin,nothing_learned,800,2,0.43667,0.02012
+"detection, simple model, sets not used to choose the network",bin,nothing_learned,100 and 200,10,0.15191,0.0062
+"detection, simple model, sets not used to choose the network",bin,nothing_learned,all,15,0.20439,0.00565
+"detection, simple model, sets not used to choose the network",bin,nothing_learned_fixed_places,100,5,0.10294,0.00789
+"detection, simple model, sets not used to choose the network",bin,nothing_learned_fixed_places,200,5,0.21533,0.00957
+"detection, simple model, sets not used to choose the network",bin,nothing_learned_fixed_places,400,3,0.25333,0.01429
+"detection, simple model, sets not used to choose the network",bin,nothing_learned_fixed_places,800,2,0.56167,0.01964
+"detection, simple model, sets not used to choose the network",bin,nothing_learned_fixed_places,100 and 200,10,0.15914,0.0062
+"detection, simple model, sets not used to choose the network",bin,nothing_learned_fixed_places,all,15,0.23165,0.00567
 "detection, simple model, sets not used to choose the network",bin,projp,100,5,0.05261,0.00577
 "detection, simple model, sets not used to choose the network",bin,projp,200,5,0.06933,0.00645
 "detection, simple model, sets not used to choose the network",bin,projp,400,3,0.20333,0.01301
@@ -377,18 +449,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",bin,term,800,2,0.72667,0.01708
 "detection, simple model, sets not used to choose the network",bin,term,100 and 200,10,0.33952,0.00692
 "detection, simple model, sets not used to choose the network",bin,term,all,15,0.40523,0.00605
-"detection, simple model, sets not used to choose the network",bin1,pretrained,100,2,0.13,0.01372
-"detection, simple model, sets not used to choose the network",bin1,pretrained,200,2,0.26167,0.01749
-"detection, simple model, sets not used to choose the network",bin1,pretrained,400,1,0.33,0.02715
-"detection, simple model, sets not used to choose the network",bin1,pretrained,800,1,0.62333,0.02798
-"detection, simple model, sets not used to choose the network",bin1,pretrained,100 and 200,4,0.19583,0.01112
-"detection, simple model, sets not used to choose the network",bin1,pretrained,all,6,0.28944,0.00986
-"detection, simple model, sets not used to choose the network",bin1,leverage,100,2,0.11833,0.01319
-"detection, simple model, sets not used to choose the network",bin1,leverage,200,2,0.24833,0.01727
-"detection, simple model, sets not used to choose the network",bin1,leverage,400,1,0.32333,0.02701
-"detection, simple model, sets not used to choose the network",bin1,leverage,800,1,0.62333,0.02798
-"detection, simple model, sets not used to choose the network",bin1,leverage,100 and 200,4,0.18333,0.01086
-"detection, simple model, sets not used to choose the network",bin1,leverage,all,6,0.28,0.00972
+"detection, simple model, sets not used to choose the network",bin1,pretrained,100,2,0.11833,0.01319
+"detection, simple model, sets not used to choose the network",bin1,pretrained,200,2,0.23167,0.017
+"detection, simple model, sets not used to choose the network",bin1,pretrained,400,1,0.32667,0.02708
+"detection, simple model, sets not used to choose the network",bin1,pretrained,800,1,0.65,0.02754
+"detection, simple model, sets not used to choose the network",bin1,pretrained,100 and 200,4,0.175,0.01076
+"detection, simple model, sets not used to choose the network",bin1,pretrained,all,6,0.27944,0.00964
+"detection, simple model, sets not used to choose the network",bin1,leverage,100,2,0.09833,0.01216
+"detection, simple model, sets not used to choose the network",bin1,leverage,200,2,0.22333,0.01676
+"detection, simple model, sets not used to choose the network",bin1,leverage,400,1,0.32667,0.02708
+"detection, simple model, sets not used to choose the network",bin1,leverage,800,1,0.64667,0.0276
+"detection, simple model, sets not used to choose the network",bin1,leverage,100 and 200,4,0.16083,0.01035
+"detection, simple model, sets not used to choose the network",bin1,leverage,all,6,0.26944,0.00944
+"detection, simple model, sets not used to choose the network",bin1,networks_alone,100,2,0.13,0.01372
+"detection, simple model, sets not used to choose the network",bin1,networks_alone,200,2,0.26167,0.01749
+"detection, simple model, sets not used to choose the network",bin1,networks_alone,400,1,0.33,0.02715
+"detection, simple model, sets not used to choose the network",bin1,networks_alone,800,1,0.62333,0.02798
+"detection, simple model, sets not used to choose the network",bin1,networks_alone,100 and 200,4,0.19583,0.01112
+"detection, simple model, sets not used to choose the network",bin1,networks_alone,all,6,0.28944,0.00986
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned,100,2,0.08833,0.01158
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned,200,2,0.20667,0.01626
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned,400,1,0.21,0.02352
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned,800,1,0.44333,0.02868
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned,100 and 200,4,0.1475,0.00998
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned,all,6,0.20722,0.00908
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned_fixed_places,100,2,0.08333,0.01128
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned_fixed_places,200,2,0.19833,0.01612
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned_fixed_places,400,1,0.25333,0.02511
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned_fixed_places,800,1,0.55667,0.02868
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned_fixed_places,100 and 200,4,0.14083,0.00984
+"detection, simple model, sets not used to choose the network",bin1,nothing_learned_fixed_places,all,6,0.22889,0.00913
 "detection, simple model, sets not used to choose the network",bin1,projp,100,2,0.10667,0.01248
 "detection, simple model, sets not used to choose the network",bin1,projp,200,2,0.24667,0.0176
 "detection, simple model, sets not used to choose the network",bin1,projp,400,1,0.48333,0.02885
@@ -479,12 +569,21 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",bin1,term,800,1,0.86333,0.01983
 "detection, simple model, sets not used to choose the network",bin1,term,100 and 200,4,0.23583,0.01173
 "detection, simple model, sets not used to choose the network",bin1,term,all,6,0.38333,0.00976
-"detection, simple model, sets not used to choose the network",ord,pretrained,100,1,0.04667,0.01218
-"detection, simple model, sets not used to choose the network",ord,pretrained,100 and 200,1,0.04667,0.01218
-"detection, simple model, sets not used to choose the network",ord,pretrained,all,1,0.04667,0.01218
-"detection, simple model, sets not used to choose the network",ord,leverage,100,1,0.04667,0.01218
-"detection, simple model, sets not used to choose the network",ord,leverage,100 and 200,1,0.04667,0.01218
-"detection, simple model, sets not used to choose the network",ord,leverage,all,1,0.04667,0.01218
+"detection, simple model, sets not used to choose the network",ord,pretrained,100,1,0.04333,0.01176
+"detection, simple model, sets not used to choose the network",ord,pretrained,100 and 200,1,0.04333,0.01176
+"detection, simple model, sets not used to choose the network",ord,pretrained,all,1,0.04333,0.01176
+"detection, simple model, sets not used to choose the network",ord,leverage,100,1,0.04,0.01131
+"detection, simple model, sets not used to choose the network",ord,leverage,100 and 200,1,0.04,0.01131
+"detection, simple model, sets not used to choose the network",ord,leverage,all,1,0.04,0.01131
+"detection, simple model, sets not used to choose the network",ord,networks_alone,100,1,0.04667,0.01218
+"detection, simple model, sets not used to choose the network",ord,networks_alone,100 and 200,1,0.04667,0.01218
+"detection, simple model, sets not used to choose the network",ord,networks_alone,all,1,0.04667,0.01218
+"detection, simple model, sets not used to choose the network",ord,nothing_learned,100,1,0.03333,0.01036
+"detection, simple model, sets not used to choose the network",ord,nothing_learned,100 and 200,1,0.03333,0.01036
+"detection, simple model, sets not used to choose the network",ord,nothing_learned,all,1,0.03333,0.01036
+"detection, simple model, sets not used to choose the network",ord,nothing_learned_fixed_places,100,1,0.03667,0.01085
+"detection, simple model, sets not used to choose the network",ord,nothing_learned_fixed_places,100 and 200,1,0.03667,0.01085
+"detection, simple model, sets not used to choose the network",ord,nothing_learned_fixed_places,all,1,0.03667,0.01085
 "detection, simple model, sets not used to choose the network",ord,po,100,1,0.01,0.00574
 "detection, simple model, sets not used to choose the network",ord,po,100 and 200,1,0.01,0.00574
 "detection, simple model, sets not used to choose the network",ord,po,all,1,0.01,0.00574
@@ -503,18 +602,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",ord,term,100,1,0.31667,0.02686
 "detection, simple model, sets not used to choose the network",ord,term,100 and 200,1,0.31667,0.02686
 "detection, simple model, sets not used to choose the network",ord,term,all,1,0.31667,0.02686
-"false alarms, adequate model",ord,pretrained,100,2,0.03167,0.00711
-"false alarms, adequate model",ord,pretrained,200,2,0.05154,0.00931
-"false alarms, adequate model",ord,pretrained,400,2,0.05511,0.00931
-"false alarms, adequate model",ord,pretrained,800,2,0.04167,0.00814
-"false alarms, adequate model",ord,pretrained,100 and 200,4,0.04161,0.00586
-"false alarms, adequate model",ord,pretrained,all,8,0.045,0.00426
-"false alarms, adequate model",ord,leverage,100,2,0.02833,0.00673
-"false alarms, adequate model",ord,leverage,200,2,0.04232,0.00846
-"false alarms, adequate model",ord,leverage,400,2,0.05511,0.00931
-"false alarms, adequate model",ord,leverage,800,2,0.04,0.00799
-"false alarms, adequate model",ord,leverage,100 and 200,4,0.03533,0.00541
-"false alarms, adequate model",ord,leverage,all,8,0.04144,0.00409
+"false alarms, adequate model",ord,pretrained,100,2,0.02833,0.00672
+"false alarms, adequate model",ord,pretrained,200,2,0.04952,0.00912
+"false alarms, adequate model",ord,pretrained,400,2,0.06179,0.00982
+"false alarms, adequate model",ord,pretrained,800,2,0.045,0.00846
+"false alarms, adequate model",ord,pretrained,100 and 200,4,0.03893,0.00566
+"false alarms, adequate model",ord,pretrained,all,8,0.04616,0.0043
+"false alarms, adequate model",ord,leverage,100,2,0.02167,0.0059
+"false alarms, adequate model",ord,leverage,200,2,0.04416,0.00864
+"false alarms, adequate model",ord,leverage,400,2,0.05511,0.00932
+"false alarms, adequate model",ord,leverage,800,2,0.045,0.00846
+"false alarms, adequate model",ord,leverage,100 and 200,4,0.03292,0.00523
+"false alarms, adequate model",ord,leverage,all,8,0.04148,0.00409
+"false alarms, adequate model",ord,networks_alone,100,2,0.03167,0.00711
+"false alarms, adequate model",ord,networks_alone,200,2,0.05154,0.00931
+"false alarms, adequate model",ord,networks_alone,400,2,0.05511,0.00931
+"false alarms, adequate model",ord,networks_alone,800,2,0.04167,0.00814
+"false alarms, adequate model",ord,networks_alone,100 and 200,4,0.04161,0.00586
+"false alarms, adequate model",ord,networks_alone,all,8,0.045,0.00426
+"false alarms, adequate model",ord,nothing_learned,100,2,0.02667,0.00651
+"false alarms, adequate model",ord,nothing_learned,200,2,0.04732,0.0089
+"false alarms, adequate model",ord,nothing_learned,400,2,0.05842,0.00958
+"false alarms, adequate model",ord,nothing_learned,800,2,0.06,0.00969
+"false alarms, adequate model",ord,nothing_learned,100 and 200,4,0.03699,0.00551
+"false alarms, adequate model",ord,nothing_learned,all,8,0.0481,0.00438
+"false alarms, adequate model",ord,nothing_learned_fixed_places,100,2,0.02667,0.00653
+"false alarms, adequate model",ord,nothing_learned_fixed_places,200,2,0.05268,0.00937
+"false alarms, adequate model",ord,nothing_learned_fixed_places,400,2,0.06177,0.00984
+"false alarms, adequate model",ord,nothing_learned_fixed_places,800,2,0.05833,0.00957
+"false alarms, adequate model",ord,nothing_learned_fixed_places,100 and 200,4,0.03967,0.00571
+"false alarms, adequate model",ord,nothing_learned_fixed_places,all,8,0.04986,0.00446
 "false alarms, adequate model",ord,po,100,2,0.045,0.00834
 "false alarms, adequate model",ord,po,200,2,0.04661,0.00875
 "false alarms, adequate model",ord,po,400,2,0.06508,0.01005
@@ -545,18 +662,36 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",ord,ygn,800,2,0.095,0.01132
 "false alarms, adequate model",ord,ygn,100 and 200,4,0.0455,0.00611
 "false alarms, adequate model",ord,ygn,all,8,0.06152,0.00482
-"false alarms, adequate model",bin,pretrained,100,3,0.08333,0.00921
-"false alarms, adequate model",bin,pretrained,200,4,0.08592,0.00812
-"false alarms, adequate model",bin,pretrained,400,2,0.13333,0.01371
-"false alarms, adequate model",bin,pretrained,800,1,0.4,0.02828
-"false alarms, adequate model",bin,pretrained,100 and 200,7,0.08481,0.00609
-"false alarms, adequate model",bin,pretrained,all,10,0.12604,0.0058
-"false alarms, adequate model",bin,leverage,100,3,0.04667,0.00703
-"false alarms, adequate model",bin,leverage,200,4,0.04794,0.00618
-"false alarms, adequate model",bin,leverage,400,2,0.11333,0.01284
-"false alarms, adequate model",bin,leverage,800,1,0.35667,0.02766
-"false alarms, adequate model",bin,leverage,100 and 200,7,0.04739,0.00464
-"false alarms, adequate model",bin,leverage,all,10,0.09151,0.00498
+"false alarms, adequate model",bin,pretrained,100,3,0.08,0.00904
+"false alarms, adequate model",bin,pretrained,200,4,0.07987,0.00782
+"false alarms, adequate model",bin,pretrained,400,2,0.145,0.01415
+"false alarms, adequate model",bin,pretrained,800,1,0.38333,0.02807
+"false alarms, adequate model",bin,pretrained,100 and 200,7,0.07992,0.00592
+"false alarms, adequate model",bin,pretrained,all,10,0.12328,0.00575
+"false alarms, adequate model",bin,leverage,100,3,0.04111,0.00662
+"false alarms, adequate model",bin,leverage,200,4,0.05039,0.00633
+"false alarms, adequate model",bin,leverage,400,2,0.125,0.01336
+"false alarms, adequate model",bin,leverage,800,1,0.35,0.02754
+"false alarms, adequate model",bin,leverage,100 and 200,7,0.04642,0.0046
+"false alarms, adequate model",bin,leverage,all,10,0.09249,0.00501
+"false alarms, adequate model",bin,networks_alone,100,3,0.08333,0.00921
+"false alarms, adequate model",bin,networks_alone,200,4,0.08592,0.00812
+"false alarms, adequate model",bin,networks_alone,400,2,0.13333,0.01371
+"false alarms, adequate model",bin,networks_alone,800,1,0.4,0.02828
+"false alarms, adequate model",bin,networks_alone,100 and 200,7,0.08481,0.00609
+"false alarms, adequate model",bin,networks_alone,all,10,0.12604,0.0058
+"false alarms, adequate model",bin,nothing_learned,100,3,0.06889,0.00839
+"false alarms, adequate model",bin,nothing_learned,200,4,0.08228,0.00798
+"false alarms, adequate model",bin,nothing_learned,400,2,0.14,0.01412
+"false alarms, adequate model",bin,nothing_learned,800,1,0.19,0.02265
+"false alarms, adequate model",bin,nothing_learned,100 and 200,7,0.07654,0.0058
+"false alarms, adequate model",bin,nothing_learned,all,10,0.10058,0.00544
+"false alarms, adequate model",bin,nothing_learned_fixed_places,100,3,0.07111,0.00851
+"false alarms, adequate model",bin,nothing_learned_fixed_places,200,4,0.08224,0.00797
+"false alarms, adequate model",bin,nothing_learned_fixed_places,400,2,0.13333,0.01387
+"false alarms, adequate model",bin,nothing_learned_fixed_places,800,1,0.21333,0.02365
+"false alarms, adequate model",bin,nothing_learned_fixed_places,100 and 200,7,0.07747,0.00584
+"false alarms, adequate model",bin,nothing_learned_fixed_places,all,10,0.10223,0.00548
 "false alarms, adequate model",bin,projp,100,3,0.03667,0.00622
 "false alarms, adequate model",bin,projp,200,4,0.06768,0.0072
 "false alarms, adequate model",bin,projp,400,2,0.07833,0.01093
@@ -653,18 +788,36 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",bin,ygn,800,1,0.06,0.02375
 "false alarms, adequate model",bin,ygn,100 and 200,7,0.03699,0.00413
 "false alarms, adequate model",bin,ygn,all,10,0.03789,0.00399
-"false alarms, adequate model",bin1,pretrained,100,1,0.05,0.01258
-"false alarms, adequate model",bin1,pretrained,200,1,0.03667,0.01085
-"false alarms, adequate model",bin1,pretrained,400,1,0.03,0.00985
-"false alarms, adequate model",bin1,pretrained,800,1,0.05667,0.01335
-"false alarms, adequate model",bin1,pretrained,100 and 200,2,0.04333,0.00831
-"false alarms, adequate model",bin1,pretrained,all,4,0.04333,0.00587
-"false alarms, adequate model",bin1,leverage,100,1,0.05,0.01258
+"false alarms, adequate model",bin1,pretrained,100,1,0.04667,0.01218
+"false alarms, adequate model",bin1,pretrained,200,1,0.03333,0.01036
+"false alarms, adequate model",bin1,pretrained,400,1,0.02333,0.00872
+"false alarms, adequate model",bin1,pretrained,800,1,0.06,0.01371
+"false alarms, adequate model",bin1,pretrained,100 and 200,2,0.04,0.008
+"false alarms, adequate model",bin1,pretrained,all,4,0.04083,0.0057
+"false alarms, adequate model",bin1,leverage,100,1,0.04667,0.01218
 "false alarms, adequate model",bin1,leverage,200,1,0.03333,0.01036
-"false alarms, adequate model",bin1,leverage,400,1,0.03,0.00985
-"false alarms, adequate model",bin1,leverage,800,1,0.05667,0.01335
-"false alarms, adequate model",bin1,leverage,100 and 200,2,0.04167,0.00815
-"false alarms, adequate model",bin1,leverage,all,4,0.0425,0.00581
+"false alarms, adequate model",bin1,leverage,400,1,0.02,0.00808
+"false alarms, adequate model",bin1,leverage,800,1,0.05333,0.01297
+"false alarms, adequate model",bin1,leverage,100 and 200,2,0.04,0.008
+"false alarms, adequate model",bin1,leverage,all,4,0.03833,0.00553
+"false alarms, adequate model",bin1,networks_alone,100,1,0.05,0.01258
+"false alarms, adequate model",bin1,networks_alone,200,1,0.03667,0.01085
+"false alarms, adequate model",bin1,networks_alone,400,1,0.03,0.00985
+"false alarms, adequate model",bin1,networks_alone,800,1,0.05667,0.01335
+"false alarms, adequate model",bin1,networks_alone,100 and 200,2,0.04333,0.00831
+"false alarms, adequate model",bin1,networks_alone,all,4,0.04333,0.00587
+"false alarms, adequate model",bin1,nothing_learned,100,1,0.04667,0.01218
+"false alarms, adequate model",bin1,nothing_learned,200,1,0.03,0.00985
+"false alarms, adequate model",bin1,nothing_learned,400,1,0.03333,0.01036
+"false alarms, adequate model",bin1,nothing_learned,800,1,0.03667,0.01085
+"false alarms, adequate model",bin1,nothing_learned,100 and 200,2,0.03833,0.00783
+"false alarms, adequate model",bin1,nothing_learned,all,4,0.03667,0.00542
+"false alarms, adequate model",bin1,nothing_learned_fixed_places,100,1,0.03667,0.01085
+"false alarms, adequate model",bin1,nothing_learned_fixed_places,200,1,0.04333,0.01176
+"false alarms, adequate model",bin1,nothing_learned_fixed_places,400,1,0.02667,0.0093
+"false alarms, adequate model",bin1,nothing_learned_fixed_places,800,1,0.03333,0.01036
+"false alarms, adequate model",bin1,nothing_learned_fixed_places,100 and 200,2,0.04,0.008
+"false alarms, adequate model",bin1,nothing_learned_fixed_places,all,4,0.035,0.0053
 "false alarms, adequate model",bin1,projp,100,1,0.04667,0.01218
 "false alarms, adequate model",bin1,projp,200,1,0.03667,0.01085
 "false alarms, adequate model",bin1,projp,400,1,0.02333,0.00872
@@ -749,18 +902,36 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",bin1,ygn,800,1,0.03,0.01706
 "false alarms, adequate model",bin1,ygn,100 and 200,2,0.01,0.00406
 "false alarms, adequate model",bin1,ygn,all,4,0.01667,0.00507
-"corrected model, not adequate",bin,pretrained,100,2,0.07903,0.01094
-"corrected model, not adequate",bin,pretrained,200,2,0.12667,0.01358
-"corrected model, not adequate",bin,pretrained,400,2,0.16167,0.01503
-"corrected model, not adequate",bin,pretrained,800,1,0.24667,0.02489
-"corrected model, not adequate",bin,pretrained,100 and 200,4,0.10285,0.00872
-"corrected model, not adequate",bin,pretrained,all,7,0.1402,0.00748
-"corrected model, not adequate",bin,leverage,100,2,0.05717,0.00945
-"corrected model, not adequate",bin,leverage,200,2,0.10833,0.01269
-"corrected model, not adequate",bin,leverage,400,2,0.14,0.01416
-"corrected model, not adequate",bin,leverage,800,1,0.24667,0.02489
-"corrected model, not adequate",bin,leverage,100 and 200,4,0.08275,0.00791
-"corrected model, not adequate",bin,leverage,all,7,0.12253,0.00703
+"corrected model, not adequate",bin,pretrained,100,2,0.08563,0.01128
+"corrected model, not adequate",bin,pretrained,200,2,0.12,0.01326
+"corrected model, not adequate",bin,pretrained,400,2,0.18,0.01568
+"corrected model, not adequate",bin,pretrained,800,1,0.35333,0.0276
+"corrected model, not adequate",bin,pretrained,100 and 200,4,0.10282,0.00871
+"corrected model, not adequate",bin,pretrained,all,7,0.16066,0.00777
+"corrected model, not adequate",bin,leverage,100,2,0.05871,0.00951
+"corrected model, not adequate",bin,leverage,200,2,0.09833,0.01214
+"corrected model, not adequate",bin,leverage,400,2,0.15167,0.01464
+"corrected model, not adequate",bin,leverage,800,1,0.34667,0.02748
+"corrected model, not adequate",bin,leverage,100 and 200,4,0.07852,0.00771
+"corrected model, not adequate",bin,leverage,all,7,0.13773,0.00723
+"corrected model, not adequate",bin,networks_alone,100,2,0.07903,0.01094
+"corrected model, not adequate",bin,networks_alone,200,2,0.12667,0.01358
+"corrected model, not adequate",bin,networks_alone,400,2,0.16167,0.01503
+"corrected model, not adequate",bin,networks_alone,800,1,0.24667,0.02489
+"corrected model, not adequate",bin,networks_alone,100 and 200,4,0.10285,0.00872
+"corrected model, not adequate",bin,networks_alone,all,7,0.1402,0.00748
+"corrected model, not adequate",bin,nothing_learned,100,2,0.08133,0.01125
+"corrected model, not adequate",bin,nothing_learned,200,2,0.13667,0.01393
+"corrected model, not adequate",bin,nothing_learned,400,2,0.19667,0.01551
+"corrected model, not adequate",bin,nothing_learned,800,1,0.2,0.02309
+"corrected model, not adequate",bin,nothing_learned,100 and 200,4,0.109,0.00895
+"corrected model, not adequate",bin,nothing_learned,all,7,0.14705,0.00753
+"corrected model, not adequate",bin,nothing_learned_fixed_places,100,2,0.08095,0.01114
+"corrected model, not adequate",bin,nothing_learned_fixed_places,200,2,0.12833,0.01362
+"corrected model, not adequate",bin,nothing_learned_fixed_places,400,2,0.22333,0.01666
+"corrected model, not adequate",bin,nothing_learned_fixed_places,800,1,0.31667,0.02686
+"corrected model, not adequate",bin,nothing_learned_fixed_places,100 and 200,4,0.10464,0.0088
+"corrected model, not adequate",bin,nothing_learned_fixed_places,all,7,0.16884,0.00791
 "corrected model, not adequate",bin,projp,100,2,0.04749,0.00876
 "corrected model, not adequate",bin,projp,200,2,0.05667,0.00938
 "corrected model, not adequate",bin,projp,400,2,0.08167,0.01071
@@ -857,16 +1028,31 @@ block,group,method,n,cells,rate,se
 "corrected model, not adequate",bin,ygn,800,1,0.04,0.0196
 "corrected model, not adequate",bin,ygn,100 and 200,4,0.05666,0.00664
 "corrected model, not adequate",bin,ygn,all,7,0.05428,0.00542
-"corrected model, not adequate",ord,pretrained,200,1,0.52333,0.02884
-"corrected model, not adequate",ord,pretrained,400,1,0.95333,0.01218
+"corrected model, not adequate",ord,pretrained,200,1,0.54,0.02877
+"corrected model, not adequate",ord,pretrained,400,1,0.95,0.01258
 "corrected model, not adequate",ord,pretrained,800,1,1.0,0.0
-"corrected model, not adequate",ord,pretrained,100 and 200,1,0.52333,0.02884
-"corrected model, not adequate",ord,pretrained,all,3,0.82556,0.01043
-"corrected model, not adequate",ord,leverage,200,1,0.48333,0.02885
-"corrected model, not adequate",ord,leverage,400,1,0.95333,0.01218
+"corrected model, not adequate",ord,pretrained,100 and 200,1,0.54,0.02877
+"corrected model, not adequate",ord,pretrained,all,3,0.83,0.01047
+"corrected model, not adequate",ord,leverage,200,1,0.49333,0.02886
+"corrected model, not adequate",ord,leverage,400,1,0.94667,0.01297
 "corrected model, not adequate",ord,leverage,800,1,1.0,0.0
-"corrected model, not adequate",ord,leverage,100 and 200,1,0.48333,0.02885
-"corrected model, not adequate",ord,leverage,all,3,0.81222,0.01044
+"corrected model, not adequate",ord,leverage,100 and 200,1,0.49333,0.02886
+"corrected model, not adequate",ord,leverage,all,3,0.81333,0.01055
+"corrected model, not adequate",ord,networks_alone,200,1,0.52333,0.02884
+"corrected model, not adequate",ord,networks_alone,400,1,0.95333,0.01218
+"corrected model, not adequate",ord,networks_alone,800,1,1.0,0.0
+"corrected model, not adequate",ord,networks_alone,100 and 200,1,0.52333,0.02884
+"corrected model, not adequate",ord,networks_alone,all,3,0.82556,0.01043
+"corrected model, not adequate",ord,nothing_learned,200,1,0.59667,0.02832
+"corrected model, not adequate",ord,nothing_learned,400,1,0.96667,0.01036
+"corrected model, not adequate",ord,nothing_learned,800,1,1.0,0.0
+"corrected model, not adequate",ord,nothing_learned,100 and 200,1,0.59667,0.02832
+"corrected model, not adequate",ord,nothing_learned,all,3,0.85444,0.01005
+"corrected model, not adequate",ord,nothing_learned_fixed_places,200,1,0.59333,0.02836
+"corrected model, not adequate",ord,nothing_learned_fixed_places,400,1,0.96667,0.01036
+"corrected model, not adequate",ord,nothing_learned_fixed_places,800,1,1.0,0.0
+"corrected model, not adequate",ord,nothing_learned_fixed_places,100 and 200,1,0.59333,0.02836
+"corrected model, not adequate",ord,nothing_learned_fixed_places,all,3,0.85333,0.01006
 "corrected model, not adequate",ord,po,200,1,0.51667,0.02885
 "corrected model, not adequate",ord,po,400,1,0.96667,0.01036
 "corrected model, not adequate",ord,po,800,1,1.0,0.0

@@ -65,6 +65,16 @@ def with_pearson(data, D):
     return D.merge(Y[["cell", "set", "p_ygn"]], on=["cell", "set"], how="left")
 
 
+def new_net(f, D):
+    """The p-values of the test from another file, for the same data sets."""
+    if not f:
+        return D
+    Q = pd.read_csv(f)[["cell", "set", "fp_y", "p_net"]].rename(columns=dict(p_net="p_new", fp_y="r_y")); n = len(D); D = D.merge(Q, on=["cell", "set"], how="left")
+    if len(D) != n or D.p_new.isna().any() or (D.r_y != D.fp_y).any():
+        raise SystemExit("the p-values of --net do not belong to these data sets")
+    return D.assign(p_net=D.p_new).drop(columns=["p_new", "r_y"])
+
+
 class Study:
     """The p-values of one paper, {cell: {test: array}}, with its misfit cells (mis) and its cells without misfit (nul)."""
 
@@ -161,10 +171,10 @@ def report(paper, key, title, tests, C, D, reps, M, keep):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data/external"); ap.add_argument("--tex", default=BASE + "/paper")
-    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400)
+    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400); ap.add_argument("--net", default="", help="csv with cell, set and p_net: p-values of the test in place of the stored ones")
     a = ap.parse_args()
     pd.set_option("display.width", 220); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
-    C, D = read(a.data, "rows", "cells"); M, keep, rows, both = {}, [], [], []; D = with_pearson(a.data, D); head = lambda tests: ["Misfit", "$n$", "DeepGOF-2"] + [HEAD[t] for t in tests] + ["Lead (SE)"]; R2 = []
+    C, D = read(a.data, "rows", "cells"); M, keep, rows, both = {}, [], [], []; D = with_pearson(a.data, D); D = new_net(a.net, D); head = lambda tests: ["Misfit", "$n$", "DeepGOF-2"] + [HEAD[t] for t in tests] + ["Lead (SE)"]; R2 = []
     mis = C[C.misfit == 1]; M["Sets"], M["Lost"], M["CellsBin"], M["CellsOrd"] = num(C.made.sum()), num((C.made - C.fitted).sum()), word(int((mis.K == 2).sum())), word(int((mis.K > 2).sum()))
     for p in PAPERS:
         m, est, bs, lines = report(*p, C, D, a.reps, M, keep)

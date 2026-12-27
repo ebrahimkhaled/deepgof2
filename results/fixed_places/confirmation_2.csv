@@ -1,0 +1,4 @@
+what,test,value,change,se,worst
+trained,pretrained,0.50147,-0.00208,0.00307,-0.00451
+trained,networks_alone,0.50355,0.0,0.0,0.0
+trained,fixed_places_alone,0.30951,-0.19404,0.00718,-0.23614

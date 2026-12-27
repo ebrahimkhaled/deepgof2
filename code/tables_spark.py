@@ -1,6 +1,7 @@
 """tables_spark.py -- table for the simulation with binary responses of Liu, Yang and Xu (2026, Simulation 3), run by design_spark.R.
 
-Usage: python tables_spark.py [--data data/spark_design] [--tex ../paper]
+Usage: python tables_spark.py [--data data/spark_design] [--tex ../paper] [--net FOLDER]
+--net: folder with net*.csv (n, xi, r, net) of design_spark_test.R; these p-values of the pretrained test replace those stored in n*.csv.
 Reads n*.csv (SPARK for every n, the other tests for n = 200 and 500), b*.csv (BAGofT) and published_figure3.csv, the rates of their
 Figure 3, read from the vector graphics of the preprint. Writes tables/bf_spark.tex and tables/numbers_bf_spark.tex.
 All entries are shares of p <= .05; no critical value is adjusted, because the printed rates are not.
@@ -16,9 +17,13 @@ OURS = [("net", "DeepGOF-2"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ")
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data/spark_design"); ap.add_argument("--tex", default=BASE + "/paper"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data/spark_design"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--net", default=""); a = ap.parse_args()
     get = lambda k: pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f"{a.data}/{k}*_x*.csv"))], ignore_index=True)
     D = get("n"); b = glob.glob(a.data + "/b*_x*.csv"); D = D.merge(get("b")[["n", "xi", "r", "bagoft"]], on=["n", "xi", "r"], how="left") if b else D.assign(bagoft=np.nan)
+    if a.net:
+        N = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(a.net + "/net*.csv"))], ignore_index=True); old = D.net.copy()
+        D = D.drop(columns="net").merge(N[["n", "xi", "r", "net"]], on=["n", "xi", "r"], how="left"); assert (D.net.notna() == old.notna()).all(), "not the same data sets as in the stored study"
+        print("agreement with the stored decisions", round(((D.net <= .05) == (old <= .05))[old.notna()].mean(), 3))
     P = pd.read_csv(a.data + "/published_figure3.csv").set_index(["test", "xi", "n"]).rate; rate = lambda g, t: (g[t].dropna() <= .05).mean() if g[t].notna().any() else np.nan
     rows, M, z = [], {}, []
     for xi, gx in D.groupby("xi"):

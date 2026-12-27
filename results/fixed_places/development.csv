@@ -1,0 +1,15 @@
+what,test,value,change,se,worst
+trained,pretrained,0.50644,-0.00107,0.00548,-0.01317
+trained,networks_alone,0.50751,0.0,0.0,0.0
+trained,fixed_places_alone,0.34318,-0.16433,0.01446,-0.22708
+trained,nothing_learned_fixed_places,0.44177,-0.06575,0.01193,-0.13269
+trained,nothing_learned,0.42742,-0.08009,0.01215,-0.13391
+all new kinds,pretrained,0.38783,0.17544,0.00781,
+all new kinds,networks_alone,0.21239,0.0,0.0,
+all new kinds,fixed_places_alone,0.45946,0.24707,0.01441,
+usual strength,pretrained,0.22696,0.0915,0.00852,
+usual strength,networks_alone,0.13546,0.0,0.0,
+usual strength,fixed_places_alone,0.28836,0.1529,0.01444,
+strong,pretrained,0.56118,0.26653,0.01042,
+strong,networks_alone,0.29465,0.0,0.0,
+strong,fixed_places_alone,0.64171,0.34706,0.01756,

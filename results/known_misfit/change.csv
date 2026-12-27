@@ -1,0 +1,27 @@
+what,group,set,cells,pretrained,networks_alone,change,se
+detection,bin,all,18,0.28417,0.2953,-0.01112,0.00317
+detection,bin1,all,6,0.27944,0.28944,-0.01,0.00411
+detection,ord,all,10,0.36433,0.37067,-0.00633,0.00338
+detection,bin,cowles,3,0.12,0.12111,-0.00111,0.00509
+detection,bin,wells,4,0.37833,0.36167,0.01667,0.00641
+detection,bin,mroz,2,0.11667,0.12833,-0.01167,0.00764
+detection,bin1,beetles,2,0.20833,0.24,-0.03167,0.00816
+detection,bin,burn,3,0.37192,0.42513,-0.05322,0.01133
+detection,bin,evans,2,0.40637,0.45664,-0.05027,0.01147
+detection,bin,cath,4,0.27,0.265,0.005,0.00528
+detection,bin1,duration,4,0.315,0.31417,0.00083,0.00462
+detection,ord,womenlf,1,0.32333,0.34333,-0.02,0.01412
+detection,ord,wvs,4,0.6925,0.70333,-0.01083,0.00492
+detection,ord,pneumo,1,0.04333,0.04667,-0.00333,0.00578
+detection,ord,housing,4,0.12667,0.12583,0.00083,0.00572
+false alarm,ord,all,8,0.04616,0.045,0.00117,0.00267
+false alarm,bin,all,10,0.12328,0.12604,-0.00275,0.0033
+false alarm,bin1,all,4,0.04083,0.04333,-0.0025,0.0025
+false alarm,ord,mental,4,0.04333,0.04,0.00333,0.00312
+false alarm,bin,cowles,3,0.07,0.07222,-0.00222,0.00471
+false alarm,bin,mroz,2,0.09667,0.09167,0.005,0.00726
+false alarm,bin,evans,1,0.05614,0.07368,-0.01754,0.01607
+false alarm,bin,cath,4,0.19333,0.19667,-0.00333,0.00513
+false alarm,bin1,duration,4,0.04083,0.04333,-0.0025,0.0025
+false alarm,ord,pneumo,1,0.00667,0.01333,-0.00667,0.00667
+false alarm,ord,housing,3,0.0631,0.06221,0.00088,0.00532

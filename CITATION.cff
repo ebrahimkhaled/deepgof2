@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this archive, please cite it as below, together with the paper it supports."
 type: software
 title: "A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression: code, networks and results"
-version: 1.0.0
-doi: 10.5281/zenodo.25574283
+version: 1.1.0
+doi: 10.5281/zenodo.25574282
 authors:
   - family-names: Ebrahim
     given-names: Ebrahim Khaled

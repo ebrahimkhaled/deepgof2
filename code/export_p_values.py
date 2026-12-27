@@ -10,7 +10,7 @@ import argparse, json, os
 import pandas as pd
 from report import BIN, ORD, load
 
-NAME = dict({"N": "pretrained", "L": "leverage", "B": "refits", "L1": "leverage1", "B1": "refits1", "R": "direct", "R1": "direct1"}, **{f"N{k}": f"network{k}" for k in range(1, 6)})
+NAME = dict({"N": "pretrained", "L": "leverage", "B": "refits", "L1": "leverage1", "B1": "refits1", "R": "direct", "R1": "direct1", "A": "networks_alone", "AL": "networks_alone_leverage", "G": "fixed_places_alone", "H": "nothing_learned", "HF": "nothing_learned_fixed_places"}, **{f"{v}{k}": f"network{k}" for v in "NA" for k in range(1, 6)})
 POOL = {"p2": "basic", "p3": "broad", "p5": "held_out", "PE": "textbook"}
 KEEP = ["set", "data", "n", "K", "p", "type", "sub", "s"]
 

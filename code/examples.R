@@ -17,6 +17,7 @@ b1 <- glm(works ~ hincome + children + region, binomial, W); b2 <- glm(full ~ hi
 M <- c(M, ExWomenP = pv(g$p.value), ExWomenShare = round(100 * k$share), ExWomenPlaceP = pv(k$p.value), ExWomenPlaceAdj = f3(k$p.adjusted), ExWomenSlope = f2(coef(f)["childrenpresent"]), ExWomenSlopeAny = f2(coef(b1)["childrenpresent"]),
        ExWomenSlopeFull = f2(coef(b2)["childrenpresent"]), ExWomenAnyP = pv(test(b1)$p.value), ExWomenGivenP = pv(test(b3)$p.value), ExWomenGivenN = nrow(V), ExWomenPlaces = sum(!is.na(g$places$p.value)))
 
+if (!is.null(g$fixed)) M <- c(M, ExWomenFixedShare = round(100 * g$fixed$share))                     # version with fixed places
 w <- at(g, "whole row"); M <- c(M, ExWomenRowAdj = f3(w$p.adjusted), ExWomenRowShare = round(100 * w$share), ExWomenSignificant = sum(g$places$p.adjusted <= .05, na.rm = TRUE))
 pr <- vapply(levels(W$region), function(l) test(polr(partic ~ hincome + children + relevel(region, ref = l), data = W, Hess = TRUE))$p.value, 0)
 M <- c(M, ExWomenRefMin = f3(min(pr)), ExWomenRefMax = f3(max(pr))); print(pr)
@@ -26,6 +27,7 @@ B <- aplore3::burn1000; B$dead <- B$death == "Dead"
 s0 <- glm(dead ~ age + tbsa + race + inh_inj, binomial, B); s1 <- glm(dead ~ I(age^2) + sqrt(tbsa) + race + inh_inj, binomial, B); g <- test(s0); h <- test(s1)
 top <- g$places[order(-g$places$share), ]; i <- at(g, "inh_injYes"); t <- at(g, "tbsa"); a <- at(g, "age")
 M <- c(M, ExBurnN = format(nrow(B), big.mark = "{,}"), ExBurnP = pv(g$p.value), ExBurnCorrectedP = pv(h$p.value), ExBurnShareInj = round(100 * i$share), ExBurnSharePair = round(100 * at(g, "age : inh_injYes")$share), ExBurnTbsaP = pv(t$p.value), ExBurnAgeP = pv(a$p.value), ExBurnShareTbsa = formatC(100 * t$share, digits = 1, format = "f"), ExBurnShareAge = formatC(100 * a$share, digits = 1, format = "f"), ExBurnTbsaAdj = f3(t$p.adjusted), ExBurnAgeAdj = f3(a$p.adjusted))
+if (!is.null(g$fixed)) M <- c(M, ExBurnFixedShare = round(100 * g$fixed$share), ExBurnCorrectedFixedShare = round(100 * h$fixed$share))
 w <- fitted(s0) * (1 - fitted(s0)); free <- function(v, x) residuals(lm(v ~ x, weights = w))          # without the straight line that the model can fit itself
 curve_of <- function(nm, pub) { d <- as.data.frame(misfit_shape(g, nm)); d <- d[order(d$row), ]; x <- B[[nm]]; o <- order(x); list(x = x[o], est = free(d$estimate, x)[o], sd = d$sd[o], pub = free(pub, x)[o], w = w[o]) }
 P <- list(tbsa = curve_of("tbsa", coef(s1)["sqrt(tbsa)"] * sqrt(B$tbsa)), age = curve_of("age", coef(s1)["I(age^2)"] * B$age^2))

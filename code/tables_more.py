@@ -19,7 +19,7 @@ from report import Pool, cut, rd
 from tables_main import BASE, BIN, NAME, TYPE, f2, f3, table
 
 FAM = dict(bin="Binary", ord="Ordinal"); TY = {1: "smooth", 2: "interaction", 3: "link", 4: "npo", 5: "scale", 6: "mixture"}
-VERSION = dict(N="Draws", L="Leverage", B="Refits")
+VERSION = dict(N="Draws", L="Leverage", B="Refits", A="Networks")
 num = lambda v: f"{int(v):,}".replace(",", "{,}")
 
 
@@ -35,7 +35,7 @@ def hard(a, d):
     for w in "abc":
         for q in ("p2", "p3"):
             t = None
-            for v in "NLB":
+            for v in a.versions.split(","):
                 f = f"{d}/null_{v}/{w}_{q}"
                 if not os.path.isdir(f):
                     continue
@@ -46,7 +46,7 @@ def hard(a, d):
     D = pd.concat(parts, ignore_index=True)
     r = pd.read_csv("results/hard_direct/rows.csv", usecols=["file", "R_p"]).rename(columns={"file": "key", "R_p": "R"})
     D = D.merge(r, on="key", how="left"); D["load"] = (D.p + D.K - 1) / D.n; D["fam"] = np.where(D.K == 2, "bin", "ord")
-    vs = [a.main] + [v for v in "NLB" if v != a.main and v in D] + ["R"]; rows, keep = [], []
+    vs = [a.main] + [v for v in a.versions.split(",") if v != a.main and v in D] + ["R"]; rows, keep = [], []
     cuts = [(0, .02, "Below 0.02"), (.02, .04, "0.02 to 0.04"), (.04, .06, "0.04 to 0.06"), (.06, 1, "Above 0.06")]
     sel = [(n, D.design == w) for w, n in (("a", "All slopes zero"), ("b", "Small slopes"), ("c", "One slope zero"))] + ["\\midrule"]
     sel += [(n, (D.load > lo) & (D.load <= hi)) for lo, hi, n in cuts]
@@ -87,8 +87,9 @@ def frames(spec):
         yield q["pool"], M.reset_index(drop=True), list(q["arms"])
 
 
-ROWS = [("hand", "Nothing learned"), ("fix", "Learned combinations"), ("allfix", "\\quad all training data"), ("own", "Hidden layers, no means"), ("ref", "Network"),
+ROWS = [("fixed", "Fixed places alone"), ("hand", "Nothing learned"), ("handf", "\\quad and fixed places"), ("fix", "Learned combinations"), ("allfix", "\\quad all training data"), ("own", "Hidden layers, no means"), ("ref", "Network"),
         ("allref", "\\quad all training data"), ("full", "\\quad networks of the test"),
+        ("nets", "Five networks"), ("dg", "\\quad and fixed places"),
         ("dir", "Direct network"), ("dirw", "\\quad twice the width")]
 
 
@@ -112,7 +113,7 @@ def parts(a, spec):
                         out[(nm, t)] = np.mean([e[x] for x in xs])
                     out.update({(r, t): e[r] for r in tests if r not in arms})
                 return out
-            one.append({k: v for k, v in P.adj(None).items() if k in arms}); est = stats(None); rng = np.random.default_rng(5); bs = pd.DataFrame([stats(rng) for _ in range(a.reps)]); hand = max((x for x in stem if x.startswith("hand")), key=lambda x: est[(x, 0)], default=None)
+            one.append({k: v for k, v in P.adj(None).items() if k in arms}); est = stats(None); rng = np.random.default_rng(5); bs = pd.DataFrame([stats(rng) for _ in range(a.reps)]); hand = max((x for x in stem if x.startswith("hand") and x != "handf"), key=lambda x: est[(x, 0)], default=None)
             for nm in stem:
                 if nm.startswith("no_"):
                     continue
@@ -133,6 +134,8 @@ def parts(a, spec):
     pools = list(dict.fromkeys(T.pool)); TT = dict(p2="Basic", p3="Broad", p5="Held-out", PE="Textbook", PL="Textbook")
     rows = []
     for nm, title in ROWS:
+        if nm in a.leave.split(","):
+            continue
         q = T[T.besthand == 1] if nm == "hand" else T[T.arm == nm]
         if not len(q):
             continue
@@ -141,7 +144,7 @@ def parts(a, spec):
             for f in FAM:
                 v = q[(q.pool == p) & (q.fam == f)]; r.append(f3(v.adj.iloc[0]) if len(v) else "--")
         k = len(q); r += [f3(q.adj.mean()), "" if nm == "ref" else f3(-q.lead.mean()) + " (" + f3(np.sqrt((q.se ** 2).sum()) / k) + ")"]; rows.append(r)
-        s = dict(hand="Hand", fix="Fix", own="Own", ref="Ref", full="Full", dir="Dir", dirw="DirW", allfix="AllFix", allref="AllRef")[nm]
+        s = dict(fixed="Fixed", handf="HandF", nets="Nets", dg="Dg", hand="Hand", fix="Fix", own="Own", ref="Ref", full="Full", dir="Dir", dirw="DirW", allfix="AllFix", allref="AllRef")[nm]
         M[f"Part{s}"], M[f"PartLoss{s}"], M[f"PartLossSE{s}"] = f3(q.adj.mean()), f3(q.lead.mean()), f3(np.sqrt((q.se ** 2).sum()) / k)
         if nm in ("hand", "ref"):
             v = q[(q.pool == "PE") & (q.fam == "bin")]
@@ -207,7 +210,7 @@ def known(a, f):
     """Real data sets with a missing term that a published analysis names: detection and false alarms."""
     D = pd.read_csv(f); D = D[D.n.astype(str) == "all"]; blocks = ("detection, simple model", "false alarms, adequate model"); M = {}
     g = lambda b, gr, m: D[(D.block == b) & (D.group == gr) & (D.method == m)]
-    order = [("N", "DeepGOF-2"), ("R", "Direct network"), *((t, NAME[t]) for t in BIN), ("po", NAME["po"]), ("brant", NAME["brant"]), ("lipsitz", NAME["lipsitz"]), ("hlord", NAME["hlord"]), ("term", "Told the term")]
+    order = [("N", "DeepGOF-2"), *((("L", "\\quad leverage factor"), ("A", "\\quad networks alone"), ("HF", "\\quad nothing learned")) if a.short else ()), ("R", "Direct network"), *((t, NAME[t]) for t in BIN), ("po", NAME["po"]), ("brant", NAME["brant"]), ("lipsitz", NAME["lipsitz"]), ("hlord", NAME["hlord"]), ("term", "Told the term")]
     rows = []
     for m, nm in order:
         r = [nm]
@@ -217,8 +220,11 @@ def known(a, f):
                 if len(q):
                     M[("Known" if b == blocks[0] else "Alarm") + dict(bin="Bin", bin1="Single", ord="Ord")[gr] + m.capitalize()] = f3(q.rate.iloc[0])
         if any(v != "--" for v in r[1:]):
-            rows += (["\\midrule"] if m == "term" else []) + [r]
-    table(f"{a.tex}/tables/bf_known.tex", ["Test", "Binary", "Binary, $p = 1$", "Ordinal", "Binary", "Binary, $p = 1$", "Ordinal"], rows, "lcccccc",
+            rows += (["\\midrule"] if m == "term" else []) + [r]; label = globals().setdefault("LABEL", {}); label[nm] = m
+    if a.short:
+        keep = set(a.short.split(",")); table(f"{a.tex}/tables/bf_known.tex", ["Test", "Binary", "Binary, $p = 1$", "Ordinal", "Binary", "Binary, $p = 1$", "Ordinal"], [r for r in rows if isinstance(r, str) or label[r[0]] in keep], "lcccccc",
+              "& \\multicolumn{3}{c}{Detection} & \\multicolumn{3}{c}{False alarm} \\\\ \\cmidrule(lr){2-4} \\cmidrule(lr){5-7}")
+    table(f"{a.tex}/tables/bf_known{'_full' if a.short else ''}.tex", ["Test", "Binary", "Binary, $p = 1$", "Ordinal", "Binary", "Binary, $p = 1$", "Ordinal"], rows, "lcccccc",
           "& \\multicolumn{3}{c}{Detection} & \\multicolumn{3}{c}{False alarm} \\\\ \\cmidrule(lr){2-4} \\cmidrule(lr){5-7}")
     # the false alarms of the binary models with two or more covariates, for the coronary data by sample size and for the other sets
     import known_misfit_report as K
@@ -261,7 +267,7 @@ def bysets(a, A, S):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("what", nargs="+"); ap.add_argument("--main", default="N"); ap.add_argument("--tex", default=BASE + "/paper")
-    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400); a = ap.parse_args()
+    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400); ap.add_argument("--leave", default="", help="rows left out of the table of the parts"); ap.add_argument("--short", default="", help="tests in the short table of the real data; the full one is then bf_known_full.tex"); ap.add_argument("--versions", default="N,L,B", help="versions in the table of the hard data sets"); a = ap.parse_args()
     q = dict(v.split("=", 1) for v in a.what); os.makedirs(a.out, exist_ok=True); os.makedirs(a.tex + "/tables", exist_ok=True)
     if "hard" in q:
         hard(a, q["hard"])

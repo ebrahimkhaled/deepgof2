@@ -1,0 +1,43 @@
+smallest,test,sets,rate,se
+fewer than 10,p_pretrained,1060,0.04811,0.00657
+fewer than 10,p_score,1060,0.05472,0.00699
+fewer than 10,p_observed,993,0.53273,0.01583
+fewer than 10,p_ratio,1060,0.63679,0.01477
+fewer than 10,p_valid,1060,0.02925,0.00518
+fewer than 10,p_brant,1057,0.2649,0.01357
+fewer than 10,negative probability in the free fit,1060,0.89434,
+10 to 19,p_pretrained,3271,0.05595,0.00402
+10 to 19,p_score,3271,0.05044,0.00383
+10 to 19,p_observed,3174,0.25142,0.0077
+10 to 19,p_ratio,3271,0.3424,0.0083
+10 to 19,p_valid,3271,0.04158,0.00349
+10 to 19,p_brant,3268,0.20624,0.00708
+10 to 19,negative probability in the free fit,3271,0.75879,
+20 to 49,p_pretrained,5560,0.05144,0.00296
+20 to 49,p_score,5560,0.04766,0.00286
+20 to 49,p_observed,5492,0.14985,0.00482
+20 to 49,p_ratio,5560,0.19263,0.00529
+20 to 49,p_valid,5560,0.04568,0.0028
+20 to 49,p_brant,5557,0.1391,0.00464
+20 to 49,negative probability in the free fit,5560,0.61906,
+50 to 99,p_pretrained,3722,0.05347,0.00369
+50 to 99,p_score,3722,0.04756,0.00349
+50 to 99,p_observed,3690,0.09322,0.00479
+50 to 99,p_ratio,3722,0.09807,0.00487
+50 to 99,p_valid,3722,0.04863,0.00353
+50 to 99,p_brant,3722,0.08839,0.00465
+50 to 99,negative probability in the free fit,3722,0.46857,
+100 or more,p_pretrained,2632,0.05471,0.00443
+100 or more,p_score,2632,0.04711,0.00413
+100 or more,p_observed,2622,0.06445,0.0048
+100 or more,p_ratio,2632,0.06307,0.00474
+100 or more,p_valid,2632,0.05129,0.0043
+100 or more,p_brant,2632,0.06991,0.00497
+100 or more,negative probability in the free fit,2632,0.19491,
+all,p_pretrained,16245,0.05312,0.00176
+all,p_score,16245,0.04857,0.00169
+all,p_observed,15971,0.16674,0.00295
+all,p_ratio,16245,0.20911,0.00319
+all,p_valid,16245,0.04537,0.00163
+all,p_brant,16236,0.13797,0.00271
+all,negative probability in the free fit,16245,0.56196,

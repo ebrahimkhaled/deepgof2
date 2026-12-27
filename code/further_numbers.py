@@ -126,7 +126,7 @@ def links(A, reps, rng):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--final", default="data/final"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--out", default=BASE + "/results/further/review.csv"); ap.add_argument("--reps", type=int, default=200)
+    ap = argparse.ArgumentParser(); ap.add_argument("--final", default="data/final"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--out", default=BASE + "/results/further/review.csv"); ap.add_argument("--reps", type=int, default=200); ap.add_argument("--real", default=BASE + "/results/known_misfit", help="folder with MEANS_known.csv and RATES_known.csv")
     a = ap.parse_args(); R, M = [], {}; spec = lambda f: json.load(open(f"{a.final}/{f}", encoding="utf-8"))
     A = pd.concat([load(dict(q, arms={k: q["arms"][k] for k in ("N", "R")})).assign(pool=q["pool"]) for q in spec("spec_conf_no.json")], ignore_index=True)
 
@@ -175,13 +175,13 @@ def main():
             R.append(dict(part=6, what="whole source data sets resampled", group=q + " " + f, sets=len(ix), test=b, diff=e["N"] - e[b], se=np.std(d, ddof=1))); M[f"RevSource{POOLS[q]}{fn}"] = f2(np.std(d, ddof=1))
 
     # 7 real responses
-    m = pd.read_csv(BASE + "/results/known_misfit/MEANS_known.csv"); m = m[(m.group == "bin") & (m.n == "all")]; print(m[m.method.isin(["N", "L", "proj"])].to_string())
+    m = pd.read_csv(a.real + "/MEANS_known.csv"); m = m[(m.group == "bin") & (m.n == "all")]; print(m[m.method.isin(["N", "L", "proj"])].to_string())
     for nm, block in (("Found", "detection, simple model"), ("Alarm", "false alarm")):
         for t, tn in (("L", "Lev"), ("proj", "Proj")):
             x = m[m.block.str.startswith(block) & (m.method == t)]
             if len(x):
                 M[f"Rev{nm}{tn}"] = f3(x.rate.iloc[0]); R.append(dict(part=7, what=x.block.iloc[0], group=t, ours=x.rate.iloc[0], se=x.se.iloc[0]))
-    t = pd.read_csv(BASE + "/results/known_misfit/RATES_known.csv"); t = t[t.set.isin(["pneumo", "housing"]) & (t.method == "term") & (t.pool == "L1")]; M["RevNamedTold"] = f2(t.rate.mean()); R.append(dict(part=7, what="told the term, lung disease and housing", sets=len(t), ours=t.rate.mean()))
+    t = pd.read_csv(a.real + "/RATES_known.csv"); t = t[t.set.isin(["pneumo", "housing"]) & (t.method == "term") & (t.pool == "L1")]; M["RevNamedTold"] = f2(t.rate.mean()); R.append(dict(part=7, what="told the term, lung disease and housing", sets=len(t), ours=t.rate.mean()))
 
     # 8 other levels
     for f, fn in FAM.items():
