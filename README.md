@@ -43,7 +43,7 @@ mkdir -p ../work/report ../paper/tables ../paper/figures && cp ../results/evalua
 python report.py --spec ../results/evaluation/spec.json --out ../work/report/no --kinds
 python report.py --spec ../results/evaluation/spec_reversed.json --out ../work/report/y
 python tables_main.py --conf ../work/report --versions N,L,A,G --single 0 --tex ../paper      # type I error rate, power, leads by type
-python tables_short.py --conf ../work/report --tex ../paper     # Table 1 and Figure 1
+python tables_short.py --conf ../work/report --top 8 --tex ../paper     # Table 1 and Figure 1
 python figure_types.py --conf ../work/report --tex ../paper     # Figure 3
 python figures_appendix.py --draw                               # Figures S2 to S9 (needs playwright and pypdf)
 ```
