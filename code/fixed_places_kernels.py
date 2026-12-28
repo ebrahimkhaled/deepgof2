@@ -1,5 +1,5 @@
 """fixed_places_kernels.py -- the frozen networks and a general part without training, with Gaussian kernels, on the same drawn outcomes.
-This is the first program of the fixed places; the forms of Section S4 were compared with it. The test itself uses fixed_places.py.
+This is the first program of the fixed places; the forms of Section S5 were compared with it. The test itself uses fixed_places.py.
 
 Usage: python fixed_places_kernels.py --pool FOLDER --out DIR --name NAME [--from 1 --to 9720 --every 1] [--block 400] [--rows 6000] [--time 0]
 FOLDER holds .bin files (simulate_basic.R) or sets_<k>.pkl (simulate_new_kinds.py). For every block of files one <out>/<name>_<block>.npz with

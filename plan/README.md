@@ -22,7 +22,7 @@ named in Section 6.1 of the paper.
 | eqnet_v3, R | the direct network of the paper, which reads the responses; EqNet is its form |
 | BFNet | the network of the test |
 | "the bank" | the collection of public data sets |
-| d1c, d1d, d1e, d1h, d1k, d1l | earlier studies with the direct network; d1k: the difficult designs of Section S5; d1l: the known misfits of Section 6.7 |
+| d1c, d1d, d1e, d1h, d1k, d1l | earlier studies with the direct network; d1k: the difficult designs of Section S6; d1l: the known misfits of Section 6.7 |
 | "rivals" | published tests |
 | names of the form d1m_*.py, d1c_*.R | the programs in `code/`, which have other names there |
 

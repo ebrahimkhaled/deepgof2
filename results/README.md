@@ -10,8 +10,6 @@
 | `evaluation/leads_reversed.csv` | differences between two tests, categories reversed |
 | `evaluation/kinds.csv` | power by kind of misfit |
 | `evaluation/pools.csv` | data sets of every pool: made, fitted, and by model without (`bin0`, `ord0`) and with (`bin1`, `ord1`) a misfit; `pool` is the code of the pool in the programs |
-| `evaluation/figures.json` | the numbers behind Figures S1 to S8 (`figures_appendix.py`) |
-| `evaluation/spec.json` | what `report.py` needs to read the stored p-values |
 | `fixed_places/choice.csv` | forms of the fixed places on the development data; the number behind | is their share of the weight |
 | `fixed_places/development.csv` | the chosen form on the development data |
 | `fixed_places/development_level.csv` | its type I error rate there |
@@ -61,7 +59,7 @@
 | `times_added.csv` | computing times of the published tests added later (BAGofT with its package, one data set; `ygn` with the package assessor) |
 | `textbook_observed.csv` | p-values for the observed responses of the textbook data |
 | `evaluation/p_values_<pool>.csv.gz` | the p-value of every test on every data set of the evaluation (`_reversed`: with the order of the categories reversed) |
-| `evaluation/figures.json` | the numbers behind the figures of Section S14 (`figures_appendix.py`) |
+| `evaluation/figures.json` | the numbers behind Figures S2 to S9 (`figures_appendix.py`) |
 | `evaluation/spec.json`, `spec_reversed.json` | what `report.py` needs to read the stored p-values |
 
 In the files of p-values, `set` is the number of the data set in its pool, from which its seed follows; `data` is the public data set that gave the covariates (textbook and held-out pool);

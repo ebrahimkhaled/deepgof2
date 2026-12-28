@@ -2,7 +2,7 @@
 
 Programs, trained networks and stored results behind the paper
 
-> Ebrahim, E. K. *A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression.*
+> Ebrahim, E. K., Hussein, O. A. and El-Kotory, A. *A Pretrained Goodness-of-Fit Test for Logistic and Ordinal Regression.*
 
 Permanent copies of all versions are on Zenodo: [doi:10.5281/zenodo.25574282](https://doi.org/10.5281/zenodo.25574282). This is version 1.1.0.
 
@@ -24,7 +24,7 @@ repeating** the study.
 | `code/` | all programs (R and Python) |
 | `strength/` | the ranges of the strength of every kind of misfit |
 | `results/` | the p-value of every test on every data set of the evaluation, and the numbers behind the tables, as csv files; `results/README.md` lists them |
-| `plan/` | the plan of the evaluation, with its rule for success, as it stood before any result was read (`README.md`), and the plan of the fixed places with the rules for their choice and their confirmation (`fixed_places.md`) |
+| `plan/` | the plan of the evaluation, with its rule for success, as it stood before any result was read (`README.md`), the plan of the fixed places with the rules for their choice and their confirmation (`fixed_places.md`), and the plan of the published tests that were added last (`added_tests.md`) |
 
 ## The main results in a minute
 
@@ -45,7 +45,7 @@ python report.py --spec ../results/evaluation/spec_reversed.json --out ../work/r
 python tables_main.py --conf ../work/report --versions N,L,A,G --single 0 --tex ../paper      # type I error rate, power, leads by type
 python tables_short.py --conf ../work/report --tex ../paper     # Table 1 and Figure 1
 python figure_types.py --conf ../work/report --tex ../paper     # Figure 3
-python figures_appendix.py --draw                               # the figures of Section S14 (needs playwright and pypdf)
+python figures_appendix.py --draw                               # Figures S2 to S9 (needs playwright and pypdf)
 ```
 
 ## Setup

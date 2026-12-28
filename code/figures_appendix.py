@@ -1,4 +1,4 @@
-"""figures_appendix.py -- Figures S1 to S8 of Online Appendix 1, from the p-values of the evaluation.
+"""figures_appendix.py -- Figures S2 to S9 of Online Appendix 1, from the p-values of the evaluation.
 
 Usage: python figures_appendix.py [--p ../results/evaluation] [--out ../paper/figures/atlas] [--numbers ../results/evaluation/figures.json]
                                          [--reps 300] [--draw] [--png FOLDER]
@@ -24,8 +24,8 @@ POOLS = ["basic", "broad", "held_out", "textbook"]
 PUB = {"bin": ["projp", "proj", "grp", "gtps", "gtks", "gtli", "stukel", "giviti", "sz", "szp", "lecessie", "mccg", "hl", "spark", "ygn", "rst", "rstc", "het", "imt", "osr"], "ord": ["po", "brant", "lipsitz", "hlord", "ygn", "rst", "rstc", "het", "asy", "imt", "osr"]}
 KIND = ["quad", "log", "sqrt", "step", "hinge", "sine", "int", "catint", "int3", "probit", "cloglog", "loglog", "cauchit", "aranda", "flip", "npo", "npom", "scale", "mixture"]      # order of the panels
 BANDS = [(1, 1), (2, 3), (4, 7), (8, 99)]
-LEVELS = [.01, .02, .03, .04, .05, .06, .08, .1, .12, .15, .2]                                  # right part of Figure S5
-RATES = [.005, .01, .02, .03, .05, .075, .1, .15, .2, .3, .4, .5]                               # Figure S8
+LEVELS = [.01, .02, .03, .04, .05, .06, .08, .1, .12, .15, .2]                                  # right part of Figure S6
+RATES = [.005, .01, .02, .03, .05, .075, .1, .15, .2, .3, .4, .5]                               # Figure S9
 SIZE = {"kind_n": 76, "kind_strength": 57, "columns": 15, "columns_n": 16}
 FIGS = ["size", "strength", "alarm", "columns", "who", "cutoff"]
 thousandths = lambda v: None if v is None or not np.isfinite(v) else int(round(1000 * float(v)))

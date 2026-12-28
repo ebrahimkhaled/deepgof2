@@ -13,7 +13,7 @@ all of them), intermediate looks at the development data, and notes on programs 
 | new1, conf1 | data sets with new kinds of misfit: thirteen kinds for the choice, six others for the confirmation |
 | ridge, xor, step2, corner3, sawtooth, bumpcut | zigzag, exclusive or, two steps, corner of three, sawtooth, bump in the categories (Table 4 of the paper) |
 | null2 | data sets without misfit for the confirmation |
-| study d1k | the difficult designs of Section S5 of the online appendix |
+| study d1k | the difficult designs of Section S6 of the online appendix |
 | "frozen test" | the five networks alone, the test of version 1.0.0 of this archive |
 | D | the form that was chosen |
 | d1n_fixed.py | `code/fixed_places.py` |
