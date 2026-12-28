@@ -56,7 +56,7 @@ def main():
                 rows.append((y, f, t, name)); y += 1
         y += .35
     plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "Times New Roman"], "mathtext.fontset": "stix", "font.size": 9, "axes.linewidth": .6, "pdf.fonttype": 42})
-    fig, ax = plt.subplots(1, 4, figsize=(6.0, 2.6), sharey=True, sharex=True)
+    fig, ax = plt.subplots(1, 4, figsize=(6.0, 2.4), sharey=True, sharex=True)
     for x, (p, title) in zip(ax, POOLS):
         for yy, f, t, _ in rows:
             r = q[(q.fam == f) & (q.group == t) & (q.pool == p)].iloc[0]

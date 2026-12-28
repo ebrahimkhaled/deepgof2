@@ -14,8 +14,8 @@ PARTS = {"p2": ["p2"], "p3": ["p3"], "p5": ["p5_2", "p5_ord"], "PE": ["PE"]}; E 
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--reps", type=int, default=400); ap.add_argument("--tex", default=""); ap.add_argument("--out", default="../results/fixed_places/more"); a = ap.parse_args(); H = []
-    for q in json.load(open("data/fixed/final/spec_conf_no.json", encoding="utf-8")):
+    ap = argparse.ArgumentParser(); ap.add_argument("--reps", type=int, default=400); ap.add_argument("--tex", default=""); ap.add_argument("--out", default="../results/fixed_places/more"); ap.add_argument("--spec", default="data/fixed/final/spec_conf_no.json"); a = ap.parse_args(); H = []
+    for q in json.load(open(a.spec, encoding="utf-8")):
         fs = [E + p + ".csv" for p in PARTS[q["pool"]]]
         if not all(os.path.exists(f) for f in fs):
             print(q["pool"], "not ready"); continue

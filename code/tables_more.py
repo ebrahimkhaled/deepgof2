@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from report import Pool, cut, rd
-from tables_main import BASE, BIN, NAME, TYPE, f2, f3, table
+from tables_main import BASE, BIN, NAME, ORD, TEXT, TYPE, f2, f3, table
 
 FAM = dict(bin="Binary", ord="Ordinal"); TY = {1: "smooth", 2: "interaction", 3: "link", 4: "npo", 5: "scale", 6: "mixture"}
 VERSION = dict(N="Draws", L="Leverage", B="Refits", A="Networks")
@@ -210,7 +210,7 @@ def known(a, f):
     """Real data sets with a missing term that a published analysis names: detection and false alarms."""
     D = pd.read_csv(f); D = D[D.n.astype(str) == "all"]; blocks = ("detection, simple model", "false alarms, adequate model"); M = {}
     g = lambda b, gr, m: D[(D.block == b) & (D.group == gr) & (D.method == m)]
-    order = [("N", "DeepGOF-2"), *((("L", "\\quad leverage factor"), ("A", "\\quad networks alone"), ("HF", "\\quad nothing learned")) if a.short else ()), ("R", "Direct network"), *((t, NAME[t]) for t in BIN), ("po", NAME["po"]), ("brant", NAME["brant"]), ("lipsitz", NAME["lipsitz"]), ("hlord", NAME["hlord"]), ("term", "Told the term")]
+    order = [("N", "DeepGOF-2"), *((("L", "\\quad leverage factor"), ("A", "\\quad networks alone"), ("HF", "\\quad nothing learned")) if a.short else ()), ("R", "Direct network"), *((t, NAME[t]) for t in BIN), ("asy", NAME["asy"]), ("po", NAME["po"]), ("brant", NAME["brant"]), ("lipsitz", NAME["lipsitz"]), ("hlord", NAME["hlord"]), ("term", "Told the term")]
     rows = []
     for m, nm in order:
         r = [nm]
@@ -231,6 +231,10 @@ def known(a, f):
     d = os.path.dirname(os.path.abspath(f)); S = pd.read_csv(d + "/SETS_known.csv"); A = K.blocks(K.grouped(pd.read_csv(d + "/RATES_known.csv"), S), S)[K.ALARM]; A = A[A.grp == "bin"]
     u = D[(D.block == "detection, simple model, sets not used to choose the network") & (D.group == "bin")].set_index("method").rate
     M["KnownBinNewN"], M["KnownBinNewProj"] = f3(u[a.main]), f3(u[["proj", "projp"]].max())
+    pub = [t for t in dict.fromkeys(BIN + ORD) if t != "gtlir"]                                                    # the published tests with the highest detection rate, by name
+    for gr, nm in (("bin", "Bin"), ("bin1", "Single"), ("ord", "Ord")):
+        v = D[(D.block == blocks[0]) & (D.group == gr) & D.method.isin(pub)].set_index("method").rate; M["KnownBest" + nm], M["KnownBestRate" + nm] = TEXT[v.idxmax()], f3(v.max())
+    v = u[[t for t in pub if t in u.index]]; M["KnownNewBest"], M["KnownNewBestRate"] = TEXT[v.idxmax()], f3(v.max())
     for n, c in ((100, "A"), (200, "B"), (400, "C"), (800, "D")):
         q = A[(A.set == "cath") & (A.n == n) & (A.method == a.main)]; M["AlarmCath" + c] = f2(q.rate.iloc[0])
     for m, nm in ((a.main, ""), ("L", "Lev"), ("projp", "Proj"), ("proj", "Raw")):

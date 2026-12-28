@@ -126,9 +126,9 @@ def links(A, reps, rng):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--final", default="data/final"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--out", default=BASE + "/results/further/review.csv"); ap.add_argument("--reps", type=int, default=200); ap.add_argument("--real", default=BASE + "/results/known_misfit", help="folder with MEANS_known.csv and RATES_known.csv")
+    ap = argparse.ArgumentParser(); ap.add_argument("--final", default="data/final"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--out", default=BASE + "/results/further/review.csv"); ap.add_argument("--reps", type=int, default=200); ap.add_argument("--real", default=BASE + "/results/known_misfit", help="folder with MEANS_known.csv and RATES_known.csv"); ap.add_argument("--spec", default="", help="specification of the evaluation, if it is not spec_conf_no.json of --final")
     a = ap.parse_args(); R, M = [], {}; spec = lambda f: json.load(open(f"{a.final}/{f}", encoding="utf-8"))
-    A = pd.concat([load(dict(q, arms={k: q["arms"][k] for k in ("N", "R")})).assign(pool=q["pool"]) for q in spec("spec_conf_no.json")], ignore_index=True)
+    A = pd.concat([load(dict(q, arms={k: q["arms"][k] for k in ("N", "R")})).assign(pool=q["pool"]) for q in (json.load(open(a.spec, encoding="utf-8")) if a.spec else spec("spec_conf_no.json"))], ignore_index=True)
 
     # 1 the corrected combination
     for q, pn in POOLS.items():

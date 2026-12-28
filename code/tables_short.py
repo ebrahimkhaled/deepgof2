@@ -1,6 +1,7 @@
 """tables_short.py -- the main table and the main figure of the paper.
 
-Usage: python tables_short.py [--conf ../results/evaluation] [--main N] [--tex ../paper]
+Usage: python tables_short.py [--conf ../results/evaluation] [--main N] [--tex ../paper] [--top 99]
+--top: the table shows only so many published tests of each kind of model, those with the highest mean power over the pools; the figure shows all.
 Reads <conf>/no/LEVEL.csv, POWER.csv, LEADS.csv and <conf>/POOLS.csv. Writes tables/bf_main.tex (size-adjusted power of every test by pool,
 with the range of its type I error rate), tables/numbers_bf_short.tex and figures/main_result.pdf.
 """
@@ -14,12 +15,13 @@ from tables_more import macros
 from tables_main import BASE, BIN, FAMS, ML, NAME, ORD, POOLS, f3, table
 
 SHORT = dict(projp="projection", proj="projection, raw", grp="GRP", szp="Stute–Zhu", sz="Stute–Zhu, raw", bagoft="BAGofT", spark="SPARK", gtps="global, P-splines", gtks="global, smoothing", gtli="global, interactions", stukel="Stukel",
-             giviti="GiViTI", lecessie="sum of squares", mccg="McCullagh", hl="Hosmer–Lemeshow", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL", ygn="Yang et al.")
+             giviti="GiViTI", lecessie="sum of squares", mccg="McCullagh", hl="Hosmer–Lemeshow", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL", ygn="Yang et al.",
+             rst="RESET", rstc="RESET, cube", het="unequal scale", asy="asymmetry", imt="information matrix", osr="Osius–Rojek", gtlir="global, interactions, raw")
 BLUE, DARK, GRAY, INK = "#2a6fbb", "#3a3a38", "#a9a9a4", "#222222"
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--conf", default=BASE + "/results/evaluation"); ap.add_argument("--main", default="N"); ap.add_argument("--tex", default=BASE + "/paper"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--conf", default=BASE + "/results/evaluation"); ap.add_argument("--main", default="N"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--top", type=int, default=99); a = ap.parse_args()
     L, W, D = (pd.read_csv(f"{a.conf}/no/{f}.csv") for f in ("LEVEL", "POWER", "LEADS")); m0 = a.main; M = {}
     L["level"] = (L.level * L.sets).round() / L.sets                                    # the exact share, not five decimals of it
     lev = L[L.n.astype(str) == "all"].set_index(["pool", "fam", "test"]).level; pw = W[W.by == "all"].set_index(["pool", "fam", "test"]).adj; ld = D[(D.by == "all") & (D.a == m0)].set_index(["pool", "fam", "b"])
@@ -33,7 +35,8 @@ def main():
             return [name] + [f"\\textbf{{{f3(get(pw, p, f, t))}}}" if bold and best[p, f] == t else f3(get(pw, p, f, t)) for p in pools] + [f"{f3(min(v))} to {f3(max(v))}" if v else "--"]
         rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{6}}{{l}}{{\\emph{{{title} models}}}} \\\\", row("DeepGOF-2", m0)]
         rows += [["\\quad lead (standard error)"] + [f"{f3(ld.loc[(p, f, best[p, f]), 'lead'])} ({f3(ld.loc[(p, f, best[p, f]), 'se'])})" for p in pools] + [""], "\\addlinespace"]
-        rows += [row(NAME[t], t, True) for t in tests] + ["\\addlinespace"] + [row(NAME[t], t) for t in ML] + [row("Direct network", "R")]
+        show = tests[:a.top]; assert all(best[p, f] in show for p in pools); M["Shown" + dict(bin="Bin", ord="Ord")[f]] = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][len(show)] if len(show) < 13 else str(len(show)); M["Hidden" + dict(bin="Bin", ord="Ord")[f]] = str(len(tests) - len(show))
+        rows += [row(NAME[t], t, True) for t in show] + ["\\addlinespace"] + [row(NAME[t], t) for t in ML if a.top > 20 or t != "c2stl"] + [row("Direct network", "R")]
     table(a.tex + "/tables/bf_main.tex", ["Test"] + [p[1] for p in POOLS] + ["Type I error rate"], rows, "lccccc", "& \\multicolumn{4}{c}{Size-adjusted power} & \\\\ \\cmidrule(lr){2-5}")
     P = pd.read_csv(a.conf + "/POOLS.csv"); c = next(x for x in P if x.lower().startswith("fitted")) if any(x.lower().startswith("fitted") for x in P) else None
     M["PoolsFitted"] = f"{int(P[c].sum()):,}".replace(",", "{,}") if c else "--"; macros(a, "short", M)
@@ -47,7 +50,7 @@ def main():
             x.plot([vb, vn], [y, y], color=BLUE, lw=1.1, alpha=.45, zorder=1); x.scatter(v, [y] * len(v), s=15, color=GRAY, edgecolor="white", lw=.4, zorder=2)
             x.scatter([vb], [y], s=26, color=DARK, edgecolor="white", lw=.5, zorder=3); x.scatter([vn], [y], s=44, marker="D", color=BLUE, edgecolor="white", lw=.6, zorder=4)
             x.text(vb, y - .31, SHORT[b], ha="center", va="center", fontsize=7.5, color=INK); x.text((vb + vn) / 2, y + .2, f"+{vn - vb:.2f}", ha="center", va="center", fontsize=8, color=BLUE)
-        x.set_title(f"{title} models ({len(set(t.rstrip('p') if t in ('projp', 'szp') else t for t in tests))} published tests)", fontsize=9, loc="left", color=INK)
+        x.set_title(f"{title} models ({len(set({'projp': 'proj', 'szp': 'sz', 'rstc': 'rst', 'gtlir': 'gtli'}.get(t, t) for t in tests))} published tests)", fontsize=9, loc="left", color=INK)
         x.set_xlim(0, .66); x.set_ylim(-.62, len(pools) - .55); x.set_yticks(range(len(pools))); x.set_yticklabels([q[1] for q in POOLS][::-1]); x.set_xlabel("Size-adjusted power", fontsize=9); x.grid(axis="x", color="#e3e3df", lw=.5, zorder=0); x.set_axisbelow(True)
         for s in ("top", "right", "left"): x.spines[s].set_visible(False)
         x.tick_params(axis="y", length=0); x.tick_params(axis="x", length=2.5, width=.5, labelsize=8)

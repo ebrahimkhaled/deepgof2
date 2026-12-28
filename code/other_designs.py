@@ -22,6 +22,7 @@ from report import cut, power
 from tables_main import BASE, TEXT, table
 
 BIN = ["projp", "proj", "szp", "sz", "ygn", "bagoft", "spark", "gtps", "gtks", "gtli", "stukel", "giviti", "lecessie", "mccg", "hl"]; ORD = ["po", "brant", "lipsitz", "hlord", "ygn"]
+MORE = dict(bin=["rst", "rstc", "het", "imt", "osr"], ord=["rst", "rstc", "het", "asy", "imt", "osr"])                      # added with --more (collect_added_tests.py)
 PAPERS = [("H97", "Hos", "Hosmer and Hjort (2002), binary models", BIN), ("L24", "Liu", "Liu et al.\\ (2024), binary models", BIN),
           ("FH13", "Fag", "Fagerland and Hosmer (2013), ordinal models", ORD)]
 KINDS = ["quad", "int", "log", "npo", "nominal", "asym", "cloglog", "short", "S1", "S2", "S3", "S4"]                     # order in the table
@@ -29,7 +30,7 @@ BASIS = dict(asym="logit", cloglog="logit", short="logit", log="linear", nominal
 TYPES = [("Square", ["quad", "S1", "S2"]), ("Product", ["int", "S3", "S4"]), ("Link", ["asym", "cloglog", "short"]),                 # binary designs of both papers
          ("OneColumn", ["quad", "asym", "cloglog", "short", "S1"]), ("MoreColumns", ["int", "S2", "S3", "S4"]), ("All", None)]
 MACRO = dict(quad="Square", int="Product", log="Logarithm", npo="Slopes", nominal="Nominal", asym="Asymmetric", cloglog="Cloglog", short="Short", S1="One", S2="Two", S3="Three", S4="Four")
-HEAD = dict(projp="Proj.", proj="Raw", gtps="Splines", gtks="Smooth.", gtli="Inter.", stukel="Stukel", lecessie="SS", hl="HL", szp="SZ", sz="SZ raw", bagoft="BAGofT", spark="SPARK", giviti="GiViTI", mccg="McCull.", ygn="Yang", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="Ord.\\ HL")
+HEAD = dict(projp="Proj.", proj="Raw", gtps="Splines", gtks="Smooth.", gtli="Inter.", stukel="Stukel", lecessie="SS", hl="HL", szp="SZ", sz="SZ raw", bagoft="BAGofT", spark="SPARK", giviti="GiViTI", mccg="McCull.", ygn="Yang", po="PO score", brant="Brant", lipsitz="Lipsitz", hlord="Ord.\\ HL", rst="RESET", rstc="Cube", het="Scale", asy="Asym.", imt="IM", osr="OR")
 MINSETS = 100                                                                                                            # p-values needed for a rate
 fmt = lambda v, d: "--" if v is None or not np.isfinite(v) else f"{0 if abs(v) < .5 * 10 ** -d else v:.{d}f}".replace("-", "$-$")     # no minus sign before a zero
 f2, f3 = lambda v: fmt(v, 2), lambda v: fmt(v, 3)
@@ -63,6 +64,12 @@ def with_pearson(data, D):
     D = D.merge(E[["cell", "set"] + [c for c in E if c.startswith("p_")]], on=["cell", "set"], how="left")
     Y = pd.read_csv(f"{os.path.dirname(data)}/discrete/all/EX.csv"); Y["cell"], Y["set"] = Y.i // 10000, Y.i % 10000          # published_test_discrete.py has checked the data sets
     return D.merge(Y[["cell", "set", "p_ygn"]], on=["cell", "set"], how="left")
+
+
+def added(f, D):
+    """The tests of study d1o on the same data sets; the global test with interactions becomes the version with scaled covariates."""
+    E = pd.read_csv(f); E["cell"], E["set"] = E.i // 10000, E.i % 10000; n = len(D); D = D.drop(columns="p_gtli").merge(E[["cell", "set"] + ["p_" + t for t in ["gtli"] + MORE["ord"]]], on=["cell", "set"], how="left"); assert len(D) == n and D.p_rst.notna().mean() > .99
+    BIN.extend(MORE["bin"]); ORD.extend(MORE["ord"]); return D
 
 
 def new_net(f, D):
@@ -171,10 +178,10 @@ def report(paper, key, title, tests, C, D, reps, M, keep):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data/external"); ap.add_argument("--tex", default=BASE + "/paper")
-    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400); ap.add_argument("--net", default="", help="csv with cell, set and p_net: p-values of the test in place of the stored ones")
+    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--reps", type=int, default=400); ap.add_argument("--net", default="", help="csv with cell, set and p_net: p-values of the test in place of the stored ones"); ap.add_argument("--more", default="", help="csv of collect_added_tests.py: the added published tests")
     a = ap.parse_args()
     pd.set_option("display.width", 220); pd.set_option("display.max_rows", 500); pd.set_option("display.max_columns", 40)
-    C, D = read(a.data, "rows", "cells"); M, keep, rows, both = {}, [], [], []; D = with_pearson(a.data, D); D = new_net(a.net, D); head = lambda tests: ["Misfit", "$n$", "DeepGOF-2"] + [HEAD[t] for t in tests] + ["Lead (SE)"]; R2 = []
+    C, D = read(a.data, "rows", "cells"); M, keep, rows, both = {}, [], [], []; D = with_pearson(a.data, D); D = new_net(a.net, D); D = added(a.more, D) if a.more else D; head = lambda tests: ["Misfit", "$n$", "DeepGOF-2"] + [HEAD[t] for t in tests] + ["Lead (SE)"]; R2 = []
     mis = C[C.misfit == 1]; M["Sets"], M["Lost"], M["CellsBin"], M["CellsOrd"] = num(C.made.sum()), num((C.made - C.fitted).sum()), word(int((mis.K == 2).sum())), word(int((mis.K > 2).sum()))
     for p in PAPERS:
         m, est, bs, lines = report(*p, C, D, a.reps, M, keep)
@@ -196,6 +203,13 @@ def main():
     v = E[(E.row == "no misfit") & (E.design == "all") & (E.n != "all")]
     for t in dict.fromkeys(["net"] + BIN + ORD):
         q = v[v.test == t].rate.dropna(); M["LevMin" + t.capitalize()], M["LevMax" + t.capitalize()] = f3(q.min()), f3(q.max())
+    if a.more:                                                             # the added tests have tables of their own
+        old = len(BIN) - len(MORE["bin"]); cut_off = lambda r, u, last: r if isinstance(r, str) and "multicolumn" not in r else [r[k] for k in u] + [r[-1]] * last if not isinstance(r, str) else r.replace(f"{{{4 + len(BIN)}}}{{l}}", f"{{{len(u) + last}}}{{l}}")
+        u = [0, 1, 2] + list(range(3 + old, 3 + len(BIN))); table(a.tex + "/tables/bf_external_more.tex", [head(BIN)[k] for k in u], [cut_off(r, u, 0) for r in rows], "lr" + "c" * (len(u) - 2))
+        u = list(range(3 + old)); rows = [cut_off(r, u, 1) for r in rows]; del BIN[old:]
+        old, wide = len(ORD) - len(MORE["ord"]), 4 + len(ORD); names = lambda r, w: r.replace(f"{{{wide}}}{{l}}", f"{{{w}}}{{l}}") if isinstance(r, str) else r
+        u = [0, 1, 2] + list(range(3 + old, 3 + len(ORD))); table(a.tex + "/tables/bf_external_ord_more.tex", [head(ORD)[k] for k in u], [names(r, len(u)) if isinstance(r, str) else [r[k] for k in u] for r in R2], "lr" + "c" * (len(u) - 2))
+        u = list(range(3 + old)); R2 = [names(r, len(u) + 1) if isinstance(r, str) else [r[k] for k in u] + [r[-1]] for r in R2]; del ORD[old:]
     table(a.tex + "/tables/bf_external.tex", head(BIN), rows, "lr" + "c" * (2 + len(BIN))); table(a.tex + "/tables/bf_external_ord.tex", head(ORD), R2, "lr" + "c" * (2 + len(ORD)))
     E["cell"] = E.design + " " + E.strength.map(lambda u: "" if pd.isna(u) else f"{u:g}") + " n=" + E.n.astype(str)
     for p in PAPERS:

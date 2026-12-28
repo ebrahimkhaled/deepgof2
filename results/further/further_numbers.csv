@@ -1,37 +1,37 @@
 part,what,group,ours,other,diff,se,sets,test
-1,published tests together,basic bin,0.52626,0.34018,0.18607,0.00975,,
-1,published tests together,basic ord,0.50444,0.24716,0.25728,0.00883,,
-1,published tests together,broad bin,0.51155,0.35481,0.15674,0.00953,,
-1,published tests together,broad ord,0.48328,0.236,0.24727,0.00902,,
-1,published tests together,held_out bin,0.45308,0.37646,0.07663,0.01566,,
-1,published tests together,held_out ord,0.49576,0.28833,0.20742,0.01191,,
-1,published tests together,textbook bin,0.46044,0.3712,0.08924,0.01186,,
-1,published tests together,textbook ord,0.48981,0.3026,0.18721,0.01351,,
-1,"the same on the sample of BAGofT, with BAGofT",basic bin,0.52037,0.38657,0.1338,,1988.0,
-1,"the same on the sample of BAGofT, without BAGofT",basic bin,0.52037,0.38648,0.13389,,1988.0,
-1,"the same on the sample of BAGofT, with BAGofT",broad bin,0.508,0.40082,0.10717,,1947.0,
-1,"the same on the sample of BAGofT, without BAGofT",broad bin,0.508,0.40259,0.10541,,1947.0,
-1,"the same on the sample of BAGofT, with BAGofT",held_out bin,0.44207,0.39445,0.04762,,1687.0,
-1,"the same on the sample of BAGofT, without BAGofT",held_out bin,0.44207,0.38981,0.05226,,1687.0,
-1,"the same on the sample of BAGofT, with BAGofT",textbook bin,0.48246,0.44294,0.03952,,2000.0,
-1,"the same on the sample of BAGofT, without BAGofT",textbook bin,0.48246,0.44631,0.03615,,2000.0,
-2,same strengths,1 to 1,0.45933,0.44423,0.0151,0.01723,771.0,stukel
+1,published tests together,basic bin,0.52626,0.40575,0.1205,0.01023,,
+1,published tests together,basic ord,0.50444,0.31681,0.18762,0.00839,,
+1,published tests together,broad bin,0.51155,0.41096,0.10059,0.00979,,
+1,published tests together,broad ord,0.48328,0.33183,0.15145,0.00874,,
+1,published tests together,held_out bin,0.45308,0.41984,0.03325,0.01513,,
+1,published tests together,held_out ord,0.49576,0.3627,0.13306,0.01257,,
+1,published tests together,textbook bin,0.46044,0.38551,0.07493,0.01291,,
+1,published tests together,textbook ord,0.48981,0.35169,0.13812,0.01399,,
+1,"the same on the sample of BAGofT, with BAGofT",basic bin,0.52037,0.46121,0.05916,,1988.0,
+1,"the same on the sample of BAGofT, without BAGofT",basic bin,0.52037,0.45925,0.06112,,1988.0,
+1,"the same on the sample of BAGofT, with BAGofT",broad bin,0.508,0.44696,0.06104,,1947.0,
+1,"the same on the sample of BAGofT, without BAGofT",broad bin,0.508,0.44655,0.06144,,1947.0,
+1,"the same on the sample of BAGofT, with BAGofT",held_out bin,0.44207,0.4263,0.01577,,1687.0,
+1,"the same on the sample of BAGofT, without BAGofT",held_out bin,0.44207,0.43004,0.01203,,1687.0,
+1,"the same on the sample of BAGofT, with BAGofT",textbook bin,0.48246,0.47022,0.01224,,2000.0,
+1,"the same on the sample of BAGofT, without BAGofT",textbook bin,0.48246,0.47376,0.00869,,2000.0,
+2,same strengths,1 to 1,0.45933,0.49176,-0.03243,0.01537,771.0,imt
 2,same strengths,2 to 3,0.48069,0.38007,0.10061,0.01208,2200.0,projp
-2,same strengths,4 to 7,0.37487,0.19049,0.18438,0.01388,2602.0,proj
-2,same strengths,8 to 15,0.34618,0.14903,0.19715,0.01239,2521.0,grp
-2,all strengths,1 to 1,0.32808,0.31847,0.00962,0.01034,1215.0,projp
-2,all strengths,2 to 3,0.36501,0.28589,0.07912,0.00852,3678.0,projp
-2,all strengths,4 to 7,0.51811,0.30236,0.21574,0.00816,8493.0,proj
-2,all strengths,8 to 15,0.51369,0.22271,0.29098,0.0077,7698.0,grp
+2,same strengths,4 to 7,0.37487,0.23031,0.14455,0.01414,2602.0,imt
+2,same strengths,8 to 15,0.34618,0.18786,0.15833,0.01249,2521.0,het
+2,all strengths,1 to 1,0.32808,0.35564,-0.02756,0.01161,1215.0,imt
+2,all strengths,2 to 3,0.36501,0.29095,0.07406,0.00909,3678.0,imt
+2,all strengths,4 to 7,0.51811,0.32816,0.18995,0.00786,8493.0,imt
+2,all strengths,8 to 15,0.51369,0.2713,0.2424,0.00765,7698.0,het
 3,direct network on the data of Table 2,,0.44057,,,,,
 3,"direct network on the data of Table 2, categories reversed",,0.41307,,,,,
 4,networks of the test minus nothing learned,Sim,,,0.08792,0.00618,,
 4,networks of the test minus nothing learned,Real,,,0.04243,0.00812,,
 5,"all slopes zero, more than 0.06 parameters per observation",,0.08382,,,0.01053,692.0,
-6,whole source data sets resampled,held_out bin,,,0.14015,0.01561,175.0,projp
-6,whole source data sets resampled,held_out ord,,,0.24973,0.0116,175.0,po
+6,whole source data sets resampled,held_out bin,,,0.12787,0.01603,175.0,imt
+6,whole source data sets resampled,held_out ord,,,0.19765,0.01231,175.0,imt
 6,whole source data sets resampled,textbook bin,,,0.1278,0.01656,14.0,proj
-6,whole source data sets resampled,textbook ord,,,0.22196,0.02557,6.0,po
+6,whole source data sets resampled,textbook ord,,,0.19651,0.01742,6.0,het
 7,"detection, simple model",leverage,0.24524,,,0.00502,,
 7,"detection, simple model",proj,0.19812,,,0.0058,,
 7,"false alarms, adequate model",leverage,0.09249,,,0.00501,,

@@ -18,6 +18,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = "data"
 OUT = {"horse_colic_surgery", "lowbwt", "lowbwt_bwt4"}                      # outside the range of the test, not among the 20 sets
 BIN = [("hl", "HL"), ("lecessie", "\\shortstack{Sum\\\\sq.}"), ("mccg", "McCull."), ("stukel", "Stukel"), ("giviti", "GiViTI"), ("projp", "Proj."), ("proj", "Raw"), ("szp", "SZ"), ("sz", "\\shortstack{SZ\\\\raw}"), ("ygn", "Yang"), ("grp", "GRP"), ("bagoft", "BAGofT"), ("spark", "SPARK"), ("gtps", "Splines"), ("gtks", "Smooth."), ("gtli", "Inter.")]
 ORD = [("po", "\\shortstack{PO\\\\score}"), ("brant", "Brant"), ("lipsitz", "Lipsitz"), ("hlord", "\\shortstack{Ord.\\\\HL}"), ("ygn", "Yang")]
+MORE = [("rst", "RESET"), ("rstc", "Cube"), ("het", "Scale"), ("asy", "Asym."), ("imt", "IM"), ("osr", "OR")]         # added with --more, in a table of their own
 
 
 HEAD2 = "\\shortstack{Deep\\\\GOF-2}"                                  # the name of the test in two lines, because the table is wide
@@ -37,7 +38,7 @@ def rows_of(folder):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--main", default="N"); ap.add_argument("--scores", default=D + "/final/scores"); ap.add_argument("--tex", default=BASE + "/paper")
+    ap.add_argument("--out", default=BASE + "/results/further"); ap.add_argument("--main", default="N"); ap.add_argument("--scores", default=D + "/final/scores"); ap.add_argument("--tex", default=BASE + "/paper"); ap.add_argument("--more", default="", help="csv of collect_added_tests.py: the added published tests")
     a = ap.parse_args()
     t = pd.read_csv(D + "/res_rs/TASKS_RS.csv").set_index("file")
     meta = [dict(file=os.path.basename(f), **{k[2:]: v for k, v in read_set(f, boot=False)["meta"].items() if k.startswith("p_")}) for f in list_pool(D + "/e/p2/RS")]
@@ -51,7 +52,9 @@ def main():
     for v, folder in (("N", "rs_N/N"), ("L", "rs_L/L"), ("B", "rs_b/B"), ("A", "rs_A/A")):
         if os.path.isdir(f"{a.scores}/{folder}"):
             d["net_" + v] = rows_of(f"{a.scores}/{folder}")
-    tests = list(dict.fromkeys(c for c, _ in BIN + ORD)); nets = [c for c in d if c.startswith("net_")]
+    if a.more:
+        q = pd.read_csv(a.more).set_index("file"); d["gtli"] = q["p_gtli"]; d = d.join(q[["p_" + c for c, _ in MORE]].rename(columns=lambda c: c[2:]))
+    more = MORE if a.more else []; tests = list(dict.fromkeys(c for c, _ in BIN + ORD + more)); nets = [c for c in d if c.startswith("net_")]
     g = d.groupby(["set", "fam", "K", "p", "N", "n"], sort=False)
     m = g[nets + tests].median().reset_index(); m["repeats"] = g.size().to_numpy(); m["range_main"] = (g["net_" + a.main].max() - g["net_" + a.main].min()).to_numpy()
     os.makedirs(a.out, exist_ok=True); m.to_csv(a.out + "/observed.csv", index=False)
@@ -65,8 +68,13 @@ def main():
             body.append([name(r.set), str(r.n), str(r.p), p3(getattr(r, main))] + [p3(getattr(r, c)) for c, _ in tt] + [""] * (len(BIN) - len(tt)))
     table(a.tex + "/tables/bf_observed.tex", ["Data set", "$n$", "$p$", HEAD2] + [h for _, h in BIN], body, "lrrc" + "c" * len(BIN),
           "& " * (len(BIN) + 1) + "\\multicolumn{3}{c}{Global test} \\\\ \\cmidrule(lr){%d-%d}" % (len(BIN) + 2, len(BIN) + 4))                # the last three columns are the global test
+    if more:
+        rows = []
+        for fam, tt in (("bin", "Binary"), ("ord", "Ordinal")):
+            rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{{4 + len(more)}}}{{l}}{{\\emph{{{tt} models}}}} \\\\"] + [[name(r.set), str(r.n), str(r.p), p3(getattr(r, main))] + [p3(getattr(r, c)) for c, _ in more] for r in m[m.fam == fam].sort_values("set", key=lambda s: s.str.lower()).itertuples()]
+        table(a.tex + "/tables/bf_observed_more.tex", ["Data set", "$n$", "$p$", "DeepGOF-2"] + [h for _, h in more], rows, "lrrc" + "c" * len(more))
     M, word = {}, ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"] + [str(k) for k in range(11, 21)]
-    for fam, mac, tt in (("bin", "Bin", BIN), ("ord", "Ord", ORD)):
+    for fam, mac, tt in (("bin", "Bin", BIN + [t for t in more if t[0] != "asy"]), ("ord", "Ord", ORD + more)):
         q = m[m.fam == fam]; ours = q[main] <= .05; pub = q[[c for c, _ in tt]] <= .05
         M["Obs" + mac + "Sets"] = word[len(q)]; M["Obs" + mac + "Ours"] = word[int(ours.sum())]; M["Obs" + mac + "Any"] = word[int(pub.any(axis=1).sum())]
         M["Obs" + mac + "Both"] = word[int((ours & pub.any(axis=1)).sum())]; M["Obs" + mac + "OnlyOurs"] = word[int((ours & ~pub.any(axis=1)).sum())]; M["Obs" + mac + "All"] = word[int((ours & pub.all(axis=1)).sum())]; M["Obs" + mac + "OnlyPub"] = word[int((~ours & pub.any(axis=1)).sum())]; M["Obs" + mac + "MaxPub"] = word[int(pub.sum().max())]

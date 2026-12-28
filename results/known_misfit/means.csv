@@ -59,12 +59,12 @@ block,group,method,n,cells,rate,se
 "detection, simple model",bin,gtks,800,2,0.39667,0.01733
 "detection, simple model",bin,gtks,100 and 200,12,0.12747,0.00521
 "detection, simple model",bin,gtks,all,18,0.15887,0.00449
-"detection, simple model",bin,gtli,100,6,0.08093,0.00647
-"detection, simple model",bin,gtli,200,6,0.14,0.00801
-"detection, simple model",bin,gtli,400,4,0.21917,0.01167
-"detection, simple model",bin,gtli,800,2,0.515,0.02026
-"detection, simple model",bin,gtli,100 and 200,12,0.11047,0.00515
-"detection, simple model",bin,gtli,all,18,0.17957,0.00486
+"detection, simple model",bin,gtli,100,6,0.09657,0.00693
+"detection, simple model",bin,gtli,200,6,0.18167,0.00815
+"detection, simple model",bin,gtli,400,4,0.20083,0.0114
+"detection, simple model",bin,gtli,800,2,0.45833,0.02002
+"detection, simple model",bin,gtli,100 and 200,12,0.13912,0.00535
+"detection, simple model",bin,gtli,all,18,0.1883,0.00491
 "detection, simple model",bin,lecessie,100,6,0.0583,0.00555
 "detection, simple model",bin,lecessie,200,6,0.07,0.00597
 "detection, simple model",bin,lecessie,400,4,0.1125,0.00907
@@ -125,6 +125,42 @@ block,group,method,n,cells,rate,se
 "detection, simple model",bin,ygn,800,2,0.23,0.02872
 "detection, simple model",bin,ygn,100 and 200,12,0.06729,0.00411
 "detection, simple model",bin,ygn,all,18,0.10245,0.00472
+"detection, simple model",bin,rst,100,6,0.07852,0.00637
+"detection, simple model",bin,rst,200,6,0.10667,0.00709
+"detection, simple model",bin,rst,400,4,0.2375,0.0112
+"detection, simple model",bin,rst,800,2,0.26333,0.01768
+"detection, simple model",bin,rst,100 and 200,12,0.0926,0.00477
+"detection, simple model",bin,rst,all,18,0.14377,0.00449
+"detection, simple model",bin,rstc,100,6,0.09126,0.00684
+"detection, simple model",bin,rstc,200,6,0.11222,0.00733
+"detection, simple model",bin,rstc,400,4,0.21833,0.01159
+"detection, simple model",bin,rstc,800,2,0.28333,0.01753
+"detection, simple model",bin,rstc,100 and 200,12,0.10174,0.00501
+"detection, simple model",bin,rstc,all,18,0.14783,0.00465
+"detection, simple model",bin,het,100,6,0.12681,0.00786
+"detection, simple model",bin,het,200,6,0.21944,0.00919
+"detection, simple model",bin,het,400,4,0.33417,0.01133
+"detection, simple model",bin,het,800,2,0.295,0.01861
+"detection, simple model",bin,het,100 and 200,12,0.17313,0.00604
+"detection, simple model",bin,het,all,18,0.22245,0.00518
+"detection, simple model",bin,imt,100,6,0.07487,0.00626
+"detection, simple model",bin,imt,200,6,0.17778,0.0086
+"detection, simple model",bin,imt,400,4,0.24917,0.01196
+"detection, simple model",bin,imt,800,2,0.25833,0.0175
+"detection, simple model",bin,imt,100 and 200,12,0.12632,0.00532
+"detection, simple model",bin,imt,all,18,0.16829,0.00484
+"detection, simple model",bin,osr,100,6,0.05514,0.00536
+"detection, simple model",bin,osr,200,6,0.05611,0.00538
+"detection, simple model",bin,osr,400,4,0.07667,0.00754
+"detection, simple model",bin,osr,800,2,0.10333,0.01218
+"detection, simple model",bin,osr,100 and 200,12,0.05562,0.0038
+"detection, simple model",bin,osr,all,18,0.0656,0.00332
+"detection, simple model",bin,gtlir,100,6,0.08093,0.00647
+"detection, simple model",bin,gtlir,200,6,0.14,0.00801
+"detection, simple model",bin,gtlir,400,4,0.21917,0.01167
+"detection, simple model",bin,gtlir,800,2,0.515,0.02026
+"detection, simple model",bin,gtlir,100 and 200,12,0.11047,0.00515
+"detection, simple model",bin,gtlir,all,18,0.17957,0.00486
 "detection, simple model",bin,term,100,6,0.26205,0.00879
 "detection, simple model",bin,term,200,6,0.38722,0.00953
 "detection, simple model",bin,term,400,4,0.4675,0.01381
@@ -245,6 +281,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model",bin1,ygn,800,1,0.37,0.04828
 "detection, simple model",bin1,ygn,100 and 200,4,0.15083,0.00975
 "detection, simple model",bin1,ygn,all,6,0.18944,0.01094
+"detection, simple model",bin1,rst,100,2,0.135,0.01393
+"detection, simple model",bin1,rst,200,2,0.28667,0.01746
+"detection, simple model",bin1,rst,400,1,0.21,0.02352
+"detection, simple model",bin1,rst,800,1,0.36667,0.02782
+"detection, simple model",bin1,rst,100 and 200,4,0.21083,0.01117
+"detection, simple model",bin1,rst,all,6,0.23667,0.00961
+"detection, simple model",bin1,rstc,100,2,0.10167,0.01232
+"detection, simple model",bin1,rstc,200,2,0.18,0.01565
+"detection, simple model",bin1,rstc,400,1,0.22667,0.02417
+"detection, simple model",bin1,rstc,800,1,0.42,0.0285
+"detection, simple model",bin1,rstc,100 and 200,4,0.14083,0.00996
+"detection, simple model",bin1,rstc,all,6,0.20167,0.0091
+"detection, simple model",bin1,het,100,2,0.135,0.01393
+"detection, simple model",bin1,het,200,2,0.28667,0.01746
+"detection, simple model",bin1,het,400,1,0.21,0.02352
+"detection, simple model",bin1,het,800,1,0.36667,0.02782
+"detection, simple model",bin1,het,100 and 200,4,0.21083,0.01117
+"detection, simple model",bin1,het,all,6,0.23667,0.00961
+"detection, simple model",bin1,imt,100,2,0.07833,0.01081
+"detection, simple model",bin1,imt,200,2,0.14833,0.01448
+"detection, simple model",bin1,imt,400,1,0.22333,0.02405
+"detection, simple model",bin1,imt,800,1,0.32333,0.02701
+"detection, simple model",bin1,imt,100 and 200,4,0.11333,0.00904
+"detection, simple model",bin1,imt,all,6,0.16667,0.00852
+"detection, simple model",bin1,osr,100,2,0.055,0.00903
+"detection, simple model",bin1,osr,200,2,0.04333,0.00818
+"detection, simple model",bin1,osr,400,1,0.11667,0.01853
+"detection, simple model",bin1,osr,800,1,0.18,0.02218
+"detection, simple model",bin1,osr,100 and 200,4,0.04917,0.00609
+"detection, simple model",bin1,osr,all,6,0.08222,0.0063
 "detection, simple model",bin1,term,100,2,0.13333,0.01373
 "detection, simple model",bin1,term,200,2,0.33833,0.01903
 "detection, simple model",bin1,term,400,1,0.49333,0.02886
@@ -311,6 +377,42 @@ block,group,method,n,cells,rate,se
 "detection, simple model",ord,ygn,800,2,0.50333,0.00332
 "detection, simple model",ord,ygn,100 and 200,6,0.21333,0.00855
 "detection, simple model",ord,ygn,all,10,0.327,0.00546
+"detection, simple model",ord,rst,100,4,0.11583,0.00921
+"detection, simple model",ord,rst,200,2,0.11667,0.01311
+"detection, simple model",ord,rst,400,2,0.13833,0.01407
+"detection, simple model",ord,rst,800,2,0.21,0.01601
+"detection, simple model",ord,rst,100 and 200,6,0.11611,0.00754
+"detection, simple model",ord,rst,all,10,0.13933,0.00621
+"detection, simple model",ord,rstc,100,4,0.11833,0.00914
+"detection, simple model",ord,rstc,200,2,0.11333,0.01293
+"detection, simple model",ord,rstc,400,2,0.10167,0.01234
+"detection, simple model",ord,rstc,800,2,0.14833,0.01398
+"detection, simple model",ord,rstc,100 and 200,6,0.11667,0.00746
+"detection, simple model",ord,rstc,all,10,0.12,0.00583
+"detection, simple model",ord,het,100,4,0.14167,0.00996
+"detection, simple model",ord,het,200,2,0.31167,0.01569
+"detection, simple model",ord,het,400,2,0.51333,0.00859
+"detection, simple model",ord,het,800,2,0.54833,0.00853
+"detection, simple model",ord,het,100 and 200,6,0.19833,0.00845
+"detection, simple model",ord,het,all,10,0.33133,0.00562
+"detection, simple model",ord,asy,100,4,0.215,0.01083
+"detection, simple model",ord,asy,200,2,0.305,0.01583
+"detection, simple model",ord,asy,400,2,0.46833,0.00973
+"detection, simple model",ord,asy,800,2,0.51,0.00466
+"detection, simple model",ord,asy,100 and 200,6,0.245,0.00894
+"detection, simple model",ord,asy,all,10,0.34267,0.00578
+"detection, simple model",ord,imt,100,4,0.10333,0.00822
+"detection, simple model",ord,imt,200,2,0.15667,0.01456
+"detection, simple model",ord,imt,400,2,0.405,0.01526
+"detection, simple model",ord,imt,800,2,0.54,0.00783
+"detection, simple model",ord,imt,100 and 200,6,0.12111,0.00732
+"detection, simple model",ord,imt,all,10,0.26167,0.00557
+"detection, simple model",ord,osr,100,4,0.09667,0.00846
+"detection, simple model",ord,osr,200,2,0.27167,0.01574
+"detection, simple model",ord,osr,400,2,0.48833,0.01196
+"detection, simple model",ord,osr,800,2,0.50833,0.00495
+"detection, simple model",ord,osr,100 and 200,6,0.155,0.0077
+"detection, simple model",ord,osr,all,10,0.29233,0.0053
 "detection, simple model",ord,term,100,3,0.18,0.01236
 "detection, simple model",ord,term,200,2,0.15667,0.01472
 "detection, simple model",ord,term,400,2,0.21167,0.01642
@@ -377,12 +479,12 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",bin,gtks,800,2,0.39667,0.01733
 "detection, simple model, sets not used to choose the network",bin,gtks,100 and 200,10,0.13463,0.00578
 "detection, simple model, sets not used to choose the network",bin,gtks,all,15,0.17287,0.00504
-"detection, simple model, sets not used to choose the network",bin,gtli,100,5,0.08677,0.00731
-"detection, simple model, sets not used to choose the network",bin,gtli,200,5,0.15267,0.00911
-"detection, simple model, sets not used to choose the network",bin,gtli,400,3,0.26667,0.01469
-"detection, simple model, sets not used to choose the network",bin,gtli,800,2,0.515,0.02026
-"detection, simple model, sets not used to choose the network",bin,gtli,100 and 200,10,0.11972,0.00584
-"detection, simple model, sets not used to choose the network",bin,gtli,all,15,0.20181,0.00558
+"detection, simple model, sets not used to choose the network",bin,gtli,100,5,0.10415,0.00785
+"detection, simple model, sets not used to choose the network",bin,gtli,200,5,0.19333,0.00901
+"detection, simple model, sets not used to choose the network",bin,gtli,400,3,0.19778,0.01302
+"detection, simple model, sets not used to choose the network",bin,gtli,800,2,0.45833,0.02002
+"detection, simple model, sets not used to choose the network",bin,gtli,100 and 200,10,0.14874,0.00598
+"detection, simple model, sets not used to choose the network",bin,gtli,all,15,0.19983,0.00546
 "detection, simple model, sets not used to choose the network",bin,lecessie,100,5,0.06444,0.00638
 "detection, simple model, sets not used to choose the network",bin,lecessie,200,5,0.06733,0.00641
 "detection, simple model, sets not used to choose the network",bin,lecessie,400,3,0.10444,0.01013
@@ -443,6 +545,42 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",bin,ygn,800,2,0.23,0.02872
 "detection, simple model, sets not used to choose the network",bin,ygn,100 and 200,10,0.04861,0.00389
 "detection, simple model, sets not used to choose the network",bin,ygn,all,15,0.08263,0.005
+"detection, simple model, sets not used to choose the network",bin,rst,100,5,0.07561,0.00684
+"detection, simple model, sets not used to choose the network",bin,rst,200,5,0.08333,0.00702
+"detection, simple model, sets not used to choose the network",bin,rst,400,3,0.14111,0.01144
+"detection, simple model, sets not used to choose the network",bin,rst,800,2,0.26333,0.01768
+"detection, simple model, sets not used to choose the network",bin,rst,100 and 200,10,0.07947,0.0049
+"detection, simple model, sets not used to choose the network",bin,rst,all,15,0.11631,0.00463
+"detection, simple model, sets not used to choose the network",bin,rstc,100,5,0.08883,0.00739
+"detection, simple model, sets not used to choose the network",bin,rstc,200,5,0.09667,0.00753
+"detection, simple model, sets not used to choose the network",bin,rstc,400,3,0.17,0.01238
+"detection, simple model, sets not used to choose the network",bin,rstc,800,2,0.28333,0.01753
+"detection, simple model, sets not used to choose the network",bin,rstc,100 and 200,10,0.09275,0.00528
+"detection, simple model, sets not used to choose the network",bin,rstc,all,15,0.13361,0.0049
+"detection, simple model, sets not used to choose the network",bin,het,100,5,0.1101,0.00812
+"detection, simple model, sets not used to choose the network",bin,het,200,5,0.18467,0.00947
+"detection, simple model, sets not used to choose the network",bin,het,400,3,0.18444,0.01286
+"detection, simple model, sets not used to choose the network",bin,het,800,2,0.295,0.01861
+"detection, simple model, sets not used to choose the network",bin,het,100 and 200,10,0.14738,0.00624
+"detection, simple model, sets not used to choose the network",bin,het,all,15,0.17448,0.00548
+"detection, simple model, sets not used to choose the network",bin,imt,100,5,0.07605,0.00689
+"detection, simple model, sets not used to choose the network",bin,imt,200,5,0.174,0.00924
+"detection, simple model, sets not used to choose the network",bin,imt,400,3,0.17889,0.01274
+"detection, simple model, sets not used to choose the network",bin,imt,800,2,0.25833,0.0175
+"detection, simple model, sets not used to choose the network",bin,imt,100 and 200,10,0.12503,0.00576
+"detection, simple model, sets not used to choose the network",bin,imt,all,15,0.15357,0.00517
+"detection, simple model, sets not used to choose the network",bin,osr,100,5,0.06616,0.00644
+"detection, simple model, sets not used to choose the network",bin,osr,200,5,0.06533,0.00635
+"detection, simple model, sets not used to choose the network",bin,osr,400,3,0.10222,0.01006
+"detection, simple model, sets not used to choose the network",bin,osr,800,2,0.10333,0.01218
+"detection, simple model, sets not used to choose the network",bin,osr,100 and 200,10,0.06575,0.00452
+"detection, simple model, sets not used to choose the network",bin,osr,all,15,0.07805,0.00397
+"detection, simple model, sets not used to choose the network",bin,gtlir,100,5,0.08677,0.00731
+"detection, simple model, sets not used to choose the network",bin,gtlir,200,5,0.15267,0.00911
+"detection, simple model, sets not used to choose the network",bin,gtlir,400,3,0.26667,0.01469
+"detection, simple model, sets not used to choose the network",bin,gtlir,800,2,0.515,0.02026
+"detection, simple model, sets not used to choose the network",bin,gtlir,100 and 200,10,0.11972,0.00584
+"detection, simple model, sets not used to choose the network",bin,gtlir,all,15,0.20181,0.00558
 "detection, simple model, sets not used to choose the network",bin,term,100,5,0.2717,0.00939
 "detection, simple model, sets not used to choose the network",bin,term,200,5,0.40733,0.01017
 "detection, simple model, sets not used to choose the network",bin,term,400,3,0.41,0.01593
@@ -563,6 +701,36 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",bin1,ygn,800,1,0.37,0.04828
 "detection, simple model, sets not used to choose the network",bin1,ygn,100 and 200,4,0.15083,0.00975
 "detection, simple model, sets not used to choose the network",bin1,ygn,all,6,0.18944,0.01094
+"detection, simple model, sets not used to choose the network",bin1,rst,100,2,0.135,0.01393
+"detection, simple model, sets not used to choose the network",bin1,rst,200,2,0.28667,0.01746
+"detection, simple model, sets not used to choose the network",bin1,rst,400,1,0.21,0.02352
+"detection, simple model, sets not used to choose the network",bin1,rst,800,1,0.36667,0.02782
+"detection, simple model, sets not used to choose the network",bin1,rst,100 and 200,4,0.21083,0.01117
+"detection, simple model, sets not used to choose the network",bin1,rst,all,6,0.23667,0.00961
+"detection, simple model, sets not used to choose the network",bin1,rstc,100,2,0.10167,0.01232
+"detection, simple model, sets not used to choose the network",bin1,rstc,200,2,0.18,0.01565
+"detection, simple model, sets not used to choose the network",bin1,rstc,400,1,0.22667,0.02417
+"detection, simple model, sets not used to choose the network",bin1,rstc,800,1,0.42,0.0285
+"detection, simple model, sets not used to choose the network",bin1,rstc,100 and 200,4,0.14083,0.00996
+"detection, simple model, sets not used to choose the network",bin1,rstc,all,6,0.20167,0.0091
+"detection, simple model, sets not used to choose the network",bin1,het,100,2,0.135,0.01393
+"detection, simple model, sets not used to choose the network",bin1,het,200,2,0.28667,0.01746
+"detection, simple model, sets not used to choose the network",bin1,het,400,1,0.21,0.02352
+"detection, simple model, sets not used to choose the network",bin1,het,800,1,0.36667,0.02782
+"detection, simple model, sets not used to choose the network",bin1,het,100 and 200,4,0.21083,0.01117
+"detection, simple model, sets not used to choose the network",bin1,het,all,6,0.23667,0.00961
+"detection, simple model, sets not used to choose the network",bin1,imt,100,2,0.07833,0.01081
+"detection, simple model, sets not used to choose the network",bin1,imt,200,2,0.14833,0.01448
+"detection, simple model, sets not used to choose the network",bin1,imt,400,1,0.22333,0.02405
+"detection, simple model, sets not used to choose the network",bin1,imt,800,1,0.32333,0.02701
+"detection, simple model, sets not used to choose the network",bin1,imt,100 and 200,4,0.11333,0.00904
+"detection, simple model, sets not used to choose the network",bin1,imt,all,6,0.16667,0.00852
+"detection, simple model, sets not used to choose the network",bin1,osr,100,2,0.055,0.00903
+"detection, simple model, sets not used to choose the network",bin1,osr,200,2,0.04333,0.00818
+"detection, simple model, sets not used to choose the network",bin1,osr,400,1,0.11667,0.01853
+"detection, simple model, sets not used to choose the network",bin1,osr,800,1,0.18,0.02218
+"detection, simple model, sets not used to choose the network",bin1,osr,100 and 200,4,0.04917,0.00609
+"detection, simple model, sets not used to choose the network",bin1,osr,all,6,0.08222,0.0063
 "detection, simple model, sets not used to choose the network",bin1,term,100,2,0.13333,0.01373
 "detection, simple model, sets not used to choose the network",bin1,term,200,2,0.33833,0.01903
 "detection, simple model, sets not used to choose the network",bin1,term,400,1,0.49333,0.02886
@@ -599,6 +767,24 @@ block,group,method,n,cells,rate,se
 "detection, simple model, sets not used to choose the network",ord,ygn,100,1,0.04,0.01131
 "detection, simple model, sets not used to choose the network",ord,ygn,100 and 200,1,0.04,0.01131
 "detection, simple model, sets not used to choose the network",ord,ygn,all,1,0.04,0.01131
+"detection, simple model, sets not used to choose the network",ord,rst,100,1,0.13333,0.01963
+"detection, simple model, sets not used to choose the network",ord,rst,100 and 200,1,0.13333,0.01963
+"detection, simple model, sets not used to choose the network",ord,rst,all,1,0.13333,0.01963
+"detection, simple model, sets not used to choose the network",ord,rstc,100,1,0.05667,0.01335
+"detection, simple model, sets not used to choose the network",ord,rstc,100 and 200,1,0.05667,0.01335
+"detection, simple model, sets not used to choose the network",ord,rstc,all,1,0.05667,0.01335
+"detection, simple model, sets not used to choose the network",ord,het,100,1,0.09333,0.0168
+"detection, simple model, sets not used to choose the network",ord,het,100 and 200,1,0.09333,0.0168
+"detection, simple model, sets not used to choose the network",ord,het,all,1,0.09333,0.0168
+"detection, simple model, sets not used to choose the network",ord,asy,100,1,0.06333,0.01406
+"detection, simple model, sets not used to choose the network",ord,asy,100 and 200,1,0.06333,0.01406
+"detection, simple model, sets not used to choose the network",ord,asy,all,1,0.06333,0.01406
+"detection, simple model, sets not used to choose the network",ord,imt,100,1,0.01333,0.00662
+"detection, simple model, sets not used to choose the network",ord,imt,100 and 200,1,0.01333,0.00662
+"detection, simple model, sets not used to choose the network",ord,imt,all,1,0.01333,0.00662
+"detection, simple model, sets not used to choose the network",ord,osr,100,1,0.07,0.01473
+"detection, simple model, sets not used to choose the network",ord,osr,100 and 200,1,0.07,0.01473
+"detection, simple model, sets not used to choose the network",ord,osr,all,1,0.07,0.01473
 "detection, simple model, sets not used to choose the network",ord,term,100,1,0.31667,0.02686
 "detection, simple model, sets not used to choose the network",ord,term,100 and 200,1,0.31667,0.02686
 "detection, simple model, sets not used to choose the network",ord,term,all,1,0.31667,0.02686
@@ -662,6 +848,42 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",ord,ygn,800,2,0.095,0.01132
 "false alarms, adequate model",ord,ygn,100 and 200,4,0.0455,0.00611
 "false alarms, adequate model",ord,ygn,all,8,0.06152,0.00482
+"false alarms, adequate model",ord,rst,100,2,0.02333,0.00611
+"false alarms, adequate model",ord,rst,200,2,0.05452,0.00953
+"false alarms, adequate model",ord,rst,400,2,0.06008,0.00969
+"false alarms, adequate model",ord,rst,800,2,0.07167,0.0105
+"false alarms, adequate model",ord,rst,100 and 200,4,0.03893,0.00566
+"false alarms, adequate model",ord,rst,all,8,0.0524,0.00456
+"false alarms, adequate model",ord,rstc,100,2,0.02167,0.00593
+"false alarms, adequate model",ord,rstc,200,2,0.06208,0.01015
+"false alarms, adequate model",ord,rstc,400,2,0.04508,0.00848
+"false alarms, adequate model",ord,rstc,800,2,0.045,0.00845
+"false alarms, adequate model",ord,rstc,100 and 200,4,0.04187,0.00588
+"false alarms, adequate model",ord,rstc,all,8,0.04346,0.00419
+"false alarms, adequate model",ord,het,100,2,0.025,0.00634
+"false alarms, adequate model",ord,het,200,2,0.0403,0.00824
+"false alarms, adequate model",ord,het,400,2,0.04175,0.00817
+"false alarms, adequate model",ord,het,800,2,0.025,0.00636
+"false alarms, adequate model",ord,het,100 and 200,4,0.03265,0.0052
+"false alarms, adequate model",ord,het,all,8,0.03301,0.00367
+"false alarms, adequate model",ord,asy,100,2,0.035,0.0075
+"false alarms, adequate model",ord,asy,200,2,0.04178,0.00836
+"false alarms, adequate model",ord,asy,400,2,0.03173,0.00716
+"false alarms, adequate model",ord,asy,800,2,0.01333,0.00467
+"false alarms, adequate model",ord,asy,100 and 200,4,0.03839,0.00562
+"false alarms, adequate model",ord,asy,all,8,0.03046,0.00353
+"false alarms, adequate model",ord,imt,100,2,0.02333,0.00609
+"false alarms, adequate model",ord,imt,200,2,0.05452,0.00953
+"false alarms, adequate model",ord,imt,400,2,0.04507,0.00848
+"false alarms, adequate model",ord,imt,800,2,0.035,0.00739
+"false alarms, adequate model",ord,imt,100 and 200,4,0.03893,0.00565
+"false alarms, adequate model",ord,imt,all,8,0.03948,0.00399
+"false alarms, adequate model",ord,osr,100,2,0.02833,0.00667
+"false alarms, adequate model",ord,osr,200,2,0.05363,0.00937
+"false alarms, adequate model",ord,osr,400,2,0.07511,0.01076
+"false alarms, adequate model",ord,osr,800,2,0.09667,0.01165
+"false alarms, adequate model",ord,osr,100 and 200,4,0.04098,0.00575
+"false alarms, adequate model",ord,osr,all,8,0.06344,0.0049
 "false alarms, adequate model",bin,pretrained,100,3,0.08,0.00904
 "false alarms, adequate model",bin,pretrained,200,4,0.07987,0.00782
 "false alarms, adequate model",bin,pretrained,400,2,0.145,0.01415
@@ -722,12 +944,12 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",bin,gtks,800,1,0.38,0.02802
 "false alarms, adequate model",bin,gtks,100 and 200,7,0.06033,0.00517
 "false alarms, adequate model",bin,gtks,all,10,0.10323,0.00523
-"false alarms, adequate model",bin,gtli,100,3,0.05333,0.00748
-"false alarms, adequate model",bin,gtli,200,4,0.05803,0.00677
-"false alarms, adequate model",bin,gtli,400,2,0.055,0.00928
-"false alarms, adequate model",bin,gtli,800,1,0.13,0.01942
-"false alarms, adequate model",bin,gtli,100 and 200,7,0.05602,0.00503
-"false alarms, adequate model",bin,gtli,all,10,0.06321,0.00443
+"false alarms, adequate model",bin,gtli,100,3,0.05778,0.00775
+"false alarms, adequate model",bin,gtli,200,4,0.0568,0.00672
+"false alarms, adequate model",bin,gtli,400,2,0.08833,0.01139
+"false alarms, adequate model",bin,gtli,800,1,0.18,0.02218
+"false alarms, adequate model",bin,gtli,100 and 200,7,0.05722,0.00508
+"false alarms, adequate model",bin,gtli,all,10,0.07572,0.00477
 "false alarms, adequate model",bin,lecessie,100,3,0.05556,0.0076
 "false alarms, adequate model",bin,lecessie,200,4,0.07167,0.00741
 "false alarms, adequate model",bin,lecessie,400,2,0.14667,0.01423
@@ -788,6 +1010,42 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",bin,ygn,800,1,0.06,0.02375
 "false alarms, adequate model",bin,ygn,100 and 200,7,0.03699,0.00413
 "false alarms, adequate model",bin,ygn,all,10,0.03789,0.00399
+"false alarms, adequate model",bin,rst,100,3,0.06889,0.0084
+"false alarms, adequate model",bin,rst,200,4,0.08175,0.00793
+"false alarms, adequate model",bin,rst,400,2,0.065,0.00992
+"false alarms, adequate model",bin,rst,800,1,0.02333,0.00872
+"false alarms, adequate model",bin,rst,100 and 200,7,0.07624,0.00579
+"false alarms, adequate model",bin,rst,all,10,0.0687,0.00459
+"false alarms, adequate model",bin,rstc,100,3,0.07444,0.00868
+"false alarms, adequate model",bin,rstc,200,4,0.09961,0.00862
+"false alarms, adequate model",bin,rstc,400,2,0.15167,0.01451
+"false alarms, adequate model",bin,rstc,800,1,0.09667,0.01706
+"false alarms, adequate model",bin,rstc,100 and 200,7,0.08882,0.00617
+"false alarms, adequate model",bin,rstc,all,10,0.10218,0.00548
+"false alarms, adequate model",bin,het,100,3,0.07,0.0085
+"false alarms, adequate model",bin,het,200,4,0.14246,0.00971
+"false alarms, adequate model",bin,het,400,2,0.14667,0.01418
+"false alarms, adequate model",bin,het,800,1,0.38667,0.02812
+"false alarms, adequate model",bin,het,100 and 200,7,0.1114,0.00664
+"false alarms, adequate model",bin,het,all,10,0.14598,0.00613
+"false alarms, adequate model",bin,imt,100,3,0.05556,0.0076
+"false alarms, adequate model",bin,imt,200,4,0.09215,0.00832
+"false alarms, adequate model",bin,imt,400,2,0.12667,0.01355
+"false alarms, adequate model",bin,imt,800,1,0.25667,0.02522
+"false alarms, adequate model",bin,imt,100 and 200,7,0.07647,0.00576
+"false alarms, adequate model",bin,imt,all,10,0.10453,0.00547
+"false alarms, adequate model",bin,osr,100,3,0.05111,0.00727
+"false alarms, adequate model",bin,osr,200,4,0.09579,0.00837
+"false alarms, adequate model",bin,osr,400,2,0.15667,0.01456
+"false alarms, adequate model",bin,osr,800,1,0.09667,0.01706
+"false alarms, adequate model",bin,osr,100 and 200,7,0.07664,0.00571
+"false alarms, adequate model",bin,osr,all,10,0.09465,0.00523
+"false alarms, adequate model",bin,gtlir,100,3,0.05333,0.00748
+"false alarms, adequate model",bin,gtlir,200,4,0.05803,0.00677
+"false alarms, adequate model",bin,gtlir,400,2,0.055,0.00928
+"false alarms, adequate model",bin,gtlir,800,1,0.13,0.01942
+"false alarms, adequate model",bin,gtlir,100 and 200,7,0.05602,0.00503
+"false alarms, adequate model",bin,gtlir,all,10,0.06321,0.00443
 "false alarms, adequate model",bin1,pretrained,100,1,0.04667,0.01218
 "false alarms, adequate model",bin1,pretrained,200,1,0.03333,0.01036
 "false alarms, adequate model",bin1,pretrained,400,1,0.02333,0.00872
@@ -902,6 +1160,36 @@ block,group,method,n,cells,rate,se
 "false alarms, adequate model",bin1,ygn,800,1,0.03,0.01706
 "false alarms, adequate model",bin1,ygn,100 and 200,2,0.01,0.00406
 "false alarms, adequate model",bin1,ygn,all,4,0.01667,0.00507
+"false alarms, adequate model",bin1,rst,100,1,0.04667,0.01218
+"false alarms, adequate model",bin1,rst,200,1,0.02333,0.00872
+"false alarms, adequate model",bin1,rst,400,1,0.02667,0.0093
+"false alarms, adequate model",bin1,rst,800,1,0.04,0.01131
+"false alarms, adequate model",bin1,rst,100 and 200,2,0.035,0.00749
+"false alarms, adequate model",bin1,rst,all,4,0.03417,0.00524
+"false alarms, adequate model",bin1,rstc,100,1,0.03333,0.01036
+"false alarms, adequate model",bin1,rstc,200,1,0.03667,0.01085
+"false alarms, adequate model",bin1,rstc,400,1,0.02667,0.0093
+"false alarms, adequate model",bin1,rstc,800,1,0.05,0.01258
+"false alarms, adequate model",bin1,rstc,100 and 200,2,0.035,0.0075
+"false alarms, adequate model",bin1,rstc,all,4,0.03667,0.00542
+"false alarms, adequate model",bin1,het,100,1,0.04667,0.01218
+"false alarms, adequate model",bin1,het,200,1,0.02333,0.00872
+"false alarms, adequate model",bin1,het,400,1,0.02667,0.0093
+"false alarms, adequate model",bin1,het,800,1,0.04,0.01131
+"false alarms, adequate model",bin1,het,100 and 200,2,0.035,0.00749
+"false alarms, adequate model",bin1,het,all,4,0.03417,0.00524
+"false alarms, adequate model",bin1,imt,100,1,0.04333,0.01176
+"false alarms, adequate model",bin1,imt,200,1,0.05,0.01258
+"false alarms, adequate model",bin1,imt,400,1,0.03667,0.01085
+"false alarms, adequate model",bin1,imt,800,1,0.04667,0.01218
+"false alarms, adequate model",bin1,imt,100 and 200,2,0.04667,0.00861
+"false alarms, adequate model",bin1,imt,all,4,0.04417,0.00593
+"false alarms, adequate model",bin1,osr,100,1,0.05,0.01258
+"false alarms, adequate model",bin1,osr,200,1,0.04667,0.01218
+"false alarms, adequate model",bin1,osr,400,1,0.04333,0.01176
+"false alarms, adequate model",bin1,osr,800,1,0.03333,0.01036
+"false alarms, adequate model",bin1,osr,100 and 200,2,0.04833,0.00876
+"false alarms, adequate model",bin1,osr,all,4,0.04333,0.00587
 "corrected model, not adequate",bin,pretrained,100,2,0.08563,0.01128
 "corrected model, not adequate",bin,pretrained,200,2,0.12,0.01326
 "corrected model, not adequate",bin,pretrained,400,2,0.18,0.01568
@@ -962,12 +1250,12 @@ block,group,method,n,cells,rate,se
 "corrected model, not adequate",bin,gtks,800,1,0.13,0.01942
 "corrected model, not adequate",bin,gtks,100 and 200,4,0.06054,0.00692
 "corrected model, not adequate",bin,gtks,all,7,0.07221,0.00563
-"corrected model, not adequate",bin,gtli,100,2,0.0623,0.00986
-"corrected model, not adequate",bin,gtli,200,2,0.08333,0.01122
-"corrected model, not adequate",bin,gtli,400,2,0.11667,0.01276
-"corrected model, not adequate",bin,gtli,800,1,0.40333,0.02832
-"corrected model, not adequate",bin,gtli,100 and 200,4,0.07282,0.00747
-"corrected model, not adequate",bin,gtli,all,7,0.13256,0.00692
+"corrected model, not adequate",bin,gtli,100,2,0.05743,0.00954
+"corrected model, not adequate",bin,gtli,200,2,0.075,0.01074
+"corrected model, not adequate",bin,gtli,400,2,0.115,0.01283
+"corrected model, not adequate",bin,gtli,800,1,0.34667,0.02748
+"corrected model, not adequate",bin,gtli,100 and 200,4,0.06621,0.00718
+"corrected model, not adequate",bin,gtli,all,7,0.12022,0.00676
 "corrected model, not adequate",bin,lecessie,100,2,0.04032,0.00801
 "corrected model, not adequate",bin,lecessie,200,2,0.04,0.00797
 "corrected model, not adequate",bin,lecessie,400,2,0.05833,0.0095
@@ -1028,6 +1316,42 @@ block,group,method,n,cells,rate,se
 "corrected model, not adequate",bin,ygn,800,1,0.04,0.0196
 "corrected model, not adequate",bin,ygn,100 and 200,4,0.05666,0.00664
 "corrected model, not adequate",bin,ygn,all,7,0.05428,0.00542
+"corrected model, not adequate",bin,rst,100,2,0.06614,0.01024
+"corrected model, not adequate",bin,rst,200,2,0.06333,0.00993
+"corrected model, not adequate",bin,rst,400,2,0.06333,0.00987
+"corrected model, not adequate",bin,rst,800,1,0.02333,0.00872
+"corrected model, not adequate",bin,rst,100 and 200,4,0.06474,0.00713
+"corrected model, not adequate",bin,rst,all,7,0.05842,0.00511
+"corrected model, not adequate",bin,rstc,100,2,0.06275,0.00999
+"corrected model, not adequate",bin,rstc,200,2,0.08,0.01105
+"corrected model, not adequate",bin,rstc,400,2,0.06667,0.01011
+"corrected model, not adequate",bin,rstc,800,1,0.00667,0.0047
+"corrected model, not adequate",bin,rstc,100 and 200,4,0.07137,0.00745
+"corrected model, not adequate",bin,rstc,all,7,0.06078,0.00519
+"corrected model, not adequate",bin,het,100,2,0.11478,0.01299
+"corrected model, not adequate",bin,het,200,2,0.16833,0.01474
+"corrected model, not adequate",bin,het,400,2,0.26833,0.01611
+"corrected model, not adequate",bin,het,800,1,0.09333,0.0168
+"corrected model, not adequate",bin,het,100 and 200,4,0.14155,0.00982
+"corrected model, not adequate",bin,het,all,7,0.17089,0.00765
+"corrected model, not adequate",bin,imt,100,2,0.05448,0.00936
+"corrected model, not adequate",bin,imt,200,2,0.10167,0.01228
+"corrected model, not adequate",bin,imt,400,2,0.13167,0.01352
+"corrected model, not adequate",bin,imt,800,1,0.06333,0.01406
+"corrected model, not adequate",bin,imt,100 and 200,4,0.07807,0.00772
+"corrected model, not adequate",bin,imt,all,7,0.09128,0.0062
+"corrected model, not adequate",bin,osr,100,2,0.02833,0.00667
+"corrected model, not adequate",bin,osr,200,2,0.02667,0.00651
+"corrected model, not adequate",bin,osr,400,2,0.01667,0.00518
+"corrected model, not adequate",bin,osr,800,1,0.00333,0.00333
+"corrected model, not adequate",bin,osr,100 and 200,4,0.0275,0.00466
+"corrected model, not adequate",bin,osr,all,7,0.02095,0.00308
+"corrected model, not adequate",bin,gtlir,100,2,0.0623,0.00986
+"corrected model, not adequate",bin,gtlir,200,2,0.08333,0.01122
+"corrected model, not adequate",bin,gtlir,400,2,0.11667,0.01276
+"corrected model, not adequate",bin,gtlir,800,1,0.40333,0.02832
+"corrected model, not adequate",bin,gtlir,100 and 200,4,0.07282,0.00747
+"corrected model, not adequate",bin,gtlir,all,7,0.13256,0.00692
 "corrected model, not adequate",ord,pretrained,200,1,0.54,0.02877
 "corrected model, not adequate",ord,pretrained,400,1,0.95,0.01258
 "corrected model, not adequate",ord,pretrained,800,1,1.0,0.0
@@ -1078,3 +1402,33 @@ block,group,method,n,cells,rate,se
 "corrected model, not adequate",ord,ygn,800,1,0.99667,0.00333
 "corrected model, not adequate",ord,ygn,100 and 200,1,0.46,0.02877
 "corrected model, not adequate",ord,ygn,all,3,0.78222,0.01138
+"corrected model, not adequate",ord,rst,200,1,0.06,0.01371
+"corrected model, not adequate",ord,rst,400,1,0.07333,0.01505
+"corrected model, not adequate",ord,rst,800,1,0.14,0.02003
+"corrected model, not adequate",ord,rst,100 and 200,1,0.06,0.01371
+"corrected model, not adequate",ord,rst,all,3,0.09111,0.00952
+"corrected model, not adequate",ord,rstc,200,1,0.07667,0.01536
+"corrected model, not adequate",ord,rstc,400,1,0.06,0.01371
+"corrected model, not adequate",ord,rstc,800,1,0.13667,0.01983
+"corrected model, not adequate",ord,rstc,100 and 200,1,0.07667,0.01536
+"corrected model, not adequate",ord,rstc,all,3,0.09111,0.00953
+"corrected model, not adequate",ord,het,200,1,0.49667,0.02887
+"corrected model, not adequate",ord,het,400,1,0.95,0.01258
+"corrected model, not adequate",ord,het,800,1,1.0,0.0
+"corrected model, not adequate",ord,het,100 and 200,1,0.49667,0.02887
+"corrected model, not adequate",ord,het,all,3,0.81556,0.0105
+"corrected model, not adequate",ord,asy,200,1,0.48,0.02884
+"corrected model, not adequate",ord,asy,400,1,0.85333,0.02043
+"corrected model, not adequate",ord,asy,800,1,0.99667,0.00333
+"corrected model, not adequate",ord,asy,100 and 200,1,0.48,0.02884
+"corrected model, not adequate",ord,asy,all,3,0.77667,0.01183
+"corrected model, not adequate",ord,imt,200,1,0.07667,0.01536
+"corrected model, not adequate",ord,imt,400,1,0.52667,0.02883
+"corrected model, not adequate",ord,imt,800,1,0.98333,0.00739
+"corrected model, not adequate",ord,imt,100 and 200,1,0.07667,0.01536
+"corrected model, not adequate",ord,imt,all,3,0.52889,0.01116
+"corrected model, not adequate",ord,osr,200,1,0.34667,0.02748
+"corrected model, not adequate",ord,osr,400,1,0.85333,0.02043
+"corrected model, not adequate",ord,osr,800,1,0.99667,0.00333
+"corrected model, not adequate",ord,osr,100 and 200,1,0.34667,0.02748
+"corrected model, not adequate",ord,osr,all,3,0.73222,0.01147

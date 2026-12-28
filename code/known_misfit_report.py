@@ -41,8 +41,9 @@ PUB2 = os.environ.get("KNOWN_PUB2", "data/published2/all")                  # th
 DISCRETE = os.environ.get("KNOWN_DISCRETE", "data/discrete/all")                # the test of published_test_discrete.R
 PEARSON = os.environ.get("KNOWN_PEARSON", "data/pearson")            # the projection test with Pearson residuals
 NAMES = dict(projp="projection, Pearson residuals", proj="projection.gof", grp="GRPtest", gtps="global, P-splines", gtks="global, smoothing", gtli="global, interactions", lecessie="le Cessie", hl="Hosmer-Lemeshow", stukel="Stukel", szp="Stute-Zhu", sz="Stute-Zhu, raw residuals", spark="SPARK", giviti="GiViTI", mccg="McCullagh", ygn="Yang et al.", bagoft="BAGofT", po="PO score",
-             brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL", term="knows the term")
-RIVALS = dict(bin=["projp", "proj", "grp", "gtps", "gtks", "gtli", "lecessie", "hl", "stukel", "szp", "sz", "spark", "giviti", "mccg", "bagoft", "ygn"], ord=["po", "brant", "lipsitz", "hlord", "ygn"])
+             brant="Brant", lipsitz="Lipsitz", hlord="ordinal HL", term="knows the term",
+             rst="RESET", rstc="RESET, cube", het="unequal scale", asy="asymmetry", imt="information matrix", osr="Osius-Rojek", gtlir="global, interactions, raw covariates")
+RIVALS = dict(bin=["projp", "proj", "grp", "gtps", "gtks", "gtli", "lecessie", "hl", "stukel", "szp", "sz", "spark", "giviti", "mccg", "bagoft", "ygn", "rst", "rstc", "het", "imt", "osr", "gtlir"], ord=["po", "brant", "lipsitz", "hlord", "ygn", "rst", "rstc", "het", "asy", "imt", "osr"])
 QUICK = ["po", "brant", "lipsitz", "hlord", "hl", "lecessie"]
 DETECT, ALARM, OTHER = "detection, simple model", "false alarms, adequate model", "corrected model, not adequate"
 UNUSED = DETECT + ", sets not used to choose the network"
@@ -105,7 +106,7 @@ def rates(D, nets):
     for pool, d in D.items():
         for (st, fam, n), g in d[(d.full == 0) & d.done].groupby(["set", "fam", "n"], sort=False):
             ok = g[g.fit_ok == 1]
-            for q in methods(fam, nets, pool):
+            for q in [m for m in methods(fam, nets, pool) if f"p_{m}" in d]:                     # the tests of study d1o are not in the rows of study d1l
                 slow = q in ("proj", "projp", "grp", "szp", "sz", "spark", "giviti", "mccg", "bagoft") or (q == "ygn" and fam == "bin"); m, r, se = rate(ok[f"p_{q}"])
                 out.append(dict(pool=pool, set=st, fam=fam, p=int(g.p.iloc[0]), n=n, method=q, subsamples=int(g.slow.sum()) if slow else len(g),
                                 good_fits=int((ok.slow == 1).sum()) if slow else len(ok), fit_share=len(ok) / len(g), with_p=m, rate=r, se=se))

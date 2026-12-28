@@ -15,12 +15,13 @@ POOLS = [("p2", "Basic", "Basic"), ("p3", "Broad", "Broad"), ("p5", "Held-out", 
 FAMS = [("bin", "Binary", "Bin"), ("ord", "Ordinal", "Ord")]
 NAME = dict(hl="Hosmer--Lemeshow", lecessie="Sum of squares", stukel="Stukel", projp="Projection", proj="Projection, raw", grp="GRP", gtps="Global, P-splines",
             gtks="Global, smoothing", gtli="Global, interactions", po="PO score", brant="Brant", brant_gofcat="Brant (gofcat)",
-            lipsitz="Lipsitz", hlord="Ordinal HL", szp="Stute--Zhu", sz="Stute--Zhu, raw", spark="SPARK", giviti="GiViTI", mccg="McCullagh", bagoft="BAGofT", ygn="Yang et al.", mmd="MMD", skce="SKCE", c2st="C2ST", c2stl="C2ST, mean")
+            lipsitz="Lipsitz", hlord="Ordinal HL", szp="Stute--Zhu", sz="Stute--Zhu, raw", spark="SPARK", giviti="GiViTI", mccg="McCullagh", bagoft="BAGofT", ygn="Yang et al.", rst="RESET", rstc="RESET, cube", het="Unequal scale", asy="Asymmetry", imt="Information matrix", osr="Osius--Rojek", gtlir="Global, inter., raw", mmd="MMD", skce="SKCE", c2st="C2ST", c2stl="C2ST, mean")
 TEXT = dict(hl="the Hosmer--Lemeshow test", lecessie="the sum of squares test", stukel="the score test of Stukel", projp="the projection test", proj="the projection test with raw residuals", grp="the GRP test", gtps="the global test with P-splines",
             gtks="the global test with smoothing", gtli="the global test with interactions", po="the score test for proportional odds", brant="Brant's test",
             brant_gofcat="Brant's test (\\texttt{gofcat})", lipsitz="the Lipsitz test", hlord="the ordinal Hosmer--Lemeshow test",
-            szp="the test of Stute and Zhu", sz="the test of Stute and Zhu with raw residuals", spark="SPARK", giviti="the GiViTI test", mccg="McCullagh's test", bagoft="BAGofT", ygn="the test of Yang et al.")
-BIN = ["projp", "proj", "szp", "sz", "ygn", "grp", "bagoft", "spark", "gtps", "gtks", "gtli", "stukel", "giviti", "lecessie", "mccg", "hl"]; ORD = ["po", "brant", "lipsitz", "hlord", "ygn"]; ML = ["mmd", "skce", "c2st", "c2stl"]
+            szp="the test of Stute and Zhu", sz="the test of Stute and Zhu with raw residuals", spark="SPARK", giviti="the GiViTI test", mccg="McCullagh's test", bagoft="BAGofT", ygn="the test of Yang et al.",
+            rst="the RESET test", rstc="the RESET test with the cube", het="the score test for unequal scale", asy="the score test for asymmetry", imt="the information matrix test", osr="the test of Osius and Rojek", gtlir="the global test with interactions of raw covariates")
+BIN = ["projp", "proj", "szp", "sz", "ygn", "grp", "bagoft", "spark", "gtps", "gtks", "gtli", "gtlir", "stukel", "rst", "rstc", "het", "imt", "osr", "giviti", "lecessie", "mccg", "hl"]; ORD = ["po", "brant", "lipsitz", "hlord", "ygn", "rst", "rstc", "het", "asy", "imt", "osr"]; ML = ["mmd", "skce", "c2st", "c2stl"]
 VERSION = dict(N="plain draws", L="leverage factor", B="refits", A="networks alone", G="fixed places alone", H="nothing learned", HF="nothing learned, fixed places")
 TYPE = dict(smooth="Smooth", interaction="Interaction", link="Link", npo="Non-proportional", scale="Scale", mixture="Mixture")
 f3 = lambda v: "--" if v is None or not np.isfinite(v) else f"{v:.3f}".replace("-", "$-$")

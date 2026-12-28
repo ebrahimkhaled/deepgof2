@@ -102,7 +102,10 @@ Rscript collection.R ../data/collections ../work/KEEPOUT.rds $GOF_RES
 The published tests run in three steps: the fast ones with the pools (`rivals=1`), the projection test and the GRP test afterwards with the
 mode `slow` of the same programs, and the others with programs of their own: `global_test.R` (global test), `stukel.py` (score test of Stukel),
 `projection_pearson.R` (projection test with Pearson residuals), `published_tests_added.R` (Stute-Zhu, SPARK, GiViTI, McCullagh, and BAGofT with
-`bagoft_c.R`) and `published_test_discrete.R` (the test of Yang, Genest and Neslehova 2026, for binary and ordinal models). The three methods from machine learning run with `ml_tests_run.py`.
+`bagoft_c.R`) and `published_test_discrete.R` (the test of Yang, Genest and Neslehova 2026, for binary and ordinal models). The RESET test, the score tests
+against an unequal scale and an asymmetric distribution, the information matrix test and the test of Osius and Rojek are in `published_score_tests.py` (checked by
+`check_score_tests.py`), the global test on scaled covariates in `global_test_scaled.R` and the kernel test in `kernel_test.py`; they read the compact files of
+`compact_files.R`, and `collect_added_tests.py` puts them beside the others. The other methods from machine learning run with `ml_tests_run.py`.
 
 Other studies of the paper: `other_designs.R` (simulation designs of other authors), `design_spark.R` and `design_spark_test.R` (simulation of the SPARK paper),
 `theory_check.py`, `local_power.py`, `consistency.py` and `many_functions.py` (checks of the theory), `penalized_fit.R` (the penalized fit of the R package),
