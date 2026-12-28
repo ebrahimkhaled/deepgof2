@@ -66,7 +66,7 @@ const TYPE = {smooth: 'Smooth', interaction: 'Interaction', link: 'Link', npo: '
 const KIND = {quad: ['Quadratic', 'z²', 'smooth'], log: ['Logarithm', 'log x', 'smooth'], sqrt: ['Square root', '√x', 'smooth'], step: ['Step', '', 'smooth'], hinge: ['Hinge', '', 'smooth'], sine: ['Sine', '', 'smooth'],
   int: ['Product', 'z₁z₂', 'interaction'], catint: ['Binary product', '', 'interaction'], int3: ['Three-way', 'z₁z₂z₃', 'interaction'], probit: ['Probit', '', 'link'], cloglog: ['Cloglog', '', 'link'], loglog: ['Log-log', '', 'link'],
   cauchit: ['Cauchit', '', 'link'], aranda: ['Aranda-Ordaz', '', 'link'], flip: ['Label flips', '', 'link'], npo: ['One slope', '', 'npo'], npom: ['Mixed slopes', '', 'npo'], scale: ['Scale', '', 'scale'], mixture: ['Mixture', '', 'mixture']};
-const NAME = {proj: 'Projection test (raw residuals)', projp: 'Projection test (Pearson residuals)', po: 'PO score test'};                                      // the names that can appear in Figure S7
+const NAME = {imt: 'Information matrix test', het: 'Unequal scale test', proj: 'Projection test (raw residuals)', projp: 'Projection test (Pearson residuals)', po: 'PO score test'};                                      // the names that can appear in Figure S7
 const best = v => v.slice(1).reduce((a, x, i) => x != null && x > a[1] ? [i + 1, x] : a, [-1, -1])[0];                                                         // v: the pretrained test, then the published ones
 
 // line chart: o.x numbers, o.tick [[value, text]], o.ser [{k, v, se}], o.y [low, high], o.yt ticks

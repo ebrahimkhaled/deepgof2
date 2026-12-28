@@ -15,7 +15,7 @@ POOLS = [("p2", "Basic", "Basic"), ("p3", "Broad", "Broad"), ("p5", "Held-out", 
 FAMS = [("bin", "Binary", "Bin"), ("ord", "Ordinal", "Ord")]
 NAME = dict(hl="Hosmer--Lemeshow", lecessie="Sum of squares", stukel="Stukel", projp="Projection", proj="Projection, raw", grp="GRP", gtps="Global, P-splines",
             gtks="Global, smoothing", gtli="Global, interactions", po="PO score", brant="Brant", brant_gofcat="Brant (gofcat)",
-            lipsitz="Lipsitz", hlord="Ordinal HL", szp="Stute--Zhu", sz="Stute--Zhu, raw", spark="SPARK", giviti="GiViTI", mccg="McCullagh", bagoft="BAGofT", ygn="Yang et al.", rst="RESET", rstc="RESET, cube", het="Unequal scale", asy="Asymmetry", imt="Information matrix", osr="Osius--Rojek", gtlir="Global, inter., raw", mmd="MMD", skce="SKCE", c2st="C2ST", c2stl="C2ST, mean")
+            lipsitz="Lipsitz", hlord="Ordinal HL", szp="Stute--Zhu", sz="Stute--Zhu, raw", spark="SPARK", giviti="GiViTI", mccg="McCullagh", bagoft="BAGofT", ygn="Yang et al.", rst="RESET", rstc="RESET, cube", het="Unequal scale", asy="Asymmetry", imt="Information matrix", osr="Osius--Rojek", gtlir="Global, inter., unscaled", mmd="MMD", skce="SKCE", c2st="C2ST", c2stl="C2ST, mean")
 TEXT = dict(hl="the Hosmer--Lemeshow test", lecessie="the sum of squares test", stukel="the score test of Stukel", projp="the projection test", proj="the projection test with raw residuals", grp="the GRP test", gtps="the global test with P-splines",
             gtks="the global test with smoothing", gtli="the global test with interactions", po="the score test for proportional odds", brant="Brant's test",
             brant_gofcat="Brant's test (\\texttt{gofcat})", lipsitz="the Lipsitz test", hlord="the ordinal Hosmer--Lemeshow test",
